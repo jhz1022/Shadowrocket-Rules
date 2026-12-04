@@ -1457,5 +1457,55 @@
     "host": "www.universalorlando.com",
     "policy": "PROXY",
     "routing_dns_requested": false
+  },
+  {
+    "id": "retired-123juzi.com-abroad",
+    "host": "123juzi.com",
+    "answers": [
+      "1.1.1.1"
+    ],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "retired-123juzi.com-mainland",
+    "host": "123juzi.com",
+    "answers": [
+      "193.112.125.33"
+    ],
+    "policy": "DIRECT",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "retired-123juzi.com-unresolved",
+    "host": "123juzi.com",
+    "answers": [],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "retired-123juzi.net-abroad",
+    "host": "123juzi.net",
+    "answers": [
+      "1.1.1.1"
+    ],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "retired-123juzi.net-mainland",
+    "host": "123juzi.net",
+    "answers": [
+      "193.112.125.33"
+    ],
+    "policy": "DIRECT",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "retired-123juzi.net-unresolved",
+    "host": "123juzi.net",
+    "answers": [],
+    "policy": "PROXY",
+    "routing_dns_requested": true
   }
 ]

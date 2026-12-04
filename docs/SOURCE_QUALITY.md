@@ -98,3 +98,13 @@ python scripts/check_source_quality.py --previous-root .build/previous-root --re
 JSON 保存完整证据，同名 Markdown 和 Actions 摘要提供简要结果。该机制仍无法自动认定上游分类的真伪、重建上游所有删除动机或发现尚未收录的新业务。语义检查是静态的，不代替运营商网络下的原生客户端测试。
 
 本轮本地验证：90 项单元/故障测试、118 项路由/DNS 契约、559,387 个域名边界及 IPv4/IPv6 精确集合审计、离线复现、actionlint 均通过。专项故障覆盖删除父后缀后仍保留子域、新增父子冲突、等价合并、未知正则、样本回归、缺失旧快照及复核指纹过期/跨版本失效。命令行失败测试确认报告保存且配置文件不变。未修改订阅配置、Mac 或 iPhone 设置。
+
+### 2026-12-04 的中国地址表口径与失效域名
+
+上游将 china.txt、china6.txt 恢复为仅 BGP 数据，另发布 china-rir.txt、china-rir6.txt 继续包含未公告的中国注册地址。项目改用后者，保持此前的 BGP 加 RIR 口径。12 月 3 日快照的 IPv4 前缀数为 4,133（仅 BGP）和 6,255（含 RIR），正式基线为 6,226。相对基线，仅 BGP 表移除 59,087,872 个 IPv4 地址和约 63% 的 IPv6 覆盖；含 RIR 的 IPv4 表只移除 150,528 个、新增 12,800 个。记录数和地址覆盖检查继续执行。
+
+来源迁移审批绑定新旧完整 sources.json 的摘要，任何其他来源修改都要另审。含 RIR 的注册兜底仍可能包含未实际路由的地址，适用边界沿用旧口径；这次未将大规模收缩作为普通每日更新接受。[上游拆分](https://github.com/gaoyifan/china-operator-ip/commit/74030c39ae554571790a62302d8e706cb2843d55) · [两种数据用途的讨论](https://github.com/gaoyifan/china-operator-ip/issues/67)
+
+v2fly 以失效为由删除 123juzi.com、123juzi.net。12 月 4 日对两者根域与 www 的 A、AAAA 查询全部返回 NXDOMAIN。项目撤掉这两条普通直连后缀，具体地址仍按现有 IP 规则分流。[删除记录](https://github.com/v2fly/domain-list-community/pull/4340)
+
+本轮本地候选使用固定上游提交构建。110 项测试、210 个路由用例、559,849 个域名边界及两族地址集合审计通过，Mihomo 内核 40 项隔离检查通过。另以候选为基线联网预演下一轮更新，返回 NO_CHANGE，离线复现和来源审查均通过。未导入日用客户端。

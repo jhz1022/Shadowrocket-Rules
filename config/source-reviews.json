@@ -82,5 +82,16 @@
       ],
       "expires": "2026-12-16"
     }
+  ],
+  "source_migrations": [
+    {
+      "previous_spec_sha256": "d604c3f13d4b6a8768a793b1624e22d89a4eb60a3b31b9db4e4c29ae06a5094e",
+      "candidate_spec_sha256": "06179252871751701b80cadfda27bd03ca9ec567150b15ac226c8d58771854b4",
+      "reason": "Keep the deployed BGP plus RIR fallback after upstream split the BGP-only and RIR-inclusive public lists.",
+      "evidence": [
+        "https://github.com/gaoyifan/china-operator-ip/commit/74030c39ae554571790a62302d8e706cb2843d55",
+        "docs/SOURCE_QUALITY.md"
+      ]
+    }
   ]
 }

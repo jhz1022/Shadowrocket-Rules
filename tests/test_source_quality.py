@@ -23,6 +23,23 @@ def policy(*rules):
 
 
 class SourceQualityTests(unittest.TestCase):
+    def test_source_migration_requires_both_exact_specifications(self):
+        old, new = {'path': 'china.txt'}, {'path': 'china-rir.txt'}
+        review = {'source_migrations': [{
+            'previous_spec_sha256': q.digest(old),
+            'candidate_spec_sha256': q.digest(new),
+            'reason': 'Preserve the deployed RIR fallback',
+            'evidence': ['upstream migration record']
+        }]}
+        q.verify_source_migration(old, new, review)
+        q.verify_source_migration(old, old, {})
+        for before, after, approvals in [
+                (old, new, {}), (new, old, review),
+                (old, {'path': 'other.txt'}, review),
+                ({'path': 'unexpected.txt'}, new, review)]:
+            with self.assertRaisesRegex(ValueError, 'review migration'):
+                q.verify_source_migration(before, after, approvals)
+
     def test_removed_parent_cannot_hide_surviving_exact_child(self):
         before = raw(direct=[('DOMAIN-SUFFIX', 'example.org')],
                      enhanced=[('DOMAIN', 'cdn.example.org')])

@@ -188,6 +188,17 @@ def apply_approvals(findings, approval_file, baseline, candidate, today=None):
     return blockers
 
 
+def verify_source_migration(old, new, approvals):
+    if old == new:
+        return
+    for review in approvals.get('source_migrations', []):
+        if (review.get('previous_spec_sha256') == digest(old)
+                and review.get('candidate_spec_sha256') == digest(new)
+                and review.get('reason') and review.get('evidence')):
+            return
+    raise ValueError('Source specification changed: review migration separately')
+
+
 def assess(root, previous=None):
     root = Path(root)
     specs = json.loads((root / 'sources/sources.json').read_text())
@@ -205,8 +216,8 @@ def assess(root, previous=None):
     if previous is not None:
         previous = Path(previous)
         old_specs = json.loads((previous / 'sources/sources.json').read_text())
-        if specs != old_specs:
-            raise ValueError('Source specification changed: review migration separately')
+        verify_source_migration(old_specs, specs,
+            json.loads((root / 'config/source-reviews.json').read_text()))
         old_text = (previous / 'dist/Shadowrocket.conf').read_text()
         old_manifest = json.loads((previous / 'dist/manifest.json').read_text())
         if build.sha(old_text.encode()) != old_manifest['config_sha256']:

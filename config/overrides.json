@@ -36,6 +36,8 @@
   ],
   "schema": 2,
   "omit_ordinary_direct_suffixes": [
+    "123juzi.com",
+    "123juzi.net",
     "bocaviation.com",
     "bocgi.com",
     "bocigroup.com",
