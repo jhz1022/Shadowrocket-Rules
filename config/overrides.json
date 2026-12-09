@@ -860,32 +860,570 @@
         "https://www.yixlab.com/about/",
         "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
       ]
+    },
+    {
+      "id": "readable-20261209-529650-xyz",
+      "type": "DOMAIN",
+      "domains": [
+        "529650.xyz",
+        "www.529650.xyz"
+      ],
+      "reason": "作者介绍、持续发布的技术文章和同名 GitHub 作者资料对应；只收录博客入口。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.529650.xyz/about/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-acghelper-com",
+      "type": "DOMAIN",
+      "domains": [
+        "acghelper.com",
+        "www.acghelper.com"
+      ],
+      "reason": "Chrome 商店的扩展说明明确列出 acghelper.com 官网、帮助及协议地址。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://chromewebstore.google.com/detail/acg%E5%8A%A9%E6%89%8B-%E6%8F%90%E4%BE%9B%E8%A7%86%E9%A2%91%E4%B8%8B%E8%BD%BD%E6%B6%88%E6%81%AF%E6%8E%A8%E9%80%81/kpbnombpnpcffllnianjibmpadjolanh",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-adachina-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.adachina.com"
+      ],
+      "reason": "App Store 开发者与官网联系页对应，商店明确列出 www.adachina.com；根域本轮超时。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://apps.apple.com/cn/app/%E7%88%B1%E8%BE%BE%E5%81%A5%E5%BA%B7/id1486287150",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-arena-cn-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.arena-cn.com"
+      ],
+      "reason": "中国品牌页的产品、门店和运营署名，与迪桑特披露的阿瑞娜上海中国业务对应；根域 TLS 失败。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.arena-cn.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-baytfm-com",
+      "type": "DOMAIN",
+      "domains": [
+        "baytfm.com",
+        "www.baytfm.com"
+      ],
+      "reason": "App Store 描述列出 www.baytfm.com，官网反向链接同一 App；未核验播客媒体节点。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://apps.apple.com/cn/app/bayt-%E6%92%AD%E5%AE%A2-%E7%94%A8%E4%B8%AD%E6%96%87%E6%94%B6%E5%90%AC%E5%85%A8%E7%90%83%E6%92%AD%E5%AE%A2/id6748532039",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-chencao-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.chencao.com"
+      ],
+      "reason": "联系页明确公司、网址和联系方式，首页列出 ChencaoCMS 等自有产品；根域证书失败。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.chencao.com/contact.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-ctzpj-com",
+      "type": "DOMAIN",
+      "domains": [
+        "ctzpj.com",
+        "www.ctzpj.com"
+      ],
+      "reason": "个人首页列出作者经历和 blog.ctzpj.com；博客联系及隐私页对应同一作者、邮箱域名。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.ctzpj.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-gacicv-com",
+      "type": "DOMAIN",
+      "domains": [
+        "gacicv.com",
+        "www.gacicv.com"
+      ],
+      "reason": "页面明确广东行致互联运营署名及车辆远控、OTA 产品用途；仅确认公开介绍主机，未操作车辆或车联 App。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.gacicv.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-goldbach-tech",
+      "type": "DOMAIN",
+      "domains": [
+        "www.goldbach.tech"
+      ],
+      "reason": "项目仓库明确列出 www.goldbach.tech，网站反向链接同一仓库；未收录无 A 的根域。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://github.com/CGandGameEngineLearner/goldbach-proofs",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-hanbodianzi-com",
+      "type": "DOMAIN",
+      "domains": [
+        "hanbodianzi.com",
+        "www.hanbodianzi.com"
+      ],
+      "reason": "当前页面列出连接器、开关产品及汉博电子公司署名和联系信息；索引中的旧联系路径已返回 404，不把该旧路径当作成功测试。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.hanbodianzi.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-hitcard-space",
+      "type": "DOMAIN",
+      "domains": [
+        "hitcard.space",
+        "www.hitcard.space"
+      ],
+      "reason": "网站展示卡牌产品、新闻、门店与上海骑形公司署名，业务名称及联系资料一致。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.hitcard.space/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-jingxi-wl-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.jingxi-wl.com"
+      ],
+      "reason": "App Store 开发者网站和隐私政策链接指向 www.jingxi-wl.com，产品说明和站内资质页对应长沙宁韶；未核验交易或资质真实性，根域跳向 HTTP。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://apps.apple.com/cn/app/%E4%BA%AC%E5%A4%A7%E5%A4%A7%E5%9B%9E%E6%94%B6-%E4%B8%93%E4%B8%9A%E8%B4%AD%E7%89%A9%E5%8D%A1%E7%A4%BC%E5%93%81%E5%8D%A1%E5%88%B8%E5%9B%9E%E6%94%B6%E5%B9%B3%E5%8F%B0/id6748420409?platform=watch",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-liangyuji-com",
+      "type": "DOMAIN",
+      "domains": [
+        "liangyuji.com",
+        "www.liangyuji.com"
+      ],
+      "reason": "首页公开北京量宇纪科技有限公司及媒体商业化产品用途，站内有隐私政策；未核验广告 SDK 和竞价接口。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.liangyuji.com/policy.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-mayihttp-com",
+      "type": "DOMAIN",
+      "domains": [
+        "mayihttp.com",
+        "www.mayihttp.com"
+      ],
+      "reason": "关于页明确成都起禾运营署名和代理产品用途；仅官网主机，未放行任何代理出口或客户节点。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.mayihttp.com/about",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-mixjia233-com",
+      "type": "DOMAIN",
+      "domains": [
+        "mixjia233.com"
+      ],
+      "reason": "GitHub 作者主页链接 mixjia233.com，站点反向链接同一作者；www 连接失败。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://github.com/mixjia",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-orcaterm-com",
+      "type": "DOMAIN",
+      "domains": [
+        "orcaterm.com",
+        "www.orcaterm.com"
+      ],
+      "reason": "腾讯云产品页直接链接 orcaterm.com 客户端版，页面使用腾讯云静态资源；未登录终端或操作服务器。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://cloud.tencent.com/product/orcaterm",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-paijitang-com",
+      "type": "DOMAIN",
+      "domains": [
+        "paijitang.com",
+        "www.paijitang.com"
+      ],
+      "reason": "万物新生公开年报列出 paijitang.com，首页及根域到 www 的 HTTPS 跳转对应；未操作账户和交易。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://ir.atrenew.com/static-files/96679164-61f7-4a75-aec3-93bc6a19733b",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-peidiannao-com",
+      "type": "DOMAIN",
+      "domains": [
+        "peidiannao.com",
+        "www.peidiannao.com"
+      ],
+      "reason": "关于页和服务条款明确 DIY 配件选型与兼容性参考工具用途，首页有对应公开内容；未验证兼容性计算正确性。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://peidiannao.com/about",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-remo-video",
+      "type": "DOMAIN",
+      "domains": [
+        "remo.video",
+        "www.remo.video"
+      ],
+      "reason": "App Store 明确列出 remo.video 的协议地址及重庆盛纳开发者，与官网署名对应。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://apps.apple.com/cn/app/remo%E5%A4%8D%E5%8F%A4%E7%9B%B8%E6%9C%BA-ccd%E6%95%B0%E7%A0%81%E8%83%B6%E7%89%87%E6%BB%A4%E9%95%9C%E7%89%B9%E6%95%88/id6446661246",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-stargame-group",
+      "type": "DOMAIN",
+      "domains": [
+        "stargame.group",
+        "www.stargame.group"
+      ],
+      "reason": "App Store 开发者资料对应深圳星梦游，开发者隐私政策链接到 www.stargame.group；不覆盖游戏节点。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://apps.apple.com/es/app/satisfying-clean-asmr-game/id6822621878",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-tooldeer-com",
+      "type": "DOMAIN",
+      "domains": [
+        "tooldeer.com",
+        "www.tooldeer.com"
+      ],
+      "reason": "当前隐私页明确 tooldeer.com 及长沙启泰电子，关于页说明批量工具用途；备案只作页面自述，未核验上传、支付或数据处理承诺。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.tooldeer.com/privacy.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-tozzger-com",
+      "type": "DOMAIN",
+      "domains": [
+        "tozzger.com"
+      ],
+      "reason": "博客有作者署名、联系方式及持续发布的编程和语言文章；外部社区链接其日语工具，www 无 A。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://tozzger.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-tylk-cc",
+      "type": "DOMAIN",
+      "domains": [
+        "tylk.cc"
+      ],
+      "reason": "博客以 BG6HFD 署名，内容为业余无线电、QSL 和 FMO 技术资料；仅根域，www 证书失败。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://tylk.cc/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-vpscompass-com",
+      "type": "DOMAIN",
+      "domains": [
+        "vpscompass.com",
+        "www.vpscompass.com"
+      ],
+      "reason": "关于页列出维护者、编辑及推广链接说明，与当前文章和联系邮箱对应；不覆盖被推荐的主机商。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.vpscompass.com/about/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-whgqkj-com",
+      "type": "DOMAIN",
+      "domains": [
+        "whgqkj.com",
+        "www.whgqkj.com"
+      ],
+      "reason": "官网有具体光器件和激光切割设备介绍，以及公司署名、地址和联系信息；仅公开公司主机。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.whgqkj.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-xiaodingfang-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.xiaodingfang.com"
+      ],
+      "reason": "关于页明确上海昀活网络及酒店会议订房软件用途，首页和联系方式对应；根域证书失败，未创建预订。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.xiaodingfang.com/about.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-xiaokuai-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.xiaokuai.com",
+        "xiaokuai.com"
+      ],
+      "reason": "网站明确小快厦门运营主体、雾计算和边缘云产品用途；只收录介绍主机，不覆盖全球服务节点。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://xiaokuai.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-xiaoyao-co",
+      "type": "DOMAIN",
+      "domains": [
+        "www.xiaoyao.co",
+        "xiaoyao.co"
+      ],
+      "reason": "关于页列出成都起禾和产品用途，与蚂蚁代理的公司署名及商务邮箱一致；不放行加速节点。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.xiaoyao.co/About.htm",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-zeda-net",
+      "type": "DOMAIN",
+      "domains": [
+        "www.zeda.net",
+        "zeda.net"
+      ],
+      "reason": "律所介绍和联系方式公开业务范围及浙江泽大署名，与公开律所目录对应；未提交咨询或验证法律服务。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.zeda.net/about",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-zhi35-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.zhi35.com",
+        "zhi35.com"
+      ],
+      "reason": "关于页明确社区定位；作者知无不言的 GitHub 项目与站内 live.zhi35.com 链接对应；不放行媒体子域。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.zhi35.com/about",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "readable-20261209-zxstech-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.zxstech.com"
+      ],
+      "reason": "当前官网公开静态脚本含江苏智先生及智慧医保、智能运维介绍，与公开公司资料对应；仅检查静态内容，未执行脚本或医院接口。 本轮只固定已复测的精确主机，域名下其余服务沿用原策略。",
+      "evidence": [
+        "https://www.zxstech.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-readable/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-chaoway-net",
+      "type": "DOMAIN",
+      "domains": [
+        "chaoway.net",
+        "www.chaoway.net"
+      ],
+      "reason": "公司介绍、项目案例、联系和署名对应深圳市超维互动；业务页 /home/ 两轮核验，根域只到同一 www 入口。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://www.chaoway.net/home/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-human-horizons-com",
+      "type": "DOMAIN",
+      "domains": [
+        "cn.human-horizons.com"
+      ],
+      "reason": "原网站语言链接指向中文入口，法律说明列出华人运通上海运营主体；仅中文站，不推断车辆服务或公司经营状态。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://cn.human-horizons.com/main/legal/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-movan-tech",
+      "type": "DOMAIN",
+      "domains": [
+        "www.movan.tech"
+      ],
+      "reason": "维护者仓库直接链接该研究台地址，镜像反向链接同一仓库；核验的是 /goldbach/，不能把根域跳到 /idol/ 记成数学研究台首页。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://github.com/CGandGameEngineLearner/goldbach-proofs",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-wustec-com",
+      "type": "DOMAIN",
+      "domains": [
+        "www.wustec.com"
+      ],
+      "reason": "巨潮上市公司资料列出 www.wustec.com，公开公司主页署名与披露对应；根域没有 A，不收录根域。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://www.cninfo.com.cn/new/snapshot/companyDetailCn?code=002463",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-tencentmaas-com",
+      "type": "DOMAIN",
+      "domains": [
+        "tokenhub.tencentmaas.com"
+      ],
+      "reason": "腾讯云文档明确列为广州、中国大陆接口；无认证的模型目录请求返回 401，证明认证边界可达，不代表模型调用成功；国际入口不收录。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://cloud.tencent.com/document/product/1823/130078",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-agoramdn-com",
+      "type": "DOMAIN",
+      "domains": [
+        "rtls-ingress-prod-cn.agoramdn.com"
+      ],
+      "reason": "官方区域表明确 cn 为中国大陆；两个中国地址通过 TLS 主机名校验并返回 RTMP 握手。未发送账户凭证、connect、createStream、publish 或媒体；不覆盖 ap、eu、na。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://docs.agora.io/en/realtime-media/rtmp-gateway/quickstart",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
+    },
+    {
+      "id": "follow185-20261209-zaohaowu-net",
+      "type": "DOMAIN",
+      "domains": [
+        "hitem3dstatic.zaohaowu.net"
+      ],
+      "reason": "官方页面实际引用该资源主机，官方任务查询文档也列出它；公开 Logo 的 HEAD 响应成功，未下载图片或生成模型；不覆盖 AI 接口及整个父域。 仅收录已核实的精确主机，父域及其他入口保持原策略。",
+      "evidence": [
+        "https://docs.hi3d.ai/zh/api/api-reference/list/query-task",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
+    "529650.xyz",
     "757abc.com",
+    "acghelper.com",
     "ali-doctor.com",
+    "baytfm.com",
     "captive.apple.com",
+    "chaoway.net",
+    "cn.human-horizons.com",
+    "ctzpj.com",
     "dg3yy.com",
     "dggdjt.com",
+    "gacicv.com",
+    "hanbodianzi.com",
+    "hitcard.space",
+    "hitem3dstatic.zaohaowu.net",
     "jlc-bj.com",
     "jlc-jdgf.com",
     "ldboost.com",
+    "liangyuji.com",
     "maafw.com",
+    "mayihttp.com",
     "mb518.com",
+    "mixjia233.com",
+    "orcaterm.com",
+    "paijitang.com",
+    "peidiannao.com",
+    "remo.video",
+    "rtls-ingress-prod-cn.agoramdn.com",
+    "stargame.group",
     "tlkg.com",
+    "tokenhub.tencentmaas.com",
+    "tooldeer.com",
+    "tozzger.com",
+    "tylk.cc",
+    "vpscompass.com",
+    "whgqkj.com",
+    "www.529650.xyz",
     "www.757abc.com",
+    "www.acghelper.com",
+    "www.adachina.com",
     "www.ali-doctor.com",
+    "www.arena-cn.com",
     "www.artd.pro",
+    "www.baytfm.com",
+    "www.chaoway.net",
+    "www.chencao.com",
+    "www.ctzpj.com",
     "www.dg3yy.com",
     "www.dggdjt.com",
+    "www.gacicv.com",
+    "www.goldbach.tech",
+    "www.hanbodianzi.com",
+    "www.hitcard.space",
+    "www.jingxi-wl.com",
     "www.jlc-bj.com",
     "www.jlc-jdgf.com",
     "www.ldboost.com",
+    "www.liangyuji.com",
     "www.lodop.net",
+    "www.mayihttp.com",
     "www.mb518.com",
+    "www.movan.tech",
+    "www.orcaterm.com",
+    "www.paijitang.com",
+    "www.peidiannao.com",
+    "www.remo.video",
+    "www.stargame.group",
     "www.tlkg.com",
+    "www.tooldeer.com",
+    "www.vpscompass.com",
+    "www.whgqkj.com",
+    "www.wustec.com",
     "www.xaippc.com",
-    "www.yixlab.com"
+    "www.xiaodingfang.com",
+    "www.xiaokuai.com",
+    "www.xiaoyao.co",
+    "www.yixlab.com",
+    "www.zeda.net",
+    "www.zhi35.com",
+    "www.zxstech.com",
+    "xiaokuai.com",
+    "xiaoyao.co",
+    "zeda.net",
+    "zhi35.com"
   ]
 }

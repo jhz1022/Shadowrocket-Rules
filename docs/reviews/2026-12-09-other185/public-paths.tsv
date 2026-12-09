@@ -1,0 +1,25 @@
+round	host	path	method	status_tls	exit
+first	www.chaoway.net	/home/	GET	"200	0"	0
+first	geemodel.com	/json-to-template	GET	"200	0"	0
+first	geemodel.com	/docs	GET	"404	0"	0
+first	www.human-horizons.com	/main/	GET	"200	0"	0
+first	www.human-horizons.com	/main/legal/	GET	"200	0"	0
+first	www.movan.tech	/idol/	GET	"200	0"	0
+first	www.movan.tech	/goldbach/	GET	"200	0"	0
+first	www.nexprint.com	/en	GET	"200	0"	0
+first	www.wustec.com	/wus_en/index.php	GET	"200	0"	0
+first	liyunol.com	/	GET	"200	0"	0
+first	www.liyunol.com	/	GET	"200	0"	0
+first	www.jinjiankjjt.com	/captcha.aspx	GET	"200	0"	0
+first	cn.human-horizons.com	/main/	GET	"200	0"	0
+first	cn.human-horizons.com	/main/legal/	GET	"200	0"	0
+first	tokenhub.tencentmaas.com	/v1/models	GET	"401	0"	0
+first	tokenhub-intl.tencentmaas.com	/v1/models	GET	"401	0"	0
+repeat	www.chaoway.net	/home/	GET	"200	0"	0
+repeat	www.movan.tech	/goldbach/	GET	"200	0"	0
+repeat	www.wustec.com	/wus_en/index.php	GET	"200	0"	0
+repeat	cn.human-horizons.com	/main/	GET	"200	0"	0
+repeat	cn.human-horizons.com	/main/legal/	GET	"200	0"	0
+repeat	tokenhub.tencentmaas.com	/v1/models	GET	"401	0"	0
+first	hitem3dstatic.zaohaowu.net	/FE/static/sparc3d-website/ssr-first-page/logo.svg	HEAD	"200	0"	0
+repeat	hitem3dstatic.zaohaowu.net	/FE/static/sparc3d-website/ssr-first-page/logo.svg	HEAD	"200	0"	0

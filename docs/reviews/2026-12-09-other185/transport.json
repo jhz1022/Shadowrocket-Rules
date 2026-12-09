@@ -1,0 +1,63 @@
+{
+  "agora_http_transport": [
+    {
+      "host": "rtls-ingress-prod-cn.agoramdn.com",
+      "ip": "113.133.181.48",
+      "exit": 28,
+      "http_tls_tcp_tls_seconds": "000\t0\t0.032846\t0.109716"
+    },
+    {
+      "host": "rtls-ingress-prod-cn.agoramdn.com",
+      "ip": "113.133.181.49",
+      "exit": 28,
+      "http_tls_tcp_tls_seconds": "000\t0\t0.036205\t0.120512"
+    }
+  ],
+  "agora_greeting_first": [
+    {
+      "host": "rtls-ingress-prod-cn.agoramdn.com",
+      "ip": "113.133.181.48",
+      "interface": "en7",
+      "port": 443,
+      "publish_command_sent": false,
+      "credentials_sent": false,
+      "tls": "TLSv1.2",
+      "hostname_verified": true,
+      "server_greeting_bytes": 1537,
+      "server_version": 3,
+      "rtmp_greeting_valid": true,
+      "seconds": 0.167
+    },
+    {
+      "host": "rtls-ingress-prod-cn.agoramdn.com",
+      "ip": "113.133.181.49",
+      "interface": "en7",
+      "port": 443,
+      "publish_command_sent": false,
+      "credentials_sent": false,
+      "tls": "TLSv1.2",
+      "hostname_verified": true,
+      "server_greeting_bytes": 1537,
+      "server_version": 3,
+      "rtmp_greeting_valid": true,
+      "seconds": 0.162
+    }
+  ],
+  "agora_greeting_repeat": [
+    {
+      "host": "rtls-ingress-prod-cn.agoramdn.com",
+      "ip": "124.236.111.69",
+      "interface": "en7",
+      "port": 443,
+      "publish_command_sent": false,
+      "credentials_sent": false,
+      "tls": "TLSv1.2",
+      "hostname_verified": true,
+      "server_greeting_bytes": 1537,
+      "server_version": 3,
+      "rtmp_greeting_valid": true,
+      "seconds": 0.122
+    }
+  ],
+  "scope": "Only anonymous TLS/RTMP initial greeting. No application connect, createStream, publish, credentials or media."
+}
