@@ -1,0 +1,24 @@
+host	business	evidence	scope
+757abc.com	开博效率软件	https://www.757abc.com/	官网列出软件系列、技术支持和自有帮助站；不覆盖云端产品和帮助站的子域。
+ali-doctor.com	氢离子	https://www.alihealth.cn/zh-CN/about/	阿里健康介绍氢离子业务；根域跳转到同域 www 医学工具首页；未验证问答、账户等业务流程。
+dg3yy.com	东莞市松山湖中心医院	https://www.dg.gov.cn/zwgk/ggqsydwxxgk/wsjk/content/post_3979432.html	市政府医院简介列出官网，两个入口返回医院首页；未验证挂号等业务流程。
+dggdjt.com	东莞轨道交通	https://www.dggdjt.com/	官网公开线路和运营服务，两个入口一致；公司声明列出同一官网；未验证售票流程。
+jlc-bj.com	嘉立创钣金	https://m.jlc.com/portal/server_guide_42908.html	嘉立创下单帮助明确列出 www.jlc-bj.com；根域仅跳到该入口。
+jlc-jdgf.com	嘉立创机电工坊	https://www.jlc-jdgf.com/agreement	社区协议说明嘉立创 FA 归属；深交所披露材料列出该域名；根域跳到 www。
+ldboost.com	雷电加速器	https://www.ldboost.com/about.html	官网关于页列出产品、运营方；App Store 产品说明列出同一官网；只固定官网主机，未核验加速节点。
+maafw.com	MaaFramework	https://github.com/MaaXYZ/MaaFramework	仓库与网站部署流程均使用 maafw.com；www 返回 NXDOMAIN。
+mb518.com	美碧	https://www.mb518.com/	官网展示门店管理软件及具体产品；根域跳到 www；未验证收银、会员和交易流程。
+tlkg.com	天籁K歌	https://www.tlkg.com/	官网公开公司主体、音频技术及产品，两个入口一致；媒体和登录业务未验收。
+www.757abc.com	开博效率软件	https://www.757abc.com/	官网列出软件系列、技术支持和自有帮助站；不覆盖云端产品和帮助站的子域。
+www.ali-doctor.com	氢离子	https://www.alihealth.cn/zh-CN/about/	阿里健康介绍氢离子业务；根域跳转到同域 www 医学工具首页；未验证问答、账户等业务流程。
+www.artd.pro	Art Design Pro	https://github.com/Daymychen/art-design-pro	项目仓库列出 www.artd.pro/docs；根域没有 A，不收录根域。
+www.dg3yy.com	东莞市松山湖中心医院	https://www.dg.gov.cn/zwgk/ggqsydwxxgk/wsjk/content/post_3979432.html	市政府医院简介列出官网，两个入口返回医院首页；未验证挂号等业务流程。
+www.dggdjt.com	东莞轨道交通	https://www.dggdjt.com/	官网公开线路和运营服务，两个入口一致；公司声明列出同一官网；未验证售票流程。
+www.jlc-bj.com	嘉立创钣金	https://m.jlc.com/portal/server_guide_42908.html	嘉立创下单帮助明确列出 www.jlc-bj.com；根域仅跳到该入口。
+www.jlc-jdgf.com	嘉立创机电工坊	https://www.jlc-jdgf.com/agreement	社区协议说明嘉立创 FA 归属；深交所披露材料列出该域名；根域跳到 www。
+www.ldboost.com	雷电加速器	https://www.ldboost.com/about.html	官网关于页列出产品、运营方；App Store 产品说明列出同一官网；只固定官网主机，未核验加速节点。
+www.lodop.net	Lodop	https://www.lodop.net/faq/pp39.html	可访问官网、打印控件文档；根域返回 404，不收录根域。
+www.mb518.com	美碧	https://www.mb518.com/	官网展示门店管理软件及具体产品；根域跳到 www；未验证收银、会员和交易流程。
+www.tlkg.com	天籁K歌	https://www.tlkg.com/	官网公开公司主体、音频技术及产品，两个入口一致；媒体和登录业务未验收。
+www.xaippc.com	西安市知识产权保护中心	https://www.xaippc.com/	官网公开机构和预审服务，知识产权保护中心名录列出该入口；根域向 HTTP 跳转，本轮不收录。
+www.yixlab.com	苏易标签	https://www.yixlab.com/about/	关于页和产品说明确认标签打印软件用途；根域证书过期，不收录根域。

@@ -1,5 +1,5 @@
 {
-  "config_sha256": "ccaa0519c3e20099029cf8e8bf26943958c519ab70eb36851e6cc58db7422b33",
+  "config_sha256": "58111f4da182d7b74abdb143f54ee165c3e520ae11e36cd91a4f8f92cb2163b9",
   "conflicts": 769,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
@@ -60,7 +60,7 @@
     "china4": 344199933,
     "china6": 5431113121878204923695792132194304
   },
-  "mihomo_manifest_sha256": "3b83687c35c41dde1045285482677e6c2040d25ef8b0fd051d0685a49e0a29db",
+  "mihomo_manifest_sha256": "c220d8441fd066ce74351ca963ad7d2b9e7d53c234f8d4f0e0f87d2d57c5c79f",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -367,11 +367,11 @@
   ],
   "output": {
     "dns_port_canaries": 6,
-    "reviewed_route_canaries": 92,
+    "reviewed_route_canaries": 115,
     "routing_canaries": 31,
-    "rules": 147326,
+    "rules": 147349,
     "types": {
-      "DOMAIN": 694,
+      "DOMAIN": 717,
       "DOMAIN-SUFFIX": 136942,
       "DST-PORT": 1,
       "FINAL": 1,
@@ -379,7 +379,7 @@
       "IP-CIDR6": 3420
     }
   },
-  "overrides_sha256": "4b4739d9f8624d5260afee91db0ae877c0de61dced75e758e0228f30a4a7f44b",
+  "overrides_sha256": "f7c3a398dc36ef5b404f3170a6475eb4544e5452e703d8f8737e26bff944e5e2",
   "schema": 1,
   "sources": {
     "apple_cn": {

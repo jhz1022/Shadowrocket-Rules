@@ -7,12 +7,12 @@
     "protected": 33,
     "proxy": 26605,
     "regional": 1085,
-    "reviewed-direct": 74
+    "reviewed-direct": 97
   },
   "files": {
     "Mihomo.yaml": {
-      "bytes": 5423102,
-      "sha256": "94e1f6d86505f3ddb5eb61eaed649dcd3e731649dffee242cd36e7e62b45d784"
+      "bytes": 5423800,
+      "sha256": "edbac558d118bf9d5dc1043685d52ff801b974a661c67fc613c9cee70674ce3e"
     }
   },
   "final_reject_guard": true,
@@ -20,7 +20,7 @@
   "node_state": "UNCONFIGURED_REJECT",
   "schema": 1,
   "settings_sha256": "ffe0a65a1f12ba3129396917ba74408bb3cc63c2ce54b9bcfba2d6adf9342d47",
-  "source_config_sha256": "ccaa0519c3e20099029cf8e8bf26943958c519ab70eb36851e6cc58db7422b33",
-  "source_rules": 147326,
+  "source_config_sha256": "58111f4da182d7b74abdb143f54ee165c3e520ae11e36cd91a4f8f92cb2163b9",
+  "source_rules": 147349,
   "unsupported_udp_guards": 2
 }

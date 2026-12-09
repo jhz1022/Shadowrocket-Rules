@@ -683,9 +683,209 @@
       "evidence": [
         "https://www.universalbeijingresort.com/zh_CN/trade_partners"
       ]
+    },
+    {
+      "id": "dec09-kaibo-web",
+      "type": "DOMAIN",
+      "domains": [
+        "757abc.com",
+        "www.757abc.com"
+      ],
+      "reason": "官网列出软件系列、技术支持和自有帮助站；不覆盖云端产品和帮助站的子域。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.757abc.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-ali-doctor-web",
+      "type": "DOMAIN",
+      "domains": [
+        "ali-doctor.com",
+        "www.ali-doctor.com"
+      ],
+      "reason": "阿里健康介绍氢离子业务；根域跳转到同域 www 医学工具首页；未验证问答、账户等业务流程。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.alihealth.cn/zh-CN/about/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-art-design-pro-web",
+      "type": "DOMAIN",
+      "domains": [
+        "www.artd.pro"
+      ],
+      "reason": "项目仓库列出 www.artd.pro/docs；根域没有 A，不收录根域。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://github.com/Daymychen/art-design-pro",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-dongguan-hospital-web",
+      "type": "DOMAIN",
+      "domains": [
+        "dg3yy.com",
+        "www.dg3yy.com"
+      ],
+      "reason": "市政府医院简介列出官网，两个入口返回医院首页；未验证挂号等业务流程。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.dg.gov.cn/zwgk/ggqsydwxxgk/wsjk/content/post_3979432.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-dongguan-metro-web",
+      "type": "DOMAIN",
+      "domains": [
+        "dggdjt.com",
+        "www.dggdjt.com"
+      ],
+      "reason": "官网公开线路和运营服务，两个入口一致；公司声明列出同一官网；未验证售票流程。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.dggdjt.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-jlc-sheet-metal-web",
+      "type": "DOMAIN",
+      "domains": [
+        "jlc-bj.com",
+        "www.jlc-bj.com"
+      ],
+      "reason": "嘉立创下单帮助明确列出 www.jlc-bj.com；根域仅跳到该入口。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://m.jlc.com/portal/server_guide_42908.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-jlc-community-web",
+      "type": "DOMAIN",
+      "domains": [
+        "jlc-jdgf.com",
+        "www.jlc-jdgf.com"
+      ],
+      "reason": "社区协议说明嘉立创 FA 归属；深交所披露材料列出该域名；根域跳到 www。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.jlc-jdgf.com/agreement",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-ldboost-web",
+      "type": "DOMAIN",
+      "domains": [
+        "ldboost.com",
+        "www.ldboost.com"
+      ],
+      "reason": "官网关于页列出产品、运营方；App Store 产品说明列出同一官网；只固定官网主机，未核验加速节点。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.ldboost.com/about.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-lodop-web",
+      "type": "DOMAIN",
+      "domains": [
+        "www.lodop.net"
+      ],
+      "reason": "可访问官网、打印控件文档；根域返回 404，不收录根域。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.lodop.net/faq/pp39.html",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-maaframework-web",
+      "type": "DOMAIN",
+      "domains": [
+        "maafw.com"
+      ],
+      "reason": "仓库与网站部署流程均使用 maafw.com；www 返回 NXDOMAIN。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://github.com/MaaXYZ/MaaFramework",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-meibi-web",
+      "type": "DOMAIN",
+      "domains": [
+        "mb518.com",
+        "www.mb518.com"
+      ],
+      "reason": "官网展示门店管理软件及具体产品；根域跳到 www；未验证收银、会员和交易流程。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.mb518.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-tianlai-web",
+      "type": "DOMAIN",
+      "domains": [
+        "tlkg.com",
+        "www.tlkg.com"
+      ],
+      "reason": "官网公开公司主体、音频技术及产品，两个入口一致；媒体和登录业务未验收。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.tlkg.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-xian-ip-web",
+      "type": "DOMAIN",
+      "domains": [
+        "www.xaippc.com"
+      ],
+      "reason": "官网公开机构和预审服务，知识产权保护中心名录列出该入口；根域向 HTTP 跳转，本轮不收录。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.xaippc.com/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
+    },
+    {
+      "id": "dec09-suelabel-web",
+      "type": "DOMAIN",
+      "domains": [
+        "www.yixlab.com"
+      ],
+      "reason": "关于页和产品说明确认标签打印软件用途；根域证书过期，不收录根域。 2026-12-09 两家大陆解析、两轮有效 TLS 首页检查支持这些精确入口；不批准整域直连。",
+      "evidence": [
+        "https://www.yixlab.com/about/",
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-additions/README.md"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
-    "captive.apple.com"
+    "757abc.com",
+    "ali-doctor.com",
+    "captive.apple.com",
+    "dg3yy.com",
+    "dggdjt.com",
+    "jlc-bj.com",
+    "jlc-jdgf.com",
+    "ldboost.com",
+    "maafw.com",
+    "mb518.com",
+    "tlkg.com",
+    "www.757abc.com",
+    "www.ali-doctor.com",
+    "www.artd.pro",
+    "www.dg3yy.com",
+    "www.dggdjt.com",
+    "www.jlc-bj.com",
+    "www.jlc-jdgf.com",
+    "www.ldboost.com",
+    "www.lodop.net",
+    "www.mb518.com",
+    "www.tlkg.com",
+    "www.xaippc.com",
+    "www.yixlab.com"
   ]
 }
