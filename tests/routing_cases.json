@@ -1507,5 +1507,155 @@
     "answers": [],
     "policy": "PROXY",
     "routing_dns_requested": true
+  },
+  {
+    "id": "bytevcloudvod-bytevcloudvod.com-foreign",
+    "host": "bytevcloudvod.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "1.1.1.1"
+    ]
+  },
+  {
+    "id": "bytevcloudvod-bytevcloudvod.com-cn",
+    "host": "bytevcloudvod.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "bytevcloudvod-bytevcloudvod.com-no-answer",
+    "host": "bytevcloudvod.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "bytevcloudvod-review-child.bytevcloudvod.com-foreign",
+    "host": "review-child.bytevcloudvod.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "1.1.1.1"
+    ]
+  },
+  {
+    "id": "bytevcloudvod-review-child.bytevcloudvod.com-cn",
+    "host": "review-child.bytevcloudvod.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "bytevcloudvod-review-child.bytevcloudvod.com-no-answer",
+    "host": "review-child.bytevcloudvod.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "withdrawn-ovscdns.net-foreign",
+    "host": "ovscdns.net",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "1.1.1.1"
+    ]
+  },
+  {
+    "id": "withdrawn-ovscdns.net-cn",
+    "host": "ovscdns.net",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "withdrawn-ovscdns.net-unresolved",
+    "host": "ovscdns.net",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "withdrawn-review-child.ovscdns.net-foreign",
+    "host": "review-child.ovscdns.net",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "1.1.1.1"
+    ]
+  },
+  {
+    "id": "withdrawn-review-child.ovscdns.net-cn",
+    "host": "review-child.ovscdns.net",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "withdrawn-review-child.ovscdns.net-unresolved",
+    "host": "review-child.ovscdns.net",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "withdrawn-sinaapp.com-foreign",
+    "host": "sinaapp.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "1.1.1.1"
+    ]
+  },
+  {
+    "id": "withdrawn-sinaapp.com-cn",
+    "host": "sinaapp.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "withdrawn-sinaapp.com-unresolved",
+    "host": "sinaapp.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "withdrawn-review-child.sinaapp.com-foreign",
+    "host": "review-child.sinaapp.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "1.1.1.1"
+    ]
+  },
+  {
+    "id": "withdrawn-review-child.sinaapp.com-cn",
+    "host": "review-child.sinaapp.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "withdrawn-review-child.sinaapp.com-unresolved",
+    "host": "review-child.sinaapp.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
   }
 ]

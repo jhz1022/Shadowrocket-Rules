@@ -93,5 +93,16 @@
         "docs/SOURCE_QUALITY.md"
       ]
     }
+  ],
+  "transition_reviews": [
+    {
+      "id": "b2c3e8267c4bec89af6d1ef2e1400bbefeba338cb5f86cb2c35562eee38a4c5b",
+      "reason": "All 1,634 withdrawn suffixes trace to dnsmasq removals and yield exactly 3,268 root/child DIRECT-to-PROXY changes. All 271 additions are deferred, with no proxy-to-direct changes.",
+      "evidence": [
+        "docs/reviews/2026-12-09/README.md",
+        "docs/reviews/2026-12-09/domains.tsv"
+      ],
+      "expires": "2026-12-23"
+    }
   ]
 }

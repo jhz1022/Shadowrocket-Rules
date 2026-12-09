@@ -173,7 +173,8 @@ def main():
         result = audit(previous=args.compare.read_text() if args.compare else None)
         if args.enforce_changes:
             result['update_guard'] = update_guard.assess(result,
-                json.loads((build.ROOT / 'config/update-policy.json').read_text()))
+                json.loads((build.ROOT / 'config/update-policy.json').read_text()),
+                json.loads((build.ROOT / 'config/source-reviews.json').read_text()))
         if args.output:
             args.output.parent.mkdir(parents=True, exist_ok=True)
             args.output.write_text(json.dumps(result, indent=2, sort_keys=True) + '\n')

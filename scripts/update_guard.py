@@ -2,9 +2,19 @@
 not website counts. This does not establish the correctness of upstream policy.
 """
 import math
+import datetime
+import hashlib
+import json
 
 
-def assess(report, limits):
+def review_id(report, limits):
+    evidence = {key: value for key, value in report.items() if key != 'update_guard'}
+    return hashlib.sha256(json.dumps(
+        {'report': evidence, 'limits': limits}, sort_keys=True,
+        separators=(',', ':')).encode()).hexdigest()
+
+
+def assess(report, limits, reviews=None, today=None):
     required = {'schema', 'max_domain_changes', 'max_domain_change_ratio',
                 'max_proxy_to_direct', 'max_proxy_to_direct_ratio',
                 'max_ip_added_ratio', 'max_ip_removed_ratio'}
@@ -50,8 +60,20 @@ def assess(report, limits):
             if ratio > cap:
                 reasons.append({'metric': family + '_' + direction + '_ratio',
                                 'value': ratio, 'limit': cap})
-    return {'passed': not reasons, 'violations': reasons, 'limits': limits,
+    result = {'passed': not reasons, 'violations': reasons, 'limits': limits,
             'scope': 'Static domain boundary changes and exact China IP membership churn; no live DNS or traffic measurement.'}
+    today = today or datetime.datetime.now(datetime.timezone.utc).date()
+    # A review binds both complete configurations and the full independent audit.
+    # Keep automatic violations visible. IP coverage violations remain blocking.
+    if reasons and to_direct == 0 and all(reason['metric'] in {
+            'domain_changes', 'domain_change_ratio'} for reason in reasons):
+        for review in (reviews or {}).get('transition_reviews', []):
+            if (review.get('id') == review_id(report, limits)
+                    and review.get('reason') and review.get('evidence')
+                    and datetime.date.fromisoformat(review['expires']) >= today):
+                result.update(passed=True, review=review)
+                break
+    return result
 
 
 def ip_delta(before, after):

@@ -3013,12 +3013,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,bilinovel.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,bilinovel.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,binancezh.kim,DIRECT",
     "proxy": "DOMAIN-SUFFIX,binancezh.kim,PROXY",
     "stage": "enhanced-whitelist"
@@ -3417,24 +3411,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,hoyoverse.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,hoyoverse.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,hp-ww.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,hp-ww.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,hp.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,hp.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,hpconnected.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,hpconnected.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {

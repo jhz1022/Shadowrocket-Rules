@@ -21,6 +21,30 @@ class UpdateGuardTests(unittest.TestCase):
                                                 'added_addresses': 0, 'removed_addresses': 0}
                                              for f in ('china4', 'china6')}}
 
+    def test_review_binds_full_candidate_and_cannot_approve_ip_churn(self):
+        report = copy.deepcopy(self.report)
+        report['boundary_policy_changes'] = {'DIRECT -> PROXY': 3000}
+        review = {'id': update_guard.review_id(report, self.limits),
+                  'reason': 'Reviewed individual source withdrawals',
+                  'evidence': ['review.tsv'], 'expires': '2027-01-01'}
+        approvals = {'transition_reviews': [review]}
+        import datetime
+        today = datetime.date(2026, 12, 9)
+        self.assertTrue(update_guard.assess(report, self.limits, approvals, today)['passed'])
+        for field in ('config_sha256', 'previous_config_sha256'):
+            changed = copy.deepcopy(report)
+            changed[field] = 'different'
+            self.assertFalse(update_guard.assess(changed, self.limits, approvals, today)['passed'])
+        self.assertFalse(update_guard.assess(report, self.limits, approvals,
+                         datetime.date(2027, 1, 2))['passed'])
+        changed = copy.deepcopy(report)
+        changed['boundary_policy_changes']['PROXY -> DIRECT'] = 1
+        review['id'] = update_guard.review_id(changed, self.limits)
+        self.assertFalse(update_guard.assess(changed, self.limits, approvals, today)['passed'])
+        report['ip_policy_changes']['china4']['removed_addresses'] = 10000
+        review['id'] = update_guard.review_id(report, self.limits)
+        self.assertFalse(update_guard.assess(report, self.limits, approvals, today)['passed'])
+
     def test_small_daily_changes_pass_but_each_budget_can_stop_publication(self):
         self.report['boundary_policy_changes'] = {'PROXY -> DIRECT': 16}
         self.assertTrue(update_guard.assess(self.report, self.limits)['passed'])
