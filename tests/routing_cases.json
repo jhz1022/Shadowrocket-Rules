@@ -21138,5 +21138,971 @@
     "policy": "PROXY",
     "routing_dns_requested": true,
     "answers": []
+  },
+  {
+    "id": "review125-agefans.com",
+    "host": "agefans.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.agefans.com",
+    "host": "sub.agefans.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-alicloud.com",
+    "host": "alicloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.alicloud.com",
+    "host": "sub.alicloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-binancezh.kim",
+    "host": "binancezh.kim",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.binancezh.kim",
+    "host": "sub.binancezh.kim",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-c.mi.com",
+    "host": "c.mi.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.c.mi.com",
+    "host": "sub.c.mi.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-futuau.com",
+    "host": "futuau.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.futuau.com",
+    "host": "sub.futuau.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-futufin.com",
+    "host": "futufin.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.futufin.com",
+    "host": "sub.futufin.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-futunn.com",
+    "host": "futunn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.futunn.com",
+    "host": "sub.futunn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-fututrade.com",
+    "host": "fututrade.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.fututrade.com",
+    "host": "sub.fututrade.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-fututrustee.com",
+    "host": "fututrustee.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.fututrustee.com",
+    "host": "sub.fututrustee.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-honkaiimpact3.com",
+    "host": "honkaiimpact3.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.honkaiimpact3.com",
+    "host": "sub.honkaiimpact3.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-honkaistarrail.com",
+    "host": "honkaistarrail.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.honkaistarrail.com",
+    "host": "sub.honkaistarrail.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-hotcoin.com",
+    "host": "hotcoin.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.hotcoin.com",
+    "host": "sub.hotcoin.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-hoyo.link",
+    "host": "hoyo.link",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.hoyo.link",
+    "host": "sub.hoyo.link",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-hoyoverse.com",
+    "host": "hoyoverse.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.hoyoverse.com",
+    "host": "sub.hoyoverse.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-inshotapp.com",
+    "host": "inshotapp.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.inshotapp.com",
+    "host": "sub.inshotapp.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-itigerup.com",
+    "host": "itigerup.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.itigerup.com",
+    "host": "sub.itigerup.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-joox.com",
+    "host": "joox.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.joox.com",
+    "host": "sub.joox.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-kimi.ai",
+    "host": "kimi.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.kimi.ai",
+    "host": "sub.kimi.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-ldplayer.net",
+    "host": "ldplayer.net",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.ldplayer.net",
+    "host": "sub.ldplayer.net",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-likee.video",
+    "host": "likee.video",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.likee.video",
+    "host": "sub.likee.video",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-likeevideo.ru",
+    "host": "likeevideo.ru",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.likeevideo.ru",
+    "host": "sub.likeevideo.ru",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-minimax.io",
+    "host": "minimax.io",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.minimax.io",
+    "host": "sub.minimax.io",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-moomoo.com",
+    "host": "moomoo.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.moomoo.com",
+    "host": "sub.moomoo.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-moonshot.ai",
+    "host": "moonshot.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.moonshot.ai",
+    "host": "sub.moonshot.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-pikpak.me",
+    "host": "pikpak.me",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.pikpak.me",
+    "host": "sub.pikpak.me",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-pikpakdrive.com",
+    "host": "pikpakdrive.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.pikpakdrive.com",
+    "host": "sub.pikpakdrive.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-pokemon-unitepgame.com",
+    "host": "pokemon-unitepgame.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.pokemon-unitepgame.com",
+    "host": "sub.pokemon-unitepgame.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-qoder.com",
+    "host": "qoder.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.qoder.com",
+    "host": "sub.qoder.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-ru.ccb.com",
+    "host": "ru.ccb.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.ru.ccb.com",
+    "host": "sub.ru.ccb.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-tantaly.com",
+    "host": "tantaly.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.tantaly.com",
+    "host": "sub.tantaly.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-webnovel.com",
+    "host": "webnovel.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.webnovel.com",
+    "host": "sub.webnovel.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-zenlesszonezero.com",
+    "host": "zenlesszonezero.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.zenlesszonezero.com",
+    "host": "sub.zenlesszonezero.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-gitlab-assets.oss-cn-hongkong.aliyuncs.com",
+    "host": "gitlab-assets.oss-cn-hongkong.aliyuncs.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-api.moonshot.ai",
+    "host": "api.moonshot.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-platform.moonshot.ai",
+    "host": "platform.moonshot.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-platform.kimi.ai",
+    "host": "platform.kimi.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-api.minimax.io",
+    "host": "api.minimax.io",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-platform.minimax.io",
+    "host": "platform.minimax.io",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.kimi.ai",
+    "host": "www.kimi.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-docs.qoder.com",
+    "host": "docs.qoder.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-genshin.hoyoverse.com",
+    "host": "genshin.hoyoverse.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-hsr.hoyoverse.com",
+    "host": "hsr.hoyoverse.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-new.c.mi.com",
+    "host": "new.c.mi.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.lbkrs.com",
+    "host": "www.lbkrs.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-alibabacloud.com",
+    "host": "alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-api.alibabacloud.com",
+    "host": "api.alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.alibabacloud.com",
+    "host": "www.alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-status.alibabacloud.com",
+    "host": "status.alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-cn.alibabacloud.com",
+    "host": "cn.alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.alibabacloud.com",
+    "host": "other.alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.account-cn.alibabacloud.com",
+    "host": "sub.account-cn.alibabacloud.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.gitlab-assets.oss-cn-hongkong.aliyuncs.com",
+    "host": "sub.gitlab-assets.oss-cn-hongkong.aliyuncs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.oss-cn-hongkong.aliyuncs.com",
+    "host": "other.oss-cn-hongkong.aliyuncs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-mi.com",
+    "host": "mi.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.mi.com",
+    "host": "www.mi.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.ccb.com",
+    "host": "www.ccb.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-ccb.com",
+    "host": "ccb.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-account-cn.alibabacloud.com",
+    "host": "account-cn.alibabacloud.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.aliyun.com",
+    "host": "www.aliyun.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-api.moonshot.cn",
+    "host": "api.moonshot.cn",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-api.minimaxi.com",
+    "host": "api.minimaxi.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.kimi.com",
+    "host": "www.kimi.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-platform.kimi.com",
+    "host": "platform.kimi.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.mihoyo.com",
+    "host": "www.mihoyo.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-lbkrs.com",
+    "host": "lbkrs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-activity.lbkrs.com",
+    "host": "activity.lbkrs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-assets.lbkrs.com",
+    "host": "assets.lbkrs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.www.lbkrs.com",
+    "host": "sub.www.lbkrs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-c1.itigergrowtha.com",
+    "host": "c1.itigergrowtha.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.google.cn",
+    "host": "www.google.cn",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.hsbc.com.cn",
+    "host": "www.hsbc.com.cn",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-265.com",
+    "host": "265.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.265.com",
+    "host": "www.265.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.265.com",
+    "host": "other.265.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-calgoncarbon-china.com",
+    "host": "calgoncarbon-china.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.calgoncarbon-china.com",
+    "host": "www.calgoncarbon-china.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.calgoncarbon-china.com",
+    "host": "other.calgoncarbon-china.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-cxacg.com",
+    "host": "cxacg.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.cxacg.com",
+    "host": "www.cxacg.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.cxacg.com",
+    "host": "other.cxacg.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-futuniuniu.com",
+    "host": "futuniuniu.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.futuniuniu.com",
+    "host": "www.futuniuniu.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.futuniuniu.com",
+    "host": "other.futuniuniu.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-kuke.com",
+    "host": "kuke.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.kuke.com",
+    "host": "www.kuke.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.kuke.com",
+    "host": "other.kuke.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-laohu8.com",
+    "host": "laohu8.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.laohu8.com",
+    "host": "www.laohu8.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.laohu8.com",
+    "host": "other.laohu8.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-maa.plus",
+    "host": "maa.plus",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.maa.plus",
+    "host": "www.maa.plus",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.maa.plus",
+    "host": "other.maa.plus",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-miniso.com",
+    "host": "miniso.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.miniso.com",
+    "host": "www.miniso.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.miniso.com",
+    "host": "other.miniso.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-okaapps.com",
+    "host": "okaapps.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.okaapps.com",
+    "host": "www.okaapps.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.okaapps.com",
+    "host": "other.okaapps.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-powercx.com",
+    "host": "powercx.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.powercx.com",
+    "host": "www.powercx.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.powercx.com",
+    "host": "other.powercx.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-tigerbbs.com",
+    "host": "tigerbbs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.tigerbbs.com",
+    "host": "www.tigerbbs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.tigerbbs.com",
+    "host": "other.tigerbbs.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-yostar.net",
+    "host": "yostar.net",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.yostar.net",
+    "host": "www.yostar.net",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-other.yostar.net",
+    "host": "other.yostar.net",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-prts.plus",
+    "host": "prts.plus",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.prts.plus",
+    "host": "www.prts.plus",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-n0vadesktop.com",
+    "host": "n0vadesktop.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.n0vadesktop.com",
+    "host": "www.n0vadesktop.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-qiao-cn.com",
+    "host": "qiao-cn.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-www.qiao-cn.com",
+    "host": "www.qiao-cn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-zh.okaapps.com",
+    "host": "zh.okaapps.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-ir.miniso.com",
+    "host": "ir.miniso.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-web.yostar.net",
+    "host": "web.yostar.net",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.zh.okaapps.com",
+    "host": "sub.zh.okaapps.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-sub.www.265.com",
+    "host": "sub.www.265.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-ir.kuke.com",
+    "host": "ir.kuke.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-static.tigerbbs.com",
+    "host": "static.tigerbbs.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-child.static.tigerbbs.com",
+    "host": "child.static.tigerbbs.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-webcnstatic.yostar.net",
+    "host": "webcnstatic.yostar.net",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-child.webcnstatic.yostar.net",
+    "host": "child.webcnstatic.yostar.net",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-static.powercx.com",
+    "host": "static.powercx.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-child.static.powercx.com",
+    "host": "child.static.powercx.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-ms.kuke.com",
+    "host": "ms.kuke.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-child.ms.kuke.com",
+    "host": "child.ms.kuke.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-cdn.zh.okaapps.com",
+    "host": "cdn.zh.okaapps.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "review125-child.cdn.zh.okaapps.com",
+    "host": "child.cdn.zh.okaapps.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
   }
 ]

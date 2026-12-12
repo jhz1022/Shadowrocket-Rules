@@ -329,20 +329,21 @@ class PublishedSnapshotTests(unittest.TestCase):
                    'account-cn.alibabacloud.com', 'captive.apple.com', 'time.apple.com',
                    'apps.apple.com', 'swcdn.apple.com', 'download.windowsupdate.com',
                    'dl.delivery.mp.microsoft.com', 'officecdn.microsoft.com',
-                   'sub.0.cn.pool.ntp.org', 'sub.account-cn.alibabacloud.com',
-                   'api.alibabacloud.com', 'cn.alibabacloud.com', 'status.alibabacloud.com']
+                   'sub.0.cn.pool.ntp.org']
         for host in direct:
             with self.subTest(host=host):
                 self.assertEqual(b.match_rules(rules, host, port=443), 'DIRECT')
                 self.assertEqual(b.match_rules(rules, host, port=53), 'REJECT')
         for host in ['0.pool.ntp.org', '0.jp.pool.ntp.org',
                      'hsbc.com.cn.example.net', 'www.hsbc.com.hk', 'www.hsbc.com',
-                     'account-cn.alibabacloud.com.example.net',
+                     'sub.account-cn.alibabacloud.com', 'account-cn.alibabacloud.com.example.net',
+                     'api.alibabacloud.com', 'cn.alibabacloud.com', 'status.alibabacloud.com',
                      'copilot.microsoft.com', 'api.openai.com', 'claude.ai', 'www.netflix.com',
                      'tv.apple.com', 'news.apple.com', 'apple-relay.cloudflare.com',
                      'other.apple.com', 'other.microsoft.com', 'other.akadns.net']:
             with self.subTest(host=host):
                 self.assertEqual(b.match_rules(rules, host, port=443), 'PROXY')
+                self.assertEqual(b.match_rules(rules, host, port=53), 'REJECT')
 
     def test_local_management_names_use_direct_local_dns_policy(self):
         rules = b.rule_lines(self.conf)

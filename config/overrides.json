@@ -1,9 +1,13 @@
 {
   "proxy_suffix": [
+    "agefans.com",
+    "alicloud.com",
     "anthropic.com",
     "apple-relay.apple.com",
     "apple-relay.cloudflare.com",
     "apple.news",
+    "binancezh.kim",
+    "c.mi.com",
     "chatgpt.com",
     "claude.ai",
     "claude.com",
@@ -12,11 +16,31 @@
     "copilot.microsoft.com",
     "disneyplus.com",
     "dssott.com",
+    "futuau.com",
+    "futufin.com",
+    "futunn.com",
+    "fututrade.com",
+    "fututrustee.com",
     "github.com",
     "github.io",
     "githubassets.com",
     "githubusercontent.com",
     "googlevideo.com",
+    "honkaiimpact3.com",
+    "honkaistarrail.com",
+    "hotcoin.com",
+    "hoyo.link",
+    "hoyoverse.com",
+    "inshotapp.com",
+    "itigerup.com",
+    "joox.com",
+    "kimi.ai",
+    "ldplayer.net",
+    "likee.video",
+    "likeevideo.ru",
+    "minimax.io",
+    "moomoo.com",
+    "moonshot.ai",
     "netflix.com",
     "news-edge.apple.com",
     "news-events.apple.com",
@@ -26,15 +50,23 @@
     "oaistatic.com",
     "oaiusercontent.com",
     "openai.com",
+    "pikpak.me",
+    "pikpakdrive.com",
+    "pokemon-unitepgame.com",
+    "qoder.com",
     "qwen.ai",
     "qwenlm.ai",
+    "ru.ccb.com",
     "spotify.com",
     "sydney.bing.com",
     "t.me",
+    "tantaly.com",
     "telegram.org",
     "tv.apple.com",
+    "webnovel.com",
     "youtu.be",
-    "youtube.com"
+    "youtube.com",
+    "zenlesszonezero.com"
   ],
   "schema": 2,
   "omit_ordinary_direct_suffixes": [
@@ -69,6 +101,7 @@
     "agoramdn.com",
     "aihao.cc",
     "ali-doctor.com",
+    "alibabacloud.com",
     "anwaben.com",
     "anzz.site",
     "arena-cn.com",
@@ -1357,46 +1390,259 @@
         "https://www.sztbkj.com/",
         "https://www.chongdiantou.com/brand/1765277719822.html"
       ]
+    },
+    {
+      "id": "review125-265-com",
+      "type": "DOMAIN",
+      "domains": [
+        "265.com",
+        "www.265.com"
+      ],
+      "reason": "中文导航主页及其站内跳转，保留两个已核实的精确入口。",
+      "evidence": [
+        "https://www.265.com/faq/"
+      ]
+    },
+    {
+      "id": "review125-calgoncarbon-china-com",
+      "type": "DOMAIN",
+      "domains": [
+        "calgoncarbon-china.com",
+        "www.calgoncarbon-china.com"
+      ],
+      "reason": "卡尔冈炭素苏州公司的中文产品站及 www 入口。",
+      "evidence": [
+        "https://www.calgoncarbon-china.com/",
+        "https://calgoncarbon-china.com/"
+      ]
+    },
+    {
+      "id": "review125-cxacg-com",
+      "type": "DOMAIN",
+      "domains": [
+        "cxacg.com",
+        "www.cxacg.com"
+      ],
+      "reason": "上海橙心社的官网和 www。根域复测返回 301，www 两端均为 200。",
+      "evidence": [
+        "https://www.cxacg.com/20.html"
+      ]
+    },
+    {
+      "id": "review125-futuniuniu-com",
+      "type": "DOMAIN",
+      "domains": [
+        "futuniuniu.com",
+        "www.futuniuniu.com"
+      ],
+      "reason": "深圳富途研发主体的公司介绍页及 www，其他证券服务按具体入口处理。",
+      "evidence": [
+        "https://www.futuniuniu.com/"
+      ]
+    },
+    {
+      "id": "review125-kuke-com",
+      "type": "DOMAIN",
+      "domains": [
+        "kuke.com",
+        "www.kuke.com",
+        "ms.kuke.com"
+      ],
+      "reason": "库客数字音乐图书馆的公开网页入口。ms.kuke.com 及其播放器脚本可达。",
+      "evidence": [
+        "https://ms.kuke.com/",
+        "https://lib.njust.edu.cn/_upload/article/files/fc/a3/6770c92e4921a6a100afc6f4c329/f5dd7bd8-f1e2-45a1-ac5c-931443e40ee7.pdf#page=72"
+      ]
+    },
+    {
+      "id": "review125-laohu8-com",
+      "type": "DOMAIN",
+      "domains": [
+        "laohu8.com",
+        "www.laohu8.com"
+      ],
+      "reason": "老虎社区首页及国内客户公告；社区图片和脚本分别按实际来源核对。",
+      "evidence": [
+        "https://www.laohu8.com/"
+      ]
+    },
+    {
+      "id": "review125-maa-plus",
+      "type": "DOMAIN",
+      "domains": [
+        "maa.plus",
+        "www.maa.plus"
+      ],
+      "reason": "MAA 项目官网及 www 跳转，外部代码托管和下载域独立匹配。",
+      "evidence": [
+        "https://github.com/MaaAssistantArknights"
+      ]
+    },
+    {
+      "id": "review125-miniso-com",
+      "type": "DOMAIN",
+      "domains": [
+        "miniso.com",
+        "www.miniso.com"
+      ],
+      "reason": "名创优品官网及 www，其他地区业务按主机匹配。",
+      "evidence": [
+        "https://www.miniso.com/Brand/"
+      ]
+    },
+    {
+      "id": "review125-n0vadesktop-com",
+      "type": "DOMAIN",
+      "domains": [
+        "n0vadesktop.com"
+      ],
+      "reason": "人工桌面中文官网，保留裸域。",
+      "evidence": [
+        "https://n0vadesktop.com/"
+      ]
+    },
+    {
+      "id": "review125-okaapps-com",
+      "type": "DOMAIN",
+      "domains": [
+        "okaapps.com",
+        "www.okaapps.com",
+        "zh.okaapps.com",
+        "cdn.zh.okaapps.com"
+      ],
+      "reason": "Oka Apps 官网及中文站，保留 zh.okaapps.com 既有回归。中文站样式来自 cdn.zh.okaapps.com。",
+      "evidence": [
+        "https://zh.okaapps.com/blog",
+        "https://zh.okaapps.com/"
+      ]
+    },
+    {
+      "id": "review125-powercx-com",
+      "type": "DOMAIN",
+      "domains": [
+        "powercx.com",
+        "www.powercx.com",
+        "static.powercx.com"
+      ],
+      "reason": "PowerCX 官方网站和中文帮助中心。问卷帮助页引用 static.powercx.com 的图片和脚本。",
+      "evidence": [
+        "https://www.powercx.com/en/agreement",
+        "https://www.powercx.com/help/23"
+      ]
+    },
+    {
+      "id": "review125-prts-plus",
+      "type": "DOMAIN",
+      "domains": [
+        "prts.plus"
+      ],
+      "reason": "PRTS Plus 作业分享站，裸域正常，www 两端均证书失败。",
+      "evidence": [
+        "https://github.com/MaaAssistantArknights/MaaAssistantArknights/issues/16300"
+      ]
+    },
+    {
+      "id": "review125-qiao-cn-com",
+      "type": "DOMAIN",
+      "domains": [
+        "qiao-cn.com"
+      ],
+      "reason": "上游 @cn 仅标记精确主机。保留原有精确范围，子域走代理。",
+      "evidence": [
+        "https://github.com/v2fly/domain-list-community/blob/af726614e140010acaafbc8f2c26899ba048de1e/data/google"
+      ],
+      "community_check": {
+        "entry": "geolocation-!cn",
+        "attribute": "cn"
+      }
+    },
+    {
+      "id": "review125-tigerbbs-com",
+      "type": "DOMAIN",
+      "domains": [
+        "tigerbbs.com",
+        "www.tigerbbs.com",
+        "static.tigerbbs.com"
+      ],
+      "reason": "裸域与 www 跳转至老虎社区中文站。社区文章图片在 static.tigerbbs.com 上。",
+      "evidence": [
+        "https://www.laohu8.com/",
+        "https://www.laohu8.com/post/694499639"
+      ]
+    },
+    {
+      "id": "review125-yostar-net",
+      "type": "DOMAIN",
+      "domains": [
+        "yostar.net",
+        "www.yostar.net",
+        "webcnstatic.yostar.net"
+      ],
+      "reason": "悠星网络企业官网，游戏和账号入口单独判断。企业站脚本和样式来自 webcnstatic.yostar.net。",
+      "evidence": [
+        "https://www.yostar.net/pc/html/new.html?id=70&lang=cn",
+        "https://www.yostar.net/"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
+    "265.com",
     "529650.xyz",
     "757abc.com",
     "acghelper.com",
     "ali-doctor.com",
     "baytfm.com",
+    "calgoncarbon-china.com",
     "captive.apple.com",
+    "cdn.zh.okaapps.com",
     "chaoway.net",
     "cn.human-horizons.com",
     "ctzpj.com",
+    "cxacg.com",
     "dg3yy.com",
     "dggdjt.com",
+    "futuniuniu.com",
     "gacicv.com",
     "hanbodianzi.com",
     "hitcard.space",
     "hitem3dstatic.zaohaowu.net",
     "jlc-bj.com",
     "jlc-jdgf.com",
+    "kuke.com",
+    "laohu8.com",
     "ldboost.com",
     "liangyuji.com",
+    "maa.plus",
     "maafw.com",
     "mayihttp.com",
     "mb518.com",
+    "miniso.com",
     "mixjia233.com",
+    "ms.kuke.com",
+    "n0vadesktop.com",
+    "okaapps.com",
     "orcaterm.com",
     "paijitang.com",
     "peidiannao.com",
+    "powercx.com",
+    "prts.plus",
+    "qiao-cn.com",
     "remo.video",
     "rtls-ingress-prod-cn.agoramdn.com",
     "stargame.group",
+    "static.powercx.com",
+    "static.tigerbbs.com",
     "sztbkj.com",
+    "tigerbbs.com",
     "tlkg.com",
     "tokenhub.tencentmaas.com",
     "tooldeer.com",
     "tozzger.com",
     "tylk.cc",
     "vpscompass.com",
+    "webcnstatic.yostar.net",
     "whgqkj.com",
+    "www.265.com",
     "www.529650.xyz",
     "www.757abc.com",
     "www.acghelper.com",
@@ -1405,11 +1651,14 @@
     "www.arena-cn.com",
     "www.artd.pro",
     "www.baytfm.com",
+    "www.calgoncarbon-china.com",
     "www.chaoway.net",
     "www.chencao.com",
     "www.ctzpj.com",
+    "www.cxacg.com",
     "www.dg3yy.com",
     "www.dggdjt.com",
+    "www.futuniuniu.com",
     "www.gacicv.com",
     "www.goldbach.tech",
     "www.hanbodianzi.com",
@@ -1417,18 +1666,25 @@
     "www.jingxi-wl.com",
     "www.jlc-bj.com",
     "www.jlc-jdgf.com",
+    "www.kuke.com",
+    "www.laohu8.com",
     "www.ldboost.com",
     "www.liangyuji.com",
     "www.lodop.net",
+    "www.maa.plus",
     "www.mayihttp.com",
     "www.mb518.com",
+    "www.miniso.com",
     "www.movan.tech",
+    "www.okaapps.com",
     "www.orcaterm.com",
     "www.paijitang.com",
     "www.peidiannao.com",
+    "www.powercx.com",
     "www.remo.video",
     "www.stargame.group",
     "www.sztbkj.com",
+    "www.tigerbbs.com",
     "www.tlkg.com",
     "www.tooldeer.com",
     "www.vpscompass.com",
@@ -1439,18 +1695,26 @@
     "www.xiaokuai.com",
     "www.xiaoyao.co",
     "www.yixlab.com",
+    "www.yostar.net",
     "www.zeda.net",
     "www.zhi35.com",
     "www.zxstech.com",
     "xiaokuai.com",
     "xiaoyao.co",
+    "yostar.net",
     "zeda.net",
+    "zh.okaapps.com",
     "zhi35.com"
   ],
   "proxy_exact": [
+    "api.alibabacloud.com",
+    "cn.alibabacloud.com",
     "collaborateppe.download.prss.microsoft.com",
+    "gitlab-assets.oss-cn-hongkong.aliyuncs.com",
     "msdn.download.prss.microsoft.com",
+    "status.alibabacloud.com",
     "surface.download.prss.microsoft.com",
-    "time.hko.hk"
+    "time.hko.hk",
+    "www.lbkrs.com"
   ]
 }

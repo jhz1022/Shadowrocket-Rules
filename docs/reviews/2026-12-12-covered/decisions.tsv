@@ -1,0 +1,51 @@
+原规则范围	处理	保留的精确直连	业务	依据	公开资料
+265.com	仅列出的主机直连，其余代理	265.com、www.265.com	Google 旗下中文网址导航	站内帮助说明了 Google 265 的导航用途，裸域跳至 www。直连和代理都能完成首页握手，国内入口有独立业务证据。	https://www.265.com/faq/
+agefans.com	后缀代理		AGE 官方发布页列出的旧域	发布页列出此域，代理侧当前跳至 www.agedm.io；直连握手失败。与 age.tv 的跳转结果相符。	https://github.com/agefanscom/website
+alibabacloud.com	仅列出的主机直连，其余代理	account-cn.alibabacloud.com	阿里云国际站、OpenAPI 和中国账号入口	国际站标注 @!cn，同时存在四条 @cn 精确记录。官方把 api 列作国际门户，项目清单也要求代理；account-cn 实测跳往 www.aliyun.com。	https://next.api.alibabacloud.com/openmeta/guide https://docs.qoder.cn/user-guide/firewall-configuration
+alicloud.com	后缀代理		阿里云国际站历史别名	裸域先到 www，代理侧 www 进一步指向 intl.aliyun.com。v2fly 明示 @!cn，别名与国内账号入口用途不同。	https://developer.aliyun.com/ask/249046
+binancezh.kim	后缀代理		交易平台历史中文域名候选	v2fly 归入 Binance，裸域与 www 在两端均证书校验失败。未取得平台对该地址的当前认证。	https://www.binance.com/en/official-verification
+c.mi.com	后缀代理		小米海外社区	上游明确标记海外用途。Win11 未得到可用 A，Mac 代理有响应。new.c.mi.com 也位于该后缀下。	https://new.c.mi.com/global/
+calgoncarbon-china.com	仅列出的主机直连，其余代理	calgoncarbon-china.com、www.calgoncarbon-china.com	卡尔冈炭素苏州中文站	根域与 www 均能访问，中文产品、公司名称及联系方式一致。没有证据将未列子域一并视为中国站。	https://www.calgoncarbon-china.com/ https://calgoncarbon-china.com/
+cxacg.com	仅列出的主机直连，其余代理	cxacg.com、www.cxacg.com	上海橙心社动漫媒体	团队自述位于上海。直连根域首次超时，复测取得 301，www 两端都取得 200。公开介绍明确单列外部发布平台。	https://www.cxacg.com/20.html
+futuau.com	后缀代理		Moomoo 澳大利亚业务	澳洲官方帮助页列出本域邮件地址；www 在代理侧跳转到 www.moomoo.com，支持区域业务关联。	https://www.moomoo.com/au/support/topic6_450
+futufin.com	后缀代理		富途证券开户推广	根域转到 www，公开页标题明确为港美股开户服务。双端都能接入，入口用途支持与境外开户链保持一致。	https://www.futufin.com/
+futuniuniu.com	仅列出的主机直连，其余代理	futuniuniu.com、www.futuniuniu.com	深圳市富途网络技术介绍站	官网列深圳研发主体，裸域和 www 均返回 200，有同一备案自述。公司介绍页与境外交易入口可以分开。	https://www.futuniuniu.com/
+futunn.com	后缀代理		富途牛牛港美股及香港站	官网提供香港站及跨市场行情，www 按路径或地区跳转。根域直连可达并不能证明各地区账号共用国内入口。	https://www.futunn.com/hk/?lang=zh-hk
+fututrade.com	后缀代理		富途行情与 Moomoo 跳转	www 代理侧转到 Moomoo；qtcard 子域有公开行情介绍，范围超过单个首页。	https://qtcard.fututrade.com/intro/national-comprehensive-quotation?is_professional=0&type=5
+fututrustee.com	后缀代理		富途香港信托	信托官网明确列香港机构和本域联系方式。本次 439 说明入口有限制，不能当成信托服务实测成功。	https://www.fututrust.com/
+gitlab-assets.oss-cn-hongkong.aliyuncs.com	精确代理		GitLab 香港对象存储桶	上游列出精确主机，双端根路径 403，符合受限资源入口的可能表现，尚无实际公开对象下载证据。	https://github.com/v2fly/domain-list-community/blob/af726614e140010acaafbc8f2c26899ba048de1e/data/gitlab#L6
+honkaiimpact3.com	后缀代理		崩坏 3 国际入口	根域和 www 指向 honkaiimpact3.hoyoverse.com，两端均有跳转。目标是海外发行站点。	https://honkaiimpact3.hoyoverse.com/
+honkaistarrail.com	后缀代理		星穹铁道国际站别名	www 在代理侧跳到 hsr.hoyoverse.com。裸域两侧证书校验都失败，必须区分这两个入口。	https://hsr.hoyoverse.com/
+hotcoin.com	后缀代理		Hotcoin 国际交易平台	公开介绍面向全球，根域两侧转到 www，Win11 未取得 www 可用地址。入口跳转不代表账户服务正常。	https://www.hotcoin.com/en_US/support/hotcoin-introduction/
+hoyo.link	后缀代理		HoYoverse 活动短链	官方活动公告实际使用该短链。根路径拒绝 HEAD，具体目标由短码决定，不能假定都是大陆地址。	https://zenless.hoyoverse.com/en-us/news/167563
+hoyoverse.com	后缀代理		HoYoverse 全球发行平台	www 与 genshin 子域均有业务页面，多款国际游戏旧域也指向该后缀。其覆盖面包括活动、社区与账号。	https://genshin.hoyoverse.com/en/news/detail/28606
+inshotapp.com	后缀代理		InShot 视频编辑应用及条款	站点和服务条款对应 InShot Inc.，两个入口均可访问。未见把整个应用域限定为中国版的材料。	https://inshotapp.com/website/policy/VTM/TermsOfUse.html
+itigerup.com	后缀代理		老虎国际服务与公开条款	www 的服务披露列出境外证券主体，当前首页为港美股行情，裸域先转至 www。	https://www.itigerup.com/hans/info/terms-and-conditions
+joox.com	后缀代理		JOOX 区域音乐平台	官方提供香港、马来西亚等渠道。主页重定向受区域影响，音频授权、账号及内容区均未验证。	https://www.joox.com/en_all/mobile/contact.html
+kimi.ai	后缀代理		Kimi 国际站及开放平台	www.kimi.ai 呈现国际站，platform.moonshot.ai 跳到 platform.kimi.ai。官方同时维护 kimi.com 中文平台。	https://platform.kimi.ai/en https://platform.kimi.com/
+kuke.com	仅列出的主机直连，其余代理	kuke.com、www.kuke.com、ms.kuke.com	库客数字音乐图书馆	两地都能打开中文入口，高校资料可核对机构服务。另有独立投资者关系等子站，不能由一个首页推及整个域族。	https://ms.kuke.com/ https://lib.njust.edu.cn/_upload/article/files/fc/a3/6770c92e4921a6a100afc6f4c329/f5dd7bd8-f1e2-45a1-ac5c-931443e40ee7.pdf#page=72
+laohu8.com	仅列出的主机直连，其余代理	laohu8.com、www.laohu8.com	老虎社区、国内公开说明	官网有中文社区及境内客户服务说明，两个入口均可达。社区访问与跨地区账户、交易用途不同。	https://www.laohu8.com/
+lbkrs.com	仅 www.lbkrs.com 代理，其余沿用原策略		长桥跨区平台与静态资源	www 跳到 longbridge.com，根路径 410；assets 子域托管香港主体文件，解析另有国内 CDN 线索。	https://assets.lbkrs.com/uploads/whale-site/Whale%20Private%20cn.pdf#page=1 https://activity.lbkrs.com/
+ldplayer.net	后缀代理		雷电模拟器海外发行站	英文官网明确为 LDPlayer。Win11 根域和 www 均 403；代理根域跳转、www 返回 200，现有网页对照支持代理。	https://www.ldplayer.net/about
+likee.video	后缀代理		Likee 全球短视频社区	官方介绍明确为全球社区。国内出现重定向，代理取得页面。账号、作品播放和分区未验收。	https://likee.video/m_about
+likeevideo.ru	后缀代理		Likee 俄语区站点	官方俄语移动站有登录、评论及分享入口，同主机两侧响应方式不同。区域依据来自实际内容。	https://mobile.likeevideo.ru/?lang=ru
+maa.plus	仅列出的主机直连，其余代理	maa.plus、www.maa.plus	MAA 开源项目网站	维护组织公开列出 maa.plus。裸域两侧都可达，www 跳回同一主机；项目另有外部代码托管和下载来源。	https://github.com/MaaAssistantArknights
+minimax.io	后缀代理		MiniMax 全球 API 和开放平台	官方 CLI 分列全球 api.minimax.io 与中国 api.minimaxi.com。两个 API 根路径都返回 404，平台有独立重定向；原配置两者均直连。	https://github.com/MiniMax-AI/cli/blob/main/README.md https://github.com/MiniMax-AI/MiniMax-MCP
+miniso.com	仅列出的主机直连，其余代理	miniso.com、www.miniso.com	名创优品国内公司及全球品牌网站	根域和 www 有相同中文备案自述且大陆可达，官网同时列出全球门店和国际市场。	https://www.miniso.com/Brand/
+moomoo.com	后缀代理		Moomoo 多地区投资平台	官方列出不同服务地区，澳洲和富途旧域均指向它。Win11 入口握手失败，代理侧可完成跳转。	https://www.moomoo.com/us/learn/moomoo-available-countries
+moonshot.ai	后缀代理		Moonshot 国际 API 与控制台	platform.moonshot.ai 实测跳到 platform.kimi.ai。官方工具文档列两套平台，api.moonshot.ai 与 api.moonshot.cn 均有 TLS 应答。	https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/configuration/config-files.md https://github.com/MoonshotAI/kimi-code/blob/main/docs/en/guides/getting-started.md https://platform.kimi.ai/en
+n0vadesktop.com	仅列出的主机直连，其余代理	n0vadesktop.com	人工桌面与鹿鸣动态壁纸	根域可见中文官网，使用分区 CDN。www 无有效接入，上游又将它归在 HoYoverse。中文网页证据不能覆盖产品的全部后台。	https://n0vadesktop.com/
+okaapps.com	仅列出的主机直连，其余代理	okaapps.com、www.okaapps.com、zh.okaapps.com、cdn.zh.okaapps.com	Oka Apps 多语言软件站	官网有中英文页面和备案自述，www 回到根域。项目还单列了 zh.okaapps.com 的正则遗漏回归，整域翻转可能破坏既有预期。	https://zh.okaapps.com/blog https://zh.okaapps.com/
+pikpak.me	后缀代理		PikPak 云盘会员与账户站	官方会员协议直接使用该域。根域两端均跳转到同一主机下的其他路径，www 未取得有效页面。私有文件链路未测试。	https://pikpak.me/zh-CN/policy/membership-agreement
+pikpakdrive.com	后缀代理		PikPak 云盘和付费服务入口	付费条款与本域绑定，www 代理侧转向 mypikpak.com。当前用户会话可能跨多个域名。	https://pikpakdrive.com/en-US/policy/membership-agreement/2026-03-01
+pokemon-unitepgame.com	后缀代理		Pokémon UNITE 多语言宣传与漫画站	www 有日语、中文等不同语言的作品页面；两端均到达同一站点。宣传站可用不代表国服账号或对战链路。	https://www.pokemon-unitepgame.com/gallery/index.html?lang=ja-JP
+powercx.com	仅列出的主机直连，其余代理	powercx.com、www.powercx.com、static.powercx.com	北京风铃用户调研和问卷平台	服务条款列出北京运营主体，根域跳至 www，官网有北京备案自述。问卷项目可能另用业务子域。	https://www.powercx.com/en/agreement https://www.powercx.com/help/23
+prts.plus	仅列出的主机直连，其余代理	prts.plus	PRTS Plus 作业分享站	MAA 社区记录使用裸域，现场首页标题吻合，两端均响应。www 两侧均证书失败，不能照搬裸域结论。	https://github.com/MaaAssistantArknights/MaaAssistantArknights/issues/16300
+qiao-cn.com	仅列出的主机直连，其余代理	qiao-cn.com	Google 区域名单中的精确入口	v2fly 只标注 full:qiao-cn.com @cn。增强表额外引入了后缀，裸域与 www 这次均没有可用 HTTPS 证据。	https://github.com/v2fly/domain-list-community/blob/af726614e140010acaafbc8f2c26899ba048de1e/data/google#L678
+qoder.com	后缀代理		Qoder 国际开发工具与登录服务	国际域的官网、www 和文档入口均取得响应。中国账号例外位于 account-cn.alibabacloud.com，并不能证明整个 qoder.com 应直连。	https://docs.qoder.com/troubleshooting/common-issue https://docs.qoder.cn/user-guide/firewall-configuration
+ru.ccb.com	后缀代理		建行俄罗斯子行	建行俄站公开文件列明俄罗斯机构，两端 HTTPS 均响应。国内解析命中国地址表，但主体及业务明确在俄罗斯。	https://ru.ccb.com/lng/russia/old/en/about_us/index.shtml
+tantaly.com	后缀代理		Tantaly 跨境零售站	官方支持页区分品牌商店的购买渠道。根域跳转至 www，两个路径均能接入，未识别到独立中国商城。	https://support.tantaly.com/hc/en-us/articles/52413217076889-What-are-the-differences-between-purchasing-from-the-Tantaly-official-website-and-purchasing-from-the-Amazon-store-Packaging-price-shipping-costs-etc
+tigerbbs.com	仅列出的主机直连，其余代理	tigerbbs.com、www.tigerbbs.com、static.tigerbbs.com	老虎社区跳转域	裸域和 www 都跳向 www.laohu8.com；社区目标站提供国内客户说明。现有证据只覆盖这两个跳转点。	https://www.laohu8.com/ https://www.laohu8.com/post/694499639
+webnovel.com	后缀代理		WebNovel 国际阅读与创作平台	公开创作活动和隐私页面对应国际平台。国内根域两次超时，代理侧 403，只能确认服务拒绝了探测请求。	https://www.webnovel.com/privacy_policy
+yostar.net	仅列出的主机直连，其余代理	yostar.net、www.yostar.net、webcnstatic.yostar.net	悠星网络企业网站	官网明确列上海总部和多个海外分支。裸域及 www 均可达，别名链包含 web.yostar.net，业务范围超出官网。	https://www.yostar.net/pc/html/new.html?id=70&lang=cn https://www.yostar.net/
+zenlesszonezero.com	后缀代理		绝区零海外站别名	裸域与 www 均转向 zenless.hoyoverse.com，解析还出现东北亚负载均衡线索，目标站有官方活动页。	https://zenless.hoyoverse.com/en-us/news/167563

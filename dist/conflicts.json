@@ -1,6 +1,18 @@
 [
   {
     "action": "drop-direct",
+    "direct": "DOMAIN,api.alibabacloud.com,DIRECT",
+    "proxy": "DOMAIN,api.alibabacloud.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,cn.alibabacloud.com,DIRECT",
+    "proxy": "DOMAIN,cn.alibabacloud.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
     "direct": "DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN,collaborateppe.download.prss.microsoft.com,PROXY",
     "stage": "ordinary-sources"
@@ -13,14 +25,206 @@
   },
   {
     "action": "drop-direct",
+    "direct": "DOMAIN,status.alibabacloud.com,DIRECT",
+    "proxy": "DOMAIN,status.alibabacloud.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
     "direct": "DOMAIN,surface.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN,surface.download.prss.microsoft.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,agefans.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,agefans.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,alicloud.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,alicloud.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "proxy-first-exception",
+    "direct": "DOMAIN-SUFFIX,aliyuncs.com,DIRECT",
+    "proxy": "DOMAIN,gitlab-assets.oss-cn-hongkong.aliyuncs.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,binancezh.kim,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,binancezh.kim,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "proxy-first-exception",
+    "direct": "DOMAIN-SUFFIX,ccb.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,ru.ccb.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,futuau.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,futuau.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,futufin.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,futufin.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,futunn.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,futunn.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,fututrade.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,fututrade.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,fututrustee.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,fututrustee.com,PROXY",
     "stage": "ordinary-sources"
   },
   {
     "action": "proxy-first-exception",
     "direct": "DOMAIN-SUFFIX,hko.hk,DIRECT",
     "proxy": "DOMAIN,time.hko.hk,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,honkaiimpact3.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,honkaiimpact3.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,honkaistarrail.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,honkaistarrail.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,hotcoin.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,hotcoin.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,hoyo.link,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,hoyo.link,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,hoyoverse.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,hoyoverse.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,inshotapp.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,inshotapp.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,itigerup.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,itigerup.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,joox.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,joox.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,kimi.ai,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,kimi.ai,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "proxy-first-exception",
+    "direct": "DOMAIN-SUFFIX,lbkrs.com,DIRECT",
+    "proxy": "DOMAIN,www.lbkrs.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,ldplayer.net,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,ldplayer.net,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,likee.video,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,likee.video,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,likeevideo.ru,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,likeevideo.ru,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "proxy-first-exception",
+    "direct": "DOMAIN-SUFFIX,mi.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,c.mi.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,minimax.io,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,minimax.io,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,moomoo.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,moomoo.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,moonshot.ai,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,moonshot.ai,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,pikpak.me,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,pikpak.me,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,pikpakdrive.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,pikpakdrive.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,pokemon-unitepgame.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,pokemon-unitepgame.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,qoder.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,qoder.com,PROXY",
     "stage": "ordinary-sources"
   },
   {
@@ -37,6 +241,36 @@
   },
   {
     "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,tantaly.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,tantaly.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,webnovel.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,webnovel.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,zenlesszonezero.com,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,zenlesszonezero.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,api.alibabacloud.com,DIRECT",
+    "proxy": "DOMAIN,api.alibabacloud.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,cn.alibabacloud.com,DIRECT",
+    "proxy": "DOMAIN,cn.alibabacloud.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
     "direct": "DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN,collaborateppe.download.prss.microsoft.com,PROXY",
     "stage": "protected-over-regional"
@@ -45,6 +279,12 @@
     "action": "drop-direct",
     "direct": "DOMAIN,msdn.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN,msdn.download.prss.microsoft.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,status.alibabacloud.com,DIRECT",
+    "proxy": "DOMAIN,status.alibabacloud.com,PROXY",
     "stage": "protected-over-regional"
   },
   {
@@ -189,12 +429,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN,aod.itunes.apple.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN,api.alibabacloud.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,alibabacloud.com,PROXY",
     "stage": "regional-policy"
   },
   {
@@ -597,12 +831,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN,cn-smp-paymentservices.apple.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN,cn.alibabacloud.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,alibabacloud.com,PROXY",
     "stage": "regional-policy"
   },
   {
@@ -2143,12 +2371,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN,qiao-cn.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,qiao-cn.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN,qpx.googleflights.net,DIRECT",
     "proxy": "DOMAIN-SUFFIX,qpx.googleflights.net,PROXY",
     "stage": "regional-policy"
@@ -2575,12 +2797,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN,status.alibabacloud.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,alibabacloud.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN,stocks-sparkline-lb.apple.com.akadns.net,DIRECT",
     "proxy": "DOMAIN-SUFFIX,akadns.net,PROXY",
     "stage": "regional-policy"
@@ -2941,12 +3157,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,265.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,265.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,91cy.app,DIRECT",
     "proxy": "DOMAIN-SUFFIX,91cy.app,PROXY",
     "stage": "enhanced-whitelist"
@@ -2979,24 +3189,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,agedm.app,DIRECT",
     "proxy": "DOMAIN-SUFFIX,agedm.app,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,agefans.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,agefans.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,alibabacloud.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,alibabacloud.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,alicloud.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,alicloud.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3049,12 +3241,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,binancezh.kim,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,binancezh.kim,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,binancezh.link,DIRECT",
     "proxy": "DOMAIN-SUFFIX,binancezh.link,PROXY",
     "stage": "enhanced-whitelist"
@@ -3075,12 +3261,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,bjgvpn2.amd.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,amd.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,calgoncarbon-china.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,calgoncarbon-china.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3193,12 +3373,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,cxacg.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,cxacg.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,dcg.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "regional-policy"
@@ -3295,20 +3469,8 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,futuau.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,futuau.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,futuesop.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,futuesop.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,futufin.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,futufin.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3319,32 +3481,8 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,futuniuniu.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,futuniuniu.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,futunn.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,futunn.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,futustatic.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,futustatic.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,fututrade.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,fututrade.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,fututrustee.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,fututrustee.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3415,36 +3553,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,honkaiimpact3.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,honkaiimpact3.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,honkaistarrail.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,honkaistarrail.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,hotcoin.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,hotcoin.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,hoyo.link,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,hoyo.link,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,hoyoverse.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,hoyoverse.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,hpstore-china.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,hpstore-china.com,PROXY",
     "stage": "enhanced-whitelist"
@@ -3475,12 +3583,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,inshotapp.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,inshotapp.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,itacademy.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "enhanced-whitelist"
@@ -3505,38 +3607,8 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,itigerup.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,itigerup.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,jhxl.org,DIRECT",
     "proxy": "DOMAIN-SUFFIX,jhxl.org,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,joox.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,joox.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,kimi.ai,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,kimi.ai,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,kuke.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,kuke.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,laohu8.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,laohu8.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3549,12 +3621,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,lbkrs.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,lbkrs.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,ldplayer.net,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,ldplayer.net,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3583,26 +3649,8 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,likee.video,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,likee.video,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,likeevideo.ru,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,likeevideo.ru,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,liuxiaotong.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,liuxiaotong.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,maa.plus,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,maa.plus,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3625,24 +3673,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,minimax.io,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,minimax.io,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,miniso.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,miniso.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,moomoo.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,moomoo.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,moomooequity.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,moomooequity.com,PROXY",
     "stage": "enhanced-whitelist"
@@ -3651,12 +3681,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,moomootrustee.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,moomootrustee.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,moonshot.ai,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,moonshot.ai,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3699,12 +3723,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,myvs.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,n0vadesktop.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,n0vadesktop.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3757,12 +3775,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,okaapps.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,okaapps.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,oklink.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,oklink.com,PROXY",
     "stage": "regional-policy"
@@ -3793,56 +3805,14 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,pikpak.me,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,pikpak.me,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,pikpakdrive.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,pikpakdrive.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,platform.dell.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,dell.com,PROXY",
     "stage": "regional-policy"
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,pokemon-unitepgame.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,pokemon-unitepgame.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,powercx.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,powercx.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,prts.plus,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,prts.plus,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,qcc.qualcomm.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,qualcomm.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,qiao-cn.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,qiao-cn.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,qoder.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,qoder.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -3955,12 +3925,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,tantaly.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,tantaly.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,th.bing.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,bing.com,PROXY",
     "stage": "regional-policy"
@@ -3969,12 +3933,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,thzu.cc,DIRECT",
     "proxy": "DOMAIN-SUFFIX,thzu.cc,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,tigerbbs.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,tigerbbs.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -4051,12 +4009,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,webnovel.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,webnovel.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,whoami.akamai.net,DIRECT",
     "proxy": "DOMAIN-SUFFIX,akamai.net,PROXY",
     "stage": "enhanced-whitelist"
@@ -4105,38 +4057,14 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,yostar.net,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,yostar.net,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,zenlesszonezero.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,zenlesszonezero.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,zhijianfengyi.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,zhijianfengyi.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
     "action": "whitelist-parent-override",
-    "direct": "DOMAIN-SUFFIX,aliyuncs.com,DIRECT",
-    "proxy": "DOMAIN,gitlab-assets.oss-cn-hongkong.aliyuncs.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-parent-override",
     "direct": "DOMAIN-SUFFIX,cdn20.com,DIRECT",
     "proxy": "DOMAIN,licdn.cn.cdn20.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-parent-override",
-    "direct": "DOMAIN-SUFFIX,mi.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,c.mi.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -4155,12 +4083,6 @@
     "action": "whitelist-parent-override",
     "direct": "DOMAIN-SUFFIX,istarshine.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,oversea.istarshine.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-parent-override",
-    "direct": "DOMAIN-SUFFIX,ccb.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,ru.ccb.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
@@ -4225,6 +4147,13 @@
     "direct": "DOMAIN,2.cn.pool.ntp.org,DIRECT",
     "group": "china-ntp",
     "proxy": "DOMAIN-SUFFIX,pool.ntp.org,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,265.com,DIRECT",
+    "group": "review125-265-com",
+    "proxy": "DOMAIN-SUFFIX,265.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4320,9 +4249,23 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,calgoncarbon-china.com,DIRECT",
+    "group": "review125-calgoncarbon-china-com",
+    "proxy": "DOMAIN-SUFFIX,calgoncarbon-china.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,captive.apple.com,DIRECT",
     "group": "captive-portal",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,cdn.zh.okaapps.com,DIRECT",
+    "group": "review125-okaapps-com",
+    "proxy": "DOMAIN-SUFFIX,okaapps.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4348,6 +4291,13 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,cxacg.com,DIRECT",
+    "group": "review125-cxacg-com",
+    "proxy": "DOMAIN-SUFFIX,cxacg.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,dl.delivery.mp.microsoft.com,DIRECT",
     "group": "microsoft-downloads",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
@@ -4365,6 +4315,13 @@
     "direct": "DOMAIN,download.windowsupdate.com,DIRECT",
     "group": "microsoft-downloads",
     "proxy": "DOMAIN-SUFFIX,windowsupdate.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,futuniuniu.com,DIRECT",
+    "group": "review125-futuniuniu-com",
+    "proxy": "DOMAIN-SUFFIX,futuniuniu.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4467,6 +4424,20 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,kuke.com,DIRECT",
+    "group": "review125-kuke-com",
+    "proxy": "DOMAIN-SUFFIX,kuke.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,laohu8.com,DIRECT",
+    "group": "review125-laohu8-com",
+    "proxy": "DOMAIN-SUFFIX,laohu8.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,logitech.com.cn,DIRECT",
     "group": "mainland-web-entries-20261110",
     "proxy": "DOMAIN-SUFFIX,logitech.com.cn,PROXY",
@@ -4495,6 +4466,13 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,maa.plus,DIRECT",
+    "group": "review125-maa-plus",
+    "proxy": "DOMAIN-SUFFIX,maa.plus,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,mesu.apple.com,DIRECT",
     "group": "apple-downloads",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
@@ -4502,9 +4480,37 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,miniso.com,DIRECT",
+    "group": "review125-miniso-com",
+    "proxy": "DOMAIN-SUFFIX,miniso.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,ms.kuke.com,DIRECT",
+    "group": "review125-kuke-com",
+    "proxy": "DOMAIN-SUFFIX,kuke.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,n0vadesktop.com,DIRECT",
+    "group": "review125-n0vadesktop-com",
+    "proxy": "DOMAIN-SUFFIX,n0vadesktop.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,officecdn.microsoft.com,DIRECT",
     "group": "microsoft-downloads",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,okaapps.com,DIRECT",
+    "group": "review125-okaapps-com",
+    "proxy": "DOMAIN-SUFFIX,okaapps.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4544,9 +4550,44 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,powercx.com,DIRECT",
+    "group": "review125-powercx-com",
+    "proxy": "DOMAIN-SUFFIX,powercx.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,prts.plus,DIRECT",
+    "group": "review125-prts-plus",
+    "proxy": "DOMAIN-SUFFIX,prts.plus,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,qiao-cn.com,DIRECT",
+    "group": "review125-qiao-cn-com",
+    "proxy": "DOMAIN-SUFFIX,qiao-cn.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,skl.apple.com,DIRECT",
     "group": "apple-update-catalogs",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,static.powercx.com,DIRECT",
+    "group": "review125-powercx-com",
+    "proxy": "DOMAIN-SUFFIX,powercx.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,static.tigerbbs.com,DIRECT",
+    "group": "review125-tigerbbs-com",
+    "proxy": "DOMAIN-SUFFIX,tigerbbs.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4582,6 +4623,13 @@
     "direct": "DOMAIN,swscan.apple.com,DIRECT",
     "group": "apple-downloads",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,tigerbbs.com,DIRECT",
+    "group": "review125-tigerbbs-com",
+    "proxy": "DOMAIN-SUFFIX,tigerbbs.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4628,9 +4676,37 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,webcnstatic.yostar.net,DIRECT",
+    "group": "review125-yostar-net",
+    "proxy": "DOMAIN-SUFFIX,yostar.net,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.265.com,DIRECT",
+    "group": "review125-265-com",
+    "proxy": "DOMAIN-SUFFIX,265.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,www.airbnb.cn,DIRECT",
     "group": "mainland-web-entries-20261110",
     "proxy": "DOMAIN-SUFFIX,airbnb.cn,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.calgoncarbon-china.com,DIRECT",
+    "group": "review125-calgoncarbon-china-com",
+    "proxy": "DOMAIN-SUFFIX,calgoncarbon-china.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.cxacg.com,DIRECT",
+    "group": "review125-cxacg-com",
+    "proxy": "DOMAIN-SUFFIX,cxacg.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4649,6 +4725,27 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.futuniuniu.com,DIRECT",
+    "group": "review125-futuniuniu-com",
+    "proxy": "DOMAIN-SUFFIX,futuniuniu.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.kuke.com,DIRECT",
+    "group": "review125-kuke-com",
+    "proxy": "DOMAIN-SUFFIX,kuke.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.laohu8.com,DIRECT",
+    "group": "review125-laohu8-com",
+    "proxy": "DOMAIN-SUFFIX,laohu8.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,www.logitechg.com.cn,DIRECT",
     "group": "mainland-web-entries-20261110",
     "proxy": "DOMAIN-SUFFIX,logitechg.com.cn,PROXY",
@@ -4663,9 +4760,44 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.maa.plus,DIRECT",
+    "group": "review125-maa-plus",
+    "proxy": "DOMAIN-SUFFIX,maa.plus,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.miniso.com,DIRECT",
+    "group": "review125-miniso-com",
+    "proxy": "DOMAIN-SUFFIX,miniso.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,www.msi.cn,DIRECT",
     "group": "mainland-web-entries-20261110",
     "proxy": "DOMAIN-SUFFIX,msi.cn,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.okaapps.com,DIRECT",
+    "group": "review125-okaapps-com",
+    "proxy": "DOMAIN-SUFFIX,okaapps.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.powercx.com,DIRECT",
+    "group": "review125-powercx-com",
+    "proxy": "DOMAIN-SUFFIX,powercx.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.tigerbbs.com,DIRECT",
+    "group": "review125-tigerbbs-com",
+    "proxy": "DOMAIN-SUFFIX,tigerbbs.com,PROXY",
     "stage": "reviewed-policy"
   },
   {
@@ -4677,9 +4809,30 @@
   },
   {
     "action": "reviewed-direct-override",
+    "direct": "DOMAIN,www.yostar.net,DIRECT",
+    "group": "review125-yostar-net",
+    "proxy": "DOMAIN-SUFFIX,yostar.net,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
     "direct": "DOMAIN,xp.apple.com,DIRECT",
     "group": "apple-update-catalogs",
     "proxy": "DOMAIN-SUFFIX,apple.com,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,yostar.net,DIRECT",
+    "group": "review125-yostar-net",
+    "proxy": "DOMAIN-SUFFIX,yostar.net,PROXY",
+    "stage": "reviewed-policy"
+  },
+  {
+    "action": "reviewed-direct-override",
+    "direct": "DOMAIN,zh.okaapps.com,DIRECT",
+    "group": "review125-okaapps-com",
+    "proxy": "DOMAIN-SUFFIX,okaapps.com,PROXY",
     "stage": "reviewed-policy"
   },
   {

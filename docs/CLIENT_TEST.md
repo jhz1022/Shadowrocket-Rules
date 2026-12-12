@@ -85,6 +85,8 @@ sudo tcpdump -i en0 -n '(udp port 53 or tcp port 53 or tcp port 853)'
 
 ## 精确例外检查
 
+12 月 12 日[覆盖规则复核](reviews/2026-12-12-covered/README.md)后，阿里云中国账号例外只匹配 `account-cn.alibabacloud.com`。其子域及 `api`、`cn`、`status` 三个同级主机均应走代理。长桥的 `www.lbkrs.com` 走代理，`activity.lbkrs.com` 和 `assets.lbkrs.com` 应直连。
+
 1. 在客户端“测试规则”里用 `0.cn.pool.ntp.org`、`account-cn.alibabacloud.com`、`www.hsbc.com.cn`、`swcdn.apple.com`、`officecdn.microsoft.com` 测试，应命中前置经审查 DIRECT。
 2. `0.pool.ntp.org`、`0.jp.pool.ntp.org`、`api.alibabacloud.com`、`tv.apple.com`、`news.apple.com`、`copilot.microsoft.com`、`claude.ai` 继续 PROXY。不得仅为 `.cn` 或国内品牌批量切换整个分类。
 3. 运行 `python3 scripts/probe_client_services.py --output .build/client-services.json`。NTP 必须收到匹配请求时间戳的 UDP/123 应答；脚本不调整系统时间。CDN 根路径的 400/404 只表示收到了协议响应，不能证明完整安装包下载成功。

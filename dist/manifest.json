@@ -1,6 +1,6 @@
 {
-  "config_sha256": "51310b9d96dc8deaf2a8a2548fdf43ae4606d5ab66ffc0b185b3ef607233208d",
-  "conflicts": 772,
+  "config_sha256": "94f8bfff9e2a8e1172254e71a31865705bbae0fdb04a6bb1d98342c2fddb7a3a",
+  "conflicts": 792,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
     "DOMAIN-SUFFIX,alipay,DIRECT",
@@ -60,7 +60,7 @@
     "china4": 344195837,
     "china6": 5431113119460353284466533782781952
   },
-  "mihomo_manifest_sha256": "8798f88fb13045dd720261881f4c4fd2238cae0d5fbd34f20ae4b7e2b54ace10",
+  "mihomo_manifest_sha256": "9d493b98cd8253a044422b0054612b5f82669844beeaa95c125153d5421e4ea8",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -91,6 +91,7 @@
     "agoramdn.com",
     "aihao.cc",
     "ali-doctor.com",
+    "alibabacloud.com",
     "anwaben.com",
     "anzz.site",
     "arena-cn.com",
@@ -368,19 +369,19 @@
   ],
   "output": {
     "dns_port_canaries": 6,
-    "reviewed_route_canaries": 177,
+    "reviewed_route_canaries": 210,
     "routing_canaries": 31,
-    "rules": 147261,
+    "rules": 147248,
     "types": {
-      "DOMAIN": 781,
-      "DOMAIN-SUFFIX": 136818,
+      "DOMAIN": 814,
+      "DOMAIN-SUFFIX": 136772,
       "DST-PORT": 1,
       "FINAL": 1,
       "IP-CIDR": 6234,
       "IP-CIDR6": 3426
     }
   },
-  "overrides_sha256": "9c58f6b098b5f8c1a55c4cc5418e82b1de7fb7f36a8b1ccc9834ecf95e271cce",
+  "overrides_sha256": "9e366788fdd10639ca69afdb7122a50586e21c3534a9ba9153a888a262ed1b05",
   "quarantine": [],
   "quarantine_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "schema": 1,
