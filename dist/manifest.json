@@ -55,7 +55,7 @@
     "DOMAIN-SUFFIX,xn--zfr164b,DIRECT",
     "DOMAIN-SUFFIX,yun,DIRECT"
   ],
-  "generator_sha256": "6c70f5bc3947adce159b0832fc7bad2823212af24da234e5218c2708e6c7707a",
+  "generator_sha256": "05053dea18c8236e8a4e29733ca9e391a4d20f3901ddc017b244b682dfb9d6f2",
   "ip_coverage": {
     "china4": 344195837,
     "china6": 5431113119460353284466533782781952
@@ -381,6 +381,8 @@
     }
   },
   "overrides_sha256": "9c58f6b098b5f8c1a55c4cc5418e82b1de7fb7f36a8b1ccc9834ecf95e271cce",
+  "quarantine": [],
+  "quarantine_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
   "schema": 1,
   "sources": {
     "apple_cn": {

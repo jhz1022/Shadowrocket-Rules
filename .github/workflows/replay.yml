@@ -1,0 +1,35 @@
+name: Replay rule quarantine
+on: workflow_dispatch
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: 36e56b35a2ea1fe2c871026c2b1a182bcefac2e8
+          path: .build/dec09-base
+          persist-credentials: false
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          ref: bedd391169d80a8de8725a9c5f641f75651a636d
+          path: .build/dec12-inputs
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - name: Check historical decisions, persistence and public evidence
+        run: python tests/replay_update.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: ${{ !cancelled() }}
+        with:
+          name: quarantine-replay
+          path: .build/replay
+          include-hidden-files: true
+          if-no-files-found: error

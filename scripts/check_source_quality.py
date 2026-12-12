@@ -17,8 +17,8 @@ import sys
 import audit_sources
 import build
 from check_routing_contract import Policy, check
-
-DIRECT = ('direct', 'enhanced', 'regional', 'apple_cn')
+import quarantine
+from quarantine import DIRECT
 
 
 def digest(value):
@@ -204,6 +204,7 @@ def assess(root, previous=None):
     specs = json.loads((root / 'sources/sources.json').read_text())
     text = (root / 'dist/Shadowrocket.conf').read_text()
     manifest = json.loads((root / 'dist/manifest.json').read_text())
+    pending = quarantine.read(manifest)
     if build.sha(text.encode()) != manifest['config_sha256']:
         raise ValueError('Candidate configuration checksum mismatch')
     inputs, _ = build.offline_inputs(root / 'dist', specs)
@@ -233,6 +234,7 @@ def assess(root, previous=None):
             'config_sha256': manifest['config_sha256'], 'source_provenance': manifest['sources'],
             'source_relationship': 'direct/regional derive from v2fly; Loyalsoldier also builds on v2fly. Source count is NOT independent votes.',
             'current_conflicts': rows, 'source_changes': changes, 'review_queue': findings,
+            'quarantine': pending,
             'conversion_gaps': gaps, 'inactive_gap_reviews': stale_gaps,
             'incidents': incidents, 'blockers': blockers,
             'scope': __doc__}
@@ -248,6 +250,7 @@ def summary(report):
                   f"| Previous snapshots compared | {report['baseline_present']} |",
                   f"| Current overlapping domain boundaries (inventory, not confirmed errors) | {len(report['current_conflicts'])} |",
                   f"| Changes requiring review | {len(report['review_queue'])} |",
+                  f"| Quarantined rules awaiting review | {len(report['quarantine'])} |",
                   f"| Conversion gaps (full regex coverage unknown) | {len(report['conversion_gaps'])} |",
                   f"| Tracked real-world regressions | {len(report['incidents'])} |",
                   f"| Blocking findings | {len(report['blockers'])} |", '',

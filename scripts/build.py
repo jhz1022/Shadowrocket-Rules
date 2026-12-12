@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 import mihomo
+import quarantine
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -475,11 +476,31 @@ def rule_lines(conf):
     return result
 
 
-def validate(conf, overrides=None, registry=None):
+def quarantine_rules(rows, reviewed, registry):
+    omitted, protected = set(), set()
+    for row in rows:
+        host = row['host']
+        if (not isinstance(host, str) or domain(host) != host or '.' not in host
+                or registry_suffix(host, registry)):
+            raise BuildError('Invalid quarantine domain')
+        if row['action'] == 'omit':
+            omitted.add(Rule(row['kind'], host, 'DIRECT'))
+        else:
+            rule = Rule(row['kind'], host, 'PROXY')
+            if any(domain_overlap(rule, local) for group in reviewed.values() for local in group):
+                raise BuildError('Quarantine intersects reviewed DIRECT: ' + host)
+            protected.add(rule)
+    return omitted, protected
+
+
+def validate(conf, overrides=None, registry=None, pending=None):
     registry = default_registry() if registry is None else registry
     if overrides is None:
         overrides = json.loads((ROOT / 'config/overrides.json').read_text())
+        if pending is None:
+            pending = quarantine.read(json.loads((ROOT / 'dist/manifest.json').read_text()))
     reviewed, protected = reviewed_rules(overrides)
+    protected.update(quarantine_rules(pending or [], reviewed, registry)[1])
     sections = re.findall(r'^\[([^\]]+)\]$', conf, flags=re.M)
     if sections != ['General', 'Rule', 'Host'] or '{{' in conf or '\r' in conf:
         raise BuildError('Unexpected sections, template token, or encoding')
@@ -669,7 +690,7 @@ def snapshot_name(spec):
     return spec['id'] + ('.tar.gz' if spec['format'] == 'v2fly-archive' else '.txt')
 
 
-def generate(config, template, overrides, inputs, metadata, baseline=None, mihomo_settings=None):
+def generate(config, template, overrides, inputs, metadata, baseline=None, mihomo_settings=None, pending=None):
     all_rules, sources = {}, {}
     for spec in config['sources']:
         ident = spec['id']
@@ -687,15 +708,19 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
                           'bytes': len(data), 'license': spec['license']}
     reviewed, protected = reviewed_rules(overrides, inputs['direct'])
     registry = frozenset(r.value for r in all_rules['registry'])
+    if pending is None:
+        pending = quarantine.read(baseline)
+    held, forced = quarantine_rules(pending, reviewed, registry)
+    protected.update(forced)
     proxy = minimize(all_rules['proxy']) - protected
     ordinary = all_rules['direct'] | all_rules['enhanced']
     # Drop only the reviewed source rows, before minimization can erase child rules.
     omitted = {Rule('DOMAIN-SUFFIX', host, 'DIRECT') for host in overrides.get('omit_ordinary_direct_suffixes', [])}
     # Preserve separately listed children; discard only the unreviewed parent suffix.
     broad = {Rule('DOMAIN-SUFFIX', host, 'DIRECT') for host in overrides.get('exact_only_direct_hosts', [])}
-    direct = minimize(precise_direct(ordinary - omitted - broad, config, registry))
+    direct = minimize(precise_direct(ordinary - omitted - broad - held, config, registry))
     regional_raw = all_rules['regional'] | all_rules['apple_cn']
-    regional = minimize(precise_direct(regional_raw - broad, config, registry))
+    regional = minimize(precise_direct(regional_raw - broad - held, config, registry))
     regional, regional_conflicts = resolve_conflicts(protected, regional)
     direct, conflicts = resolve_conflicts(protected, direct)
     for item in conflicts:
@@ -763,10 +788,11 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
             raise BuildError('Missing or repeated template token')
         ordered = sorted(rules, key=lambda r: (r.kind, r.value))
         content = content.replace(token, '\n'.join(r.line(resolve=marker == 'IP_RULES') for r in ordered))
-    stats = validate(content, overrides, registry)
+    stats = validate(content, overrides, registry, pending)
     if stats['rules'] > config['max_output_rules'] or len(content.encode()) > config['max_output_bytes']:
         raise BuildError('Output exceeds reviewed client size budget')
     manifest = {'schema': 1, 'sources': sources, 'ip_coverage': coverage,
+                'quarantine': pending, 'quarantine_sha256': quarantine.checksum(pending),
                 'omitted_ordinary_direct_suffixes': sorted(r.value for r in ordinary & omitted),
                 'excluded_registry_direct': sorted(r.line() for r in ordinary | regional_raw
                     if r not in precise_direct({r}, config, registry)),
@@ -800,16 +826,26 @@ def atomic_write(path, data):
             os.unlink(name)
 
 
-def run(root=ROOT, output=None, offline=False, check=False):
+def run(root=ROOT, output=None, offline=False, check=False, report_dir=None):
     output = output or root / 'dist'
     config = json.loads((root / 'sources/sources.json').read_text())
     template = (root / 'config/template.conf').read_text()
     overrides = json.loads((root / 'config/overrides.json').read_text())
     mihomo_settings = json.loads((root / 'config/mihomo.json').read_text())
-    old_manifest = output / 'manifest.json'
+    previous_dist = output if (output / 'manifest.json').exists() else root / 'dist'
+    old_manifest = previous_dist / 'manifest.json'
     baseline = json.loads(old_manifest.read_text()) if old_manifest.exists() else None
     inputs, metadata = offline_inputs(output, config) if offline else fetch_inputs(config)
-    files = generate(config, template, overrides, inputs, metadata, baseline, mihomo_settings)
+    def generate_candidate(pending):
+        return generate(config, template, overrides, inputs, metadata, baseline, mihomo_settings, pending)
+
+    files = generate_candidate(quarantine.read(baseline))
+    source_changes = False
+    if not offline:
+        # The independent audit imports this builder. Delay loading it until the
+        # complete candidate is available, keeping offline builds network-free.
+        import review_update
+        files, source_changes = review_update.review(root, previous_dist, files, generate_candidate, report_dir)
     conf_path = output / 'Shadowrocket.conf'
     unchanged = conf_path.exists() and conf_path.read_bytes() == files['Shadowrocket.conf']
     if check:
@@ -820,8 +856,8 @@ def run(root=ROOT, output=None, offline=False, check=False):
         print('CHECK_OK: complete configuration and provenance reproduce exactly')
         return False
     # Revision-only changes are not publications. Keep the last published provenance.
-    if unchanged and baseline and all(baseline.get(k) == json.loads(files['manifest.json']).get(k)
-                                      for k in ('generator_sha256', 'template_sha256', 'sources_spec_sha256', 'overrides_sha256', 'mihomo_manifest_sha256')) \
+    if not source_changes and unchanged and baseline and all(baseline.get(k) == json.loads(files['manifest.json']).get(k)
+                                      for k in ('generator_sha256', 'template_sha256', 'sources_spec_sha256', 'overrides_sha256', 'mihomo_manifest_sha256', 'quarantine_sha256')) \
             and all((output / name).exists() and (output / name).read_bytes() == data
                     for name, data in files.items() if name.startswith('mihomo/')):
         print('NO_CHANGE: keeping published configuration and its source snapshots')
@@ -842,9 +878,10 @@ def main():
     parser.add_argument('--offline', action='store_true', help='Use verified dist/inputs snapshots')
     parser.add_argument('--check', action='store_true', help='Compare, never write (normally with --offline)')
     parser.add_argument('--output', type=Path, default=ROOT / 'dist')
+    parser.add_argument('--report-dir', type=Path, default=ROOT / '.build/update-review')
     args = parser.parse_args()
     try:
-        run(output=args.output, offline=args.offline, check=args.check)
+        run(output=args.output, offline=args.offline, check=args.check, report_dir=args.report_dir)
     except (BuildError, OSError, KeyError, ValueError) as exc:
         print(f'BUILD FAILED: {exc}', file=sys.stderr)
         return 1

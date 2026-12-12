@@ -89,7 +89,9 @@ jobs:
       - name: Download pinned snapshots, build and validate
         env:
           GH_TOKEN: ${{ github.token }}
-        run: python scripts/build.py
+        run: python scripts/build.py --report-dir .build/update-review
+      - name: Collect public evidence for changed and quarantined domains
+        run: python scripts/investigate.py --report-dir .build/update-review
       - name: Reproduce the complete candidate offline
         run: python scripts/build.py --offline --check
       - name: Review candidate source changes before publication
@@ -101,11 +103,12 @@ jobs:
       - name: Check candidate Mihomo output and fail-closed contract
         run: python scripts/check_mihomo.py --output .build/mihomo-contract.json
       - name: Save policy coverage, exceptions and transition summary
-        if: ${{ !cancelled() && (hashFiles('.build/policy-audit.json') != '' || hashFiles('.build/source-quality.json') != '') }}
+        if: ${{ !cancelled() && hashFiles('.build/policy-audit.json', '.build/source-quality.json', '.build/update-review/*.json') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: updated-policy-audit
           path: |
+            .build/update-review/*.json
             .build/policy-audit.json
             .build/routing-contract.json
             .build/mihomo-contract.json

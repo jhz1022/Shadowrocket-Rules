@@ -11,6 +11,7 @@ from collections import Counter
 import build
 import audit_sources
 import update_guard
+import quarantine
 
 
 def domain_sets(rules):
@@ -33,6 +34,9 @@ def audit(root=build.ROOT, conf=None, previous=None):
                           for h in g['domains']} for section in ['lan_domains', 'direct_exceptions']}
     protected = {('DOMAIN-SUFFIX', h) for h in overrides['proxy_suffix']}
     protected.update(('DOMAIN', h) for h in overrides.get('proxy_exact', []))
+    pending = quarantine.read(json.loads((root / 'dist/manifest.json').read_text()))
+    protected.update((item['kind'], item['host']) for item in pending if item['action'] == 'proxy')
+    held = {(item['kind'], item['host']) for item in pending if item['action'] == 'omit'}
     proxy = raw['proxy']
     allowed = set(specs['direct_allowed_registry_suffixes'])
     if allowed:
@@ -45,6 +49,8 @@ def audit(root=build.ROOT, conf=None, previous=None):
                     audit_sources.registry_suffix(name, raw['registry']))}
     omitted = set(overrides.get('omit_ordinary_direct_suffixes', []))
     direct.difference_update(('DOMAIN-SUFFIX', host) for host in omitted)
+    direct -= held
+    regional -= held
     for host in overrides.get('exact_only_direct_hosts', []):
         direct.discard(('DOMAIN-SUFFIX', host))
         regional.discard(('DOMAIN-SUFFIX', host))
@@ -94,7 +100,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
     # Include output-only boundaries too, so an injected rule cannot escape the
     # oracle simply because its hostname is absent from all input lists.
     boundaries = (proxy | protected | raw['direct'] | raw['enhanced'] | regional
-                  | set().union(*reviewed.values()) | {('DOMAIN', h) for h in exact}
+                  | raw['regional'] | raw['apple_cn'] | set().union(*reviewed.values()) | {('DOMAIN', h) for h in exact}
                   | {('DOMAIN-SUFFIX', h) for h in suffix})
     for _, name in boundaries:
         samples.update([name, 'sr-audit-subdomain.' + name,
@@ -142,7 +148,8 @@ def audit(root=build.ROOT, conf=None, previous=None):
         counts = Counter()
         for kind, host in sorted(raw[ident]):
             route = actual(host)
-            reason = ('protected-service' if host in protected_exact or ancestors(host) & protected_suffix else
+            reason = ('quarantined' if (kind, host) in held else
+                      'protected-service' if host in protected_exact or ancestors(host) & protected_suffix else
                       'reviewed-ordinary-suffix-omission' if ident == 'enhanced' and kind == 'DOMAIN-SUFFIX'
                       and host in omitted and route != 'DIRECT' else
                       'registry-filter' if kind == 'DOMAIN-SUFFIX' and host not in allowed
@@ -160,7 +167,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
             'change_examples_first_100': changed_examples,
             'source_policy_coverage': coverage, 'direct_source_exceptions': exceptions,
             'domain_failures': 0, 'ip_union_equal': ip_equality,
-            'validation': build.validate(conf, overrides, raw['registry']),
+            'validation': build.validate(conf, overrides, raw['registry'], pending),
             'scope': 'Independent source decoders and static output model; not upstream truth or native DNS/TUN simulation'}
 
 
