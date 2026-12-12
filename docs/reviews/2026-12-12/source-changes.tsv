@@ -1,0 +1,155 @@
+来源	变更	类型	域名	首次出现	原版本主机	候选主机	候选未列子域样本	上游依据
+direct	新增	DOMAIN-SUFFIX	qingtingfm.com	失败快照	DOMAIN-SUFFIX,qingtingfm.com,DIRECT	DOMAIN-SUFFIX,qingtingfm.com,DIRECT	DOMAIN-SUFFIX,qingtingfm.com,DIRECT	https://github.com/v2fly/domain-list-community/pull/4440
+direct	撤下	DOMAIN-SUFFIX	qwen.ai	失败快照	DOMAIN-SUFFIX,qwen.ai,DIRECT	DOMAIN-SUFFIX,qwen.ai,PROXY	DOMAIN-SUFFIX,qwen.ai,PROXY	https://github.com/v2fly/domain-list-community/pull/4422
+direct	撤下	DOMAIN-SUFFIX	qwenlm.ai	失败快照	DOMAIN-SUFFIX,qwenlm.ai,DIRECT	DOMAIN-SUFFIX,qwenlm.ai,PROXY	DOMAIN-SUFFIX,qwenlm.ai,PROXY	https://github.com/v2fly/domain-list-community/pull/4422
+enhanced	新增	DOMAIN-SUFFIX	bjybzjx.com	后续更新	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c86101a19ce531a0e75be6309189a51328740e4e
+enhanced	新增	DOMAIN-SUFFIX	blueyeeeee.xyz	后续更新	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/4a1ae952504ea5402a8cc9b4406361477725093d
+enhanced	新增	DOMAIN-SUFFIX	dishang.com	失败快照	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/00602a1d2ddb6a26e9dad1ff6a21a853abb0e223
+enhanced	新增	DOMAIN-SUFFIX	lakecn.com	失败快照	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/a5a89f45adf6728ffc85eb75536c82f4128a3b24
+enhanced	新增	DOMAIN-SUFFIX	sztbkj.com	后续更新	IP 兜底	DOMAIN,sztbkj.com,DIRECT	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/513de8da55d691188eb1f71e5c8a08eb2c6a2abb
+enhanced	撤下	DOMAIN-SUFFIX	027hpedu.com	失败快照	DOMAIN-SUFFIX,027hpedu.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/4629eb18b3962d73bacba095f488c9d0477ab015
+enhanced	撤下	DOMAIN-SUFFIX	1000plan.org	失败快照	DOMAIN-SUFFIX,1000plan.org,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/20bdc3989af40a1363e281ecacb5df622ee12501
+enhanced	撤下	DOMAIN-SUFFIX	17oh.com	后续更新	DOMAIN-SUFFIX,17oh.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/f2242728ed58f0fe3d8c2e07a75af6b80e443906
+enhanced	撤下	DOMAIN-SUFFIX	25dir.com	后续更新	DOMAIN-SUFFIX,25dir.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b7d97f8a0f648e845cf9c4b5b524071ff9d3a69e
+enhanced	撤下	DOMAIN-SUFFIX	350abc.net	失败快照	DOMAIN-SUFFIX,350abc.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b7ca54415d858d775c0816e6c349091799cd386a
+enhanced	撤下	DOMAIN-SUFFIX	51lxrc.com	失败快照	DOMAIN-SUFFIX,51lxrc.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/8b1f808cf72becdd6884246a875e2e2b9372f47d
+enhanced	撤下	DOMAIN-SUFFIX	52.vip	失败快照	DOMAIN-SUFFIX,52.vip,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/fd884b782b8a7f5d447f8ecd30a6b4b285d3bc05
+enhanced	撤下	DOMAIN-SUFFIX	800vdc.com	失败快照	DOMAIN-SUFFIX,800vdc.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/73987f674aa20539efca47424a7f115718e01dec
+enhanced	撤下	DOMAIN-SUFFIX	80cz.net	失败快照	DOMAIN-SUFFIX,80cz.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/328b81513b8c77a1eb5394f0a0b7acee01e90466
+enhanced	撤下	DOMAIN-SUFFIX	8732365.com	失败快照	DOMAIN-SUFFIX,8732365.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b45e2630f452abed368d3f85946a406cb9e8d09a
+enhanced	撤下	DOMAIN-SUFFIX	880.net	失败快照	DOMAIN-SUFFIX,880.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/1a72e71a1baad76852701a38a2f7e9d7ea92396c
+enhanced	撤下	DOMAIN-SUFFIX	988dns.com	失败快照	DOMAIN-SUFFIX,988dns.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/295b0c9c0b47bd02d2b64168b34153802ff70db1
+enhanced	撤下	DOMAIN-SUFFIX	adjyc.com	后续更新	DOMAIN-SUFFIX,adjyc.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/fa9d0a9f80c92645118fb68a5eae3e97e9e4e138
+enhanced	撤下	DOMAIN-SUFFIX	aixinwu.org	后续更新	DOMAIN-SUFFIX,aixinwu.org,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/1f37076fc8d34c0de94545afcefd71c5db9170f3
+enhanced	撤下	DOMAIN-SUFFIX	aixuedai.com	失败快照	DOMAIN-SUFFIX,aixuedai.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/599963aa1bc43b61f4d20ca4c536c26a62c99c1a
+enhanced	撤下	DOMAIN-SUFFIX	aiyoumi.com	失败快照	DOMAIN-SUFFIX,aiyoumi.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/e47afd1e1cf7714acbb63bf1d40e86b497f497f6
+enhanced	撤下	DOMAIN-SUFFIX	allpay.xin	失败快照	DOMAIN-SUFFIX,allpay.xin,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/7eb1034d90051bbc795db0bf49f1cbd9063d70ad
+enhanced	撤下	DOMAIN-SUFFIX	aqdstatic.com	失败快照	DOMAIN-SUFFIX,aqdstatic.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/a780faad75434aa74d043ac26879d3c572bef36e
+enhanced	撤下	DOMAIN-SUFFIX	au-daiwa.shop	后续更新	DOMAIN-SUFFIX,au-daiwa.shop,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/3c92a1ad947046afa496b98d7edee7d9d0e8e0b6
+enhanced	撤下	DOMAIN-SUFFIX	b9noqayb1s.work	后续更新	DOMAIN-SUFFIX,b9noqayb1s.work,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/2c5545022dc65153fa64259e5be4df74668e3aa2
+enhanced	撤下	DOMAIN-SUFFIX	baqiu.com	失败快照	DOMAIN-SUFFIX,baqiu.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/cb5e35e92f37a9a11c9097aa44830e29d5c79943
+enhanced	撤下	DOMAIN-SUFFIX	bigaaa.net	后续更新	DOMAIN-SUFFIX,bigaaa.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/00c52bc8d05d59474839a5c4ed4dae250971f6f8
+enhanced	撤下	DOMAIN-SUFFIX	canaan-creative.com	后续更新	DOMAIN-SUFFIX,canaan-creative.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b6b21e7d61b0aadd1cc576e7044c50502791c938
+enhanced	撤下	DOMAIN-SUFFIX	cbdcn.com	后续更新	DOMAIN-SUFFIX,cbdcn.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/e6a4e5c7ad539d430672ad902fc680cd819dbf33
+enhanced	撤下	DOMAIN-SUFFIX	chinavas.com	后续更新	DOMAIN-SUFFIX,chinavas.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/0f4ffcbe01a8a801e08c223a5b04d31d6319d857
+enhanced	撤下	DOMAIN-SUFFIX	clfdked.icu	后续更新	DOMAIN-SUFFIX,clfdked.icu,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/94f847777e3a7a1bf9d286203276802ae80214ee
+enhanced	撤下	DOMAIN-SUFFIX	cntagore.com	后续更新	DOMAIN-SUFFIX,cntagore.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/bda4c51062e243101464c068edaf063cc95238e2
+enhanced	撤下	DOMAIN-SUFFIX	collaborateppe.download.prss.microsoft.com	失败快照	DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT	DOMAIN,collaborateppe.download.prss.microsoft.com,PROXY	DOMAIN-SUFFIX,microsoft.com,PROXY	https://github.com/felixonmars/dnsmasq-china-list/commit/71add93209e4a4810a63a1edee1c861c5bb28b10
+enhanced	撤下	DOMAIN-SUFFIX	crazypm.com	失败快照	DOMAIN-SUFFIX,crazypm.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/bb96181ceb9403f5b80af9d04f245c7818922eb0
+enhanced	撤下	DOMAIN-SUFFIX	d9j8.com	失败快照	DOMAIN-SUFFIX,d9j8.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/4eec93989f45f2533047d4110e8a0c8077320c8d
+enhanced	撤下	DOMAIN-SUFFIX	douyin766.com	后续更新	DOMAIN-SUFFIX,douyin766.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/19942250c86b1fd7f0af698dbaa571f965be4340
+enhanced	撤下	DOMAIN-SUFFIX	ejtsyc.com	失败快照	DOMAIN-SUFFIX,ejtsyc.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/a4a1b1213825cba972e3623d77ceb552a56db285
+enhanced	撤下	DOMAIN-SUFFIX	ewzqsyuc.link	失败快照	DOMAIN-SUFFIX,ewzqsyuc.link,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/78bd3d947ff5b5e16bf556627f1eceae31067ce9
+enhanced	撤下	DOMAIN-SUFFIX	fanjunyang.zone	后续更新	DOMAIN-SUFFIX,fanjunyang.zone,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/0cdc60196ce732ae62b783e499525e91ff8d2c9a
+enhanced	撤下	DOMAIN-SUFFIX	ftsup.com	失败快照	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/7d0a67f054b406dd7dc8dda95026e04d5842d6b5
+enhanced	撤下	DOMAIN-SUFFIX	gaibang365.com	后续更新	DOMAIN-SUFFIX,gaibang365.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/9ace390040fa958a316765766fc918973b66782c
+enhanced	撤下	DOMAIN-SUFFIX	gcexlab3.com	失败快照	DOMAIN-SUFFIX,gcexlab3.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/1261c385d93eb94401c558b3433fc35b077bfe32
+enhanced	撤下	DOMAIN-SUFFIX	gdzs2018.vip	失败快照	DOMAIN-SUFFIX,gdzs2018.vip,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/073b89b88d65f70a5bb18b3626c4be4432c7ce74
+enhanced	撤下	DOMAIN-SUFFIX	gfnormal06ai.com	失败快照	DOMAIN-SUFFIX,gfnormal06ai.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/8f377007bdda1979c4a161bf167a1c7f62d7b7a7
+enhanced	撤下	DOMAIN-SUFFIX	ghproxy.cc	失败快照	DOMAIN-SUFFIX,ghproxy.cc,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c58646e2674fd434197aa2a66ad04c5b4f90fbf5
+enhanced	撤下	DOMAIN-SUFFIX	gxb.icu	失败快照	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/9695bc4f174fdd29dc78bb1dac080bc60e9944b4
+enhanced	撤下	DOMAIN-SUFFIX	gxxyydl.com	失败快照	DOMAIN-SUFFIX,gxxyydl.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/1814d1d463e1b38a8b6bb53771a307340567ed7f
+enhanced	撤下	DOMAIN-SUFFIX	haha9911.com	后续更新	DOMAIN-SUFFIX,haha9911.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/ba7a41b2ecfdd576ad64d755efef79e43f11fe01
+enhanced	撤下	DOMAIN-SUFFIX	handongruanjian.com	后续更新	DOMAIN-SUFFIX,handongruanjian.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/0d156175b6c834977a1e74093088dd01bd1f30f5
+enhanced	撤下	DOMAIN-SUFFIX	hboxs.com	后续更新	DOMAIN-SUFFIX,hboxs.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c2d032d07a9e6672098f9ba4e39113ebac515508
+enhanced	撤下	DOMAIN-SUFFIX	hbrfxh.com	后续更新	DOMAIN-SUFFIX,hbrfxh.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/5fda1020c097228b488666d2c8750d1a1a600ccb
+enhanced	撤下	DOMAIN-SUFFIX	hokori.online	失败快照	DOMAIN-SUFFIX,hokori.online,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/945ba250f0d65face1a1c158538ec5c238bdb871
+enhanced	撤下	DOMAIN-SUFFIX	huajiaow.com	后续更新	DOMAIN-SUFFIX,huajiaow.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/fd8896859fa035ce3a210cfad3fc52061dfa7c06
+enhanced	撤下	DOMAIN-SUFFIX	hzjcbg.com	失败快照	DOMAIN-SUFFIX,hzjcbg.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/21d3a154ca421905c3444e02e66e743f07499511
+enhanced	撤下	DOMAIN-SUFFIX	idianshijia.com	失败快照	DOMAIN-SUFFIX,idianshijia.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/a9926dee176efdda1906fbe979d668ea36d3541d
+enhanced	撤下	DOMAIN-SUFFIX	ik123.com	后续更新	DOMAIN-SUFFIX,ik123.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/34c1c91f34ed0abe443eff4ee90b5fd8a4d5e596
+enhanced	撤下	DOMAIN-SUFFIX	ioxunyun.com	后续更新	DOMAIN-SUFFIX,ioxunyun.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/1dc61dab8ffbe8fb56c1e091e04252e094738eed
+enhanced	撤下	DOMAIN-SUFFIX	ipr007.com	后续更新	DOMAIN-SUFFIX,ipr007.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/0126bca6d7ac830c1d563631e3f4f53fd62b30e6
+enhanced	撤下	DOMAIN-SUFFIX	jccjtwl.com	后续更新	DOMAIN-SUFFIX,jccjtwl.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/f1612ebed5b3a6f54674450cdcabce958d65934c
+enhanced	撤下	DOMAIN-SUFFIX	jfbuilding.com	后续更新	DOMAIN-SUFFIX,jfbuilding.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/733ba38845800154bf375da56ec9402caf098013
+enhanced	撤下	DOMAIN-SUFFIX	jikuai.work	失败快照	DOMAIN-SUFFIX,jikuai.work,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/967495aa8b5fcfd006c8d9d5b8266225ac5a2d71
+enhanced	撤下	DOMAIN-SUFFIX	jkpj.com	失败快照	DOMAIN-SUFFIX,jkpj.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/48c267725ddaa6e840f4eef653cf2b84f320b3d4
+enhanced	撤下	DOMAIN-SUFFIX	jsjfz.com	后续更新	DOMAIN-SUFFIX,jsjfz.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/bd71ed65b78d4aade83adedf32cd56ef27334879
+enhanced	撤下	DOMAIN-SUFFIX	kjyun123.com	后续更新	DOMAIN-SUFFIX,kjyun123.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/10e1590f63f4e083f69defd26c812e076f53eae4
+enhanced	撤下	DOMAIN-SUFFIX	laiqm.com	后续更新	DOMAIN-SUFFIX,laiqm.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/f3b62e4ef3400effd247184f074da2bbf43b7657
+enhanced	撤下	DOMAIN-SUFFIX	laomatou.com	后续更新	DOMAIN-SUFFIX,laomatou.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/4f03a8c8f37f08cfcb4fa4b062ba5d1aba1e2b7d
+enhanced	撤下	DOMAIN-SUFFIX	liurq.com	后续更新	DOMAIN-SUFFIX,liurq.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/87591673698b39899e4de7584eaa7c3468d96736
+enhanced	撤下	DOMAIN-SUFFIX	ljlmdns.com	失败快照	DOMAIN-SUFFIX,ljlmdns.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/57493a3064eae6ffc87325e211a1789114f9fdf6
+enhanced	撤下	DOMAIN-SUFFIX	lnme1q1qa.com	失败快照	DOMAIN-SUFFIX,lnme1q1qa.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/88264f8163bdf3664fcc6855c677702345700022
+enhanced	撤下	DOMAIN-SUFFIX	logoly.pro	后续更新	DOMAIN-SUFFIX,logoly.pro,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/bac0c6868a1597d5f85f628821e9ecab1c6a89a4
+enhanced	撤下	DOMAIN-SUFFIX	lsjkj.com	失败快照	DOMAIN-SUFFIX,lsjkj.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/ed5ac1d28481f8b1f7966e7b5833a296bec8c893
+enhanced	撤下	DOMAIN-SUFFIX	luxury2008.com	失败快照	DOMAIN-SUFFIX,luxury2008.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/8e754fa902860363fcfa0c5eca2345828abb9a3c
+enhanced	撤下	DOMAIN-SUFFIX	mashrabiya-screen.com	后续更新	DOMAIN-SUFFIX,mashrabiya-screen.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/2f1bc1011bdf7fb14f7defefd2d7b46fe30bb2a0
+enhanced	撤下	DOMAIN-SUFFIX	metword.co	失败快照	DOMAIN-SUFFIX,metword.co,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/6d75d2c55daf13d74121dbee97b38a3d7ccaa6cd
+enhanced	撤下	DOMAIN-SUFFIX	microfountain.com	后续更新	DOMAIN-SUFFIX,microfountain.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b9ed64117b946c55bf72e83917d037065fff9f5f
+enhanced	撤下	DOMAIN-SUFFIX	mineplugin.org	后续更新	DOMAIN-SUFFIX,mineplugin.org,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/4674564a73ce7b1317d08e875b1a9359e7661132
+enhanced	撤下	DOMAIN-SUFFIX	mousesquadca.org	失败快照	DOMAIN-SUFFIX,mousesquadca.org,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/a09fb1017a76ba864a1a128fcf3ff67da6ce9cd1
+enhanced	撤下	DOMAIN-SUFFIX	msdn.download.prss.microsoft.com	失败快照	DOMAIN,msdn.download.prss.microsoft.com,DIRECT	DOMAIN,msdn.download.prss.microsoft.com,PROXY	DOMAIN-SUFFIX,microsoft.com,PROXY	https://github.com/felixonmars/dnsmasq-china-list/commit/b0245d4a93208875660366b646f018da19bb8c99
+enhanced	撤下	DOMAIN-SUFFIX	ncxinshou.com	后续更新	DOMAIN-SUFFIX,ncxinshou.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/af01771885928913900815b9a8f5f7d0b182b68f
+enhanced	撤下	DOMAIN-SUFFIX	neko.pub	失败快照	DOMAIN-SUFFIX,neko.pub,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/5bd9cc7b42b00aa7ed71bdb56e7986185dfad6a2
+enhanced	撤下	DOMAIN-SUFFIX	nmt2.com	后续更新	DOMAIN-SUFFIX,nmt2.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/d599736050a78321f18520139f82b334a1732423
+enhanced	撤下	DOMAIN-SUFFIX	nubia.cc	失败快照	DOMAIN-SUFFIX,nubia.cc,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c2e139e2c481902d7ad2eb4d4283e1b27140266e
+enhanced	撤下	DOMAIN-SUFFIX	ocsp.us.cdnetworks.com	失败快照	DOMAIN-SUFFIX,ocsp.us.cdnetworks.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/6d11c4fbf37316b45ea867112055b9cb5a7698a1
+enhanced	撤下	DOMAIN-SUFFIX	pan131.com	后续更新	DOMAIN-SUFFIX,pan131.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b3332eadb1d67b212bbcc2a503383869726f4bed
+enhanced	撤下	DOMAIN-SUFFIX	partner.cdnetworks.com	失败快照	DOMAIN-SUFFIX,partner.cdnetworks.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/06dcbbe251d3a91de54c6f0a7a4386916e5c22d3
+enhanced	撤下	DOMAIN-SUFFIX	pctutu.net	失败快照	DOMAIN-SUFFIX,pctutu.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/ba8b0838f491f97b1fcf2e8f0df05a5f4821f4c2
+enhanced	撤下	DOMAIN-SUFFIX	pp30.com	失败快照	DOMAIN-SUFFIX,pp30.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/286748796db1a8303deffcd78f535735c0ce415e
+enhanced	撤下	DOMAIN-SUFFIX	pppoevps.com	失败快照	DOMAIN-SUFFIX,pppoevps.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/65da79b482b26faafda3b53d09f7411829912cac
+enhanced	撤下	DOMAIN-SUFFIX	qiyucloud.com	失败快照	DOMAIN-SUFFIX,qiyucloud.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/51d4486eddb55fa96f5fc55af1e247fe492fa75e
+enhanced	撤下	DOMAIN-SUFFIX	recovery-transfer.com	后续更新	DOMAIN-SUFFIX,recovery-transfer.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c258a0db661d0af35dfef67e220f73e2d89d8149
+enhanced	撤下	DOMAIN-SUFFIX	romantic214.com	失败快照	DOMAIN-SUFFIX,romantic214.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/9ac4f1463b07de5c68a6248093635ed114b6e31f
+enhanced	撤下	DOMAIN-SUFFIX	rsmods.me	失败快照	DOMAIN-SUFFIX,rsmods.me,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/84ae412828e45275cf4594602b2a0b6c05ee566a
+enhanced	撤下	DOMAIN-SUFFIX	ru5sq.com	失败快照	DOMAIN-SUFFIX,ru5sq.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/aa968af4f9bd999dd1317e0ddde550efebcddd56
+enhanced	撤下	DOMAIN-SUFFIX	sanliwenhua.com	失败快照	DOMAIN-SUFFIX,sanliwenhua.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/2f9bcb2e474310ab39bde6043eee29149807b187
+enhanced	撤下	DOMAIN-SUFFIX	shiabank.com	失败快照	DOMAIN-SUFFIX,shiabank.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/ed12e1b55c80126daed9412fa26d494ddc1dba28
+enhanced	撤下	DOMAIN-SUFFIX	shjzfutures.com	后续更新	DOMAIN-SUFFIX,shjzfutures.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c8d9454bca8d30b42af1bcae0e0cddb1120b8e25
+enhanced	撤下	DOMAIN-SUFFIX	sipatsaw.com	后续更新	DOMAIN-SUFFIX,sipatsaw.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/265b5d0ff8fc694b7c9d0017399b004b2e85908c
+enhanced	撤下	DOMAIN-SUFFIX	suotn.com	后续更新	DOMAIN-SUFFIX,suotn.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/542fc780dca5db9e49ce2b70b3ff0e2addfd4645
+enhanced	撤下	DOMAIN-SUFFIX	surface.download.prss.microsoft.com	失败快照	DOMAIN,surface.download.prss.microsoft.com,DIRECT	DOMAIN,surface.download.prss.microsoft.com,PROXY	DOMAIN-SUFFIX,microsoft.com,PROXY	https://github.com/felixonmars/dnsmasq-china-list/commit/b72453fcaf9348a9abdb38106423245cfc98e19b
+enhanced	撤下	DOMAIN-SUFFIX	swpubar.com	后续更新	DOMAIN-SUFFIX,swpubar.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/68a5ac8b0803d53fe712ad356f11c3ab45fc1ffd
+enhanced	撤下	DOMAIN-SUFFIX	szstndzsw.com	后续更新	DOMAIN-SUFFIX,szstndzsw.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/acffd1e56deb1f829dbc9b77f4908de2f7d15bac
+enhanced	撤下	DOMAIN-SUFFIX	taomike.com	失败快照	DOMAIN-SUFFIX,taomike.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/06f10608cdcc1fe34da76940d4dd17a3e83ce4d2
+enhanced	撤下	DOMAIN-SUFFIX	tb4gv2cp5z.com	失败快照	DOMAIN-SUFFIX,tb4gv2cp5z.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/3739968bdb9d3601c495a9701915f1985d5893c7
+enhanced	撤下	DOMAIN-SUFFIX	tohfox.com	后续更新	DOMAIN-SUFFIX,tohfox.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/f9d91b1cc6acd07de2583fea33bf7bbb4700d25a
+enhanced	撤下	DOMAIN-SUFFIX	tyst.cc	失败快照	DOMAIN-SUFFIX,tyst.cc,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/09044c873a19937de6bf62e2e558198e90178c70
+enhanced	撤下	DOMAIN-SUFFIX	ukongm.com	失败快照	DOMAIN-SUFFIX,ukongm.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/e2c28acafbc605e5e6bc9ecce883142ef9c40e13
+enhanced	撤下	DOMAIN-SUFFIX	upbiao.com	失败快照	DOMAIN-SUFFIX,upbiao.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/d7713b7bc1fb0fa6d889c2bcaff2b4d404dfa204
+enhanced	撤下	DOMAIN-SUFFIX	upzxt.net	后续更新	DOMAIN-SUFFIX,upzxt.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/28a298324f6ef1c77da86c35a02101e029c84866
+enhanced	撤下	DOMAIN-SUFFIX	v977.com	后续更新	DOMAIN-SUFFIX,v977.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/89091fad3819da46c0e104e3d17f84c51690ce13
+enhanced	撤下	DOMAIN-SUFFIX	wdiyi.com	后续更新	DOMAIN-SUFFIX,wdiyi.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/704a87cc056783ef3f0eda0e554e255f3169165b
+enhanced	撤下	DOMAIN-SUFFIX	wenshannet.com	失败快照	DOMAIN-SUFFIX,wenshannet.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/fd028ee18039e5d707303c274a07a9f950e97304
+enhanced	撤下	DOMAIN-SUFFIX	whqcpx.com	后续更新	DOMAIN-SUFFIX,whqcpx.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/8b7d01b47c08a3897a099d480c222c1b789e54ee
+enhanced	撤下	DOMAIN-SUFFIX	wmintl.com	失败快照	DOMAIN-SUFFIX,wmintl.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/d049842ecafcc357318e1c47cf4f167de54dd675
+enhanced	撤下	DOMAIN-SUFFIX	workchat.com	后续更新	DOMAIN-SUFFIX,workchat.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/c8a960bc7aa1fe11608b07848723017b6fccae3a
+enhanced	撤下	DOMAIN-SUFFIX	worldsteel.net	失败快照	DOMAIN-SUFFIX,worldsteel.net,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/9d70e5f52de42598193fcfd3fa5e3c87f3023cec
+enhanced	撤下	DOMAIN-SUFFIX	wshifen.com	失败快照	IP 兜底	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/d5feb974549e8d6c036701394e68104d749cafa3
+enhanced	撤下	DOMAIN-SUFFIX	xiangqigame.com	失败快照	DOMAIN-SUFFIX,xiangqigame.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/71fd29cae2f4d04a803ca05770e302dc58e0a190
+enhanced	撤下	DOMAIN-SUFFIX	xianzhice.com	失败快照	DOMAIN-SUFFIX,xianzhice.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/916003b8d832fa9b9f76b180e4ddb87420de4e07
+enhanced	撤下	DOMAIN-SUFFIX	xiaojiaoyu.com	失败快照	DOMAIN-SUFFIX,xiaojiaoyu.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/32bbb94a5cad5d0cc2da4a0068d94662525e7574
+enhanced	撤下	DOMAIN-SUFFIX	xinguad.com	失败快照	DOMAIN-SUFFIX,xinguad.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/7d3e00fdfc1ee8dd8cc20c297d09bb86ead3d848
+enhanced	撤下	DOMAIN-SUFFIX	xmfxgjzx.com	失败快照	DOMAIN-SUFFIX,xmfxgjzx.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/30432351fe924519c896fe34a7698c261ced750e
+enhanced	撤下	DOMAIN-SUFFIX	xn--b0t462i.com	失败快照	DOMAIN-SUFFIX,xn--b0t462i.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/cc464932df16f254c2d5151d0b1e72a313a08147
+enhanced	撤下	DOMAIN-SUFFIX	xn--tlqz3aj77agil76ww4ni2k.com	失败快照	DOMAIN-SUFFIX,xn--tlqz3aj77agil76ww4ni2k.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/9aea33334530604153908de7278c636fa185bac5
+enhanced	撤下	DOMAIN-SUFFIX	xzhh966888.com	后续更新	DOMAIN-SUFFIX,xzhh966888.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/182eed83a6365e5f05e2a32c71ac24ef20520114
+enhanced	撤下	DOMAIN-SUFFIX	yingzicms.com	后续更新	DOMAIN-SUFFIX,yingzicms.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/772d30b0a26b92ce69e640f500987a03037be4a0
+enhanced	撤下	DOMAIN-SUFFIX	yu7l.com	后续更新	DOMAIN-SUFFIX,yu7l.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b69ed894d1bf9dfa0978bf8ed272cc0c0cb744cd
+enhanced	撤下	DOMAIN-SUFFIX	yuewanggd.com	后续更新	DOMAIN-SUFFIX,yuewanggd.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/6eefb72482a05e7beef95005de0c4cf8e2d9a486
+enhanced	撤下	DOMAIN-SUFFIX	zgxsczdldak.com	失败快照	DOMAIN-SUFFIX,zgxsczdldak.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/ecc3b84eba38f0a027755ca9e036897ec16a73b6
+enhanced	撤下	DOMAIN-SUFFIX	zhenghangplc.com	失败快照	DOMAIN-SUFFIX,zhenghangplc.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/b48e8695e7b94c681b015559dffe593cba735d16
+enhanced	撤下	DOMAIN-SUFFIX	zhengxing021.com	后续更新	DOMAIN-SUFFIX,zhengxing021.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/81c9b7994d13d76851a2b2ab6639c9975832d946
+enhanced	撤下	DOMAIN-SUFFIX	zhongzhide.com	失败快照	DOMAIN-SUFFIX,zhongzhide.com,DIRECT	IP 兜底	IP 兜底	https://github.com/felixonmars/dnsmasq-china-list/commit/89671a8edfa94b65c9576999f8cba665a6b9dbb5
+proxy	新增	DOMAIN	ntp.ufe.cz	失败快照	DOMAIN-SUFFIX,ntp.ufe.cz,PROXY	DOMAIN,ntp.ufe.cz,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN	stdtime.gov.hk	失败快照	IP 兜底	DOMAIN,stdtime.gov.hk,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN	time.chu.nrc.ca	失败快照	IP 兜底	DOMAIN,time.chu.nrc.ca,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN	time.hko.hk	失败快照	DOMAIN-SUFFIX,hko.hk,DIRECT	DOMAIN,time.hko.hk,PROXY	DOMAIN-SUFFIX,hko.hk,DIRECT	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN	time.nrc.ca	失败快照	DOMAIN-SUFFIX,time.nrc.ca,PROXY	DOMAIN,time.nrc.ca,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN	time.smg.gov.mo	失败快照	IP 兜底	DOMAIN,time.smg.gov.mo,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN	time.ufe.cz	失败快照	IP 兜底	DOMAIN,time.ufe.cz,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	新增	DOMAIN-SUFFIX	buygpt.pro	后续更新	IP 兜底	DOMAIN-SUFFIX,buygpt.pro,PROXY	DOMAIN-SUFFIX,buygpt.pro,PROXY	https://raw.githubusercontent.com/Loyalsoldier/clash-rules/cfca662055d4d32e5ad04ab58b3a2dbf8df0828f/proxy.txt
+proxy	新增	DOMAIN-SUFFIX	qwen.ai	失败快照	DOMAIN-SUFFIX,qwen.ai,DIRECT	DOMAIN-SUFFIX,qwen.ai,PROXY	DOMAIN-SUFFIX,qwen.ai,PROXY	https://github.com/v2fly/domain-list-community/pull/4422
+proxy	新增	DOMAIN-SUFFIX	qwenlm.ai	失败快照	DOMAIN-SUFFIX,qwenlm.ai,DIRECT	DOMAIN-SUFFIX,qwenlm.ai,PROXY	DOMAIN-SUFFIX,qwenlm.ai,PROXY	https://github.com/v2fly/domain-list-community/pull/4422
+proxy	撤下	DOMAIN	ntp-b.nist.gov	失败快照	DOMAIN-SUFFIX,nist.gov,PROXY	DOMAIN-SUFFIX,nist.gov,PROXY	DOMAIN-SUFFIX,nist.gov,PROXY	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	ntp-c.colorado.edu	失败快照	DOMAIN,ntp-c.colorado.edu,PROXY	IP 兜底	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	ntp-d.nist.gov	失败快照	DOMAIN-SUFFIX,nist.gov,PROXY	DOMAIN-SUFFIX,nist.gov,PROXY	DOMAIN-SUFFIX,nist.gov,PROXY	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	ntp-wwv.nist.gov	失败快照	DOMAIN-SUFFIX,nist.gov,PROXY	DOMAIN-SUFFIX,nist.gov,PROXY	DOMAIN-SUFFIX,nist.gov,PROXY	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	ut1-time.colorado.edu	失败快照	DOMAIN,ut1-time.colorado.edu,PROXY	IP 兜底	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	utcnist.colorado.edu	失败快照	DOMAIN,utcnist.colorado.edu,PROXY	IP 兜底	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	utcnist2.colorado.edu	失败快照	DOMAIN,utcnist2.colorado.edu,PROXY	IP 兜底	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN	utcnist3.colorado.edu	失败快照	DOMAIN,utcnist3.colorado.edu,PROXY	IP 兜底	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN-SUFFIX	ntp.ufe.cz	失败快照	DOMAIN-SUFFIX,ntp.ufe.cz,PROXY	DOMAIN,ntp.ufe.cz,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366
+proxy	撤下	DOMAIN-SUFFIX	time.nrc.ca	失败快照	DOMAIN-SUFFIX,time.nrc.ca,PROXY	DOMAIN,time.nrc.ca,PROXY	IP 兜底	https://github.com/v2fly/domain-list-community/pull/4366

@@ -32,6 +32,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
     reviewed = {section: {(g['type'], audit_sources.hostname(h)) for g in overrides[section]
                           for h in g['domains']} for section in ['lan_domains', 'direct_exceptions']}
     protected = {('DOMAIN-SUFFIX', h) for h in overrides['proxy_suffix']}
+    protected.update(('DOMAIN', h) for h in overrides.get('proxy_exact', []))
     proxy = raw['proxy']
     allowed = set(specs['direct_allowed_registry_suffixes'])
     if allowed:
@@ -53,13 +54,13 @@ def audit(root=build.ROOT, conf=None, previous=None):
     d_exact, d_suffix = domain_sets(direct)
     r_exact, r_suffix = domain_sets(reviewed['direct_exceptions'])
     s_exact, s_suffix = domain_sets(regional)
-    _, protected_suffix = domain_sets(protected)
+    protected_exact, protected_suffix = domain_sets(protected)
 
     def expected(host):
         lineage = ancestors(host)
         if host in local_exact or lineage & local_suffix:
             return 'DIRECT'
-        if lineage & protected_suffix:
+        if host in protected_exact or lineage & protected_suffix:
             return 'PROXY'
         if host in r_exact or lineage & r_suffix:
             return 'DIRECT'
@@ -141,7 +142,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
         counts = Counter()
         for kind, host in sorted(raw[ident]):
             route = actual(host)
-            reason = ('protected-service' if ancestors(host) & protected_suffix else
+            reason = ('protected-service' if host in protected_exact or ancestors(host) & protected_suffix else
                       'reviewed-ordinary-suffix-omission' if ident == 'enhanced' and kind == 'DOMAIN-SUFFIX'
                       and host in omitted and route != 'DIRECT' else
                       'registry-filter' if kind == 'DOMAIN-SUFFIX' and host not in allowed

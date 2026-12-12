@@ -355,7 +355,7 @@ def domain_overlap(a, b):
 
 def reviewed_rules(overrides, archive=None):
     """Local reviewed policy is independent of upstream minimization/classification."""
-    if set(overrides) - {'omit_ordinary_direct_suffixes', 'exact_only_direct_hosts'} != {'schema', 'proxy_suffix', 'lan_domains', 'direct_exceptions'} or overrides['schema'] != 2:
+    if set(overrides) - {'omit_ordinary_direct_suffixes', 'exact_only_direct_hosts', 'proxy_exact'} != {'schema', 'proxy_suffix', 'lan_domains', 'direct_exceptions'} or overrides['schema'] != 2:
         raise BuildError('Unknown reviewed-policy schema')
     omitted = overrides.get('omit_ordinary_direct_suffixes', [])
     if (not isinstance(omitted, list) or any(not isinstance(h, str) or '.' not in h or domain(h) != h
@@ -366,6 +366,11 @@ def reviewed_rules(overrides, archive=None):
     protected = {Rule('DOMAIN-SUFFIX', domain(x), 'PROXY') for x in overrides['proxy_suffix']}
     if len(protected) != len(overrides['proxy_suffix']):
         raise BuildError('Duplicate protected proxy domain')
+    exact = overrides.get('proxy_exact', [])
+    if (not isinstance(exact, list) or any(not isinstance(h, str) or '.' not in h or domain(h) != h for h in exact)
+            or len(set(exact)) != len(exact)):
+        raise BuildError('Invalid protected proxy hosts')
+    protected.update(Rule('DOMAIN', h, 'PROXY') for h in exact)
     result, ids, seen, evidence_cache = {}, set(), set(), {}
     broad = {'cn', 'com', 'net', 'org', 'com.cn', 'net.cn', 'org.cn', 'co.uk',
              'apple.com', 'microsoft.com', 'cloudflare.net',
@@ -474,7 +479,7 @@ def validate(conf, overrides=None, registry=None):
     registry = default_registry() if registry is None else registry
     if overrides is None:
         overrides = json.loads((ROOT / 'config/overrides.json').read_text())
-    reviewed, _ = reviewed_rules(overrides)
+    reviewed, protected = reviewed_rules(overrides)
     sections = re.findall(r'^\[([^\]]+)\]$', conf, flags=re.M)
     if sections != ['General', 'Rule', 'Host'] or '{{' in conf or '\r' in conf:
         raise BuildError('Unexpected sections, template token, or encoding')
@@ -520,8 +525,7 @@ def validate(conf, overrides=None, registry=None):
     if guard_rules != ['DST-PORT,53,REJECT']:
         raise BuildError('Missing or weakened port-53 DNS guard')
     protected_block = conf.split('# BEGIN PROTECTED\n')[1].split('# END PROTECTED')[0]
-    if set(protected_block.splitlines()) != {
-            'DOMAIN-SUFFIX,' + h + ',PROXY' for h in overrides['proxy_suffix']}:
+    if set(protected_block.splitlines()) != {r.line() for r in protected}:
         raise BuildError('Protected service block differs from policy')
     for section, marker in [('lan_domains', 'LOCAL NAMES'), ('direct_exceptions', 'REVIEWED DIRECT')]:
         actual = conf.split(f'# BEGIN {marker}\n')[1].split(f'# END {marker}')[0]

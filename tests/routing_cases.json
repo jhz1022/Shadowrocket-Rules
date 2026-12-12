@@ -20804,5 +20804,339 @@
     "answers": [],
     "policy": "PROXY",
     "routing_dns_requested": true
+  },
+  {
+    "id": "dec12-qwen.ai",
+    "host": "qwen.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-qwenlm.ai",
+    "host": "qwenlm.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-chat.qwen.ai",
+    "host": "chat.qwen.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-chat.qwenlm.ai",
+    "host": "chat.qwenlm.ai",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-collaborateppe.download.prss.microsoft.com",
+    "host": "collaborateppe.download.prss.microsoft.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-msdn.download.prss.microsoft.com",
+    "host": "msdn.download.prss.microsoft.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-surface.download.prss.microsoft.com",
+    "host": "surface.download.prss.microsoft.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-sub.collaborateppe.download.prss.microsoft.com",
+    "host": "sub.collaborateppe.download.prss.microsoft.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-sub.msdn.download.prss.microsoft.com",
+    "host": "sub.msdn.download.prss.microsoft.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-sub.surface.download.prss.microsoft.com",
+    "host": "sub.surface.download.prss.microsoft.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-www.qianwen.com",
+    "host": "www.qianwen.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-collaborate.download.prss.microsoft.com",
+    "host": "collaborate.download.prss.microsoft.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-surface.downloads.prss.microsoft.com",
+    "host": "surface.downloads.prss.microsoft.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-sztbkj.com",
+    "host": "sztbkj.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-www.sztbkj.com",
+    "host": "www.sztbkj.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-time.hko.hk",
+    "host": "time.hko.hk",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "port": 123
+  },
+  {
+    "id": "dec12-sub.time.hko.hk",
+    "host": "sub.time.hko.hk",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-www.hko.hk",
+    "host": "www.hko.hk",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "dec12-bjybzjx.com-cn",
+    "host": "bjybzjx.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-bjybzjx.com-foreign",
+    "host": "bjybzjx.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-bjybzjx.com-unresolved",
+    "host": "bjybzjx.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-blueyeeeee.xyz-cn",
+    "host": "blueyeeeee.xyz",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-blueyeeeee.xyz-foreign",
+    "host": "blueyeeeee.xyz",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-blueyeeeee.xyz-unresolved",
+    "host": "blueyeeeee.xyz",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-dishang.com-cn",
+    "host": "dishang.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-dishang.com-foreign",
+    "host": "dishang.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-dishang.com-unresolved",
+    "host": "dishang.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-lakecn.com-cn",
+    "host": "lakecn.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-lakecn.com-foreign",
+    "host": "lakecn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-lakecn.com-unresolved",
+    "host": "lakecn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-sub.bjybzjx.com-cn",
+    "host": "sub.bjybzjx.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-sub.bjybzjx.com-foreign",
+    "host": "sub.bjybzjx.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-sub.bjybzjx.com-unresolved",
+    "host": "sub.bjybzjx.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-sub.blueyeeeee.xyz-cn",
+    "host": "sub.blueyeeeee.xyz",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-sub.blueyeeeee.xyz-foreign",
+    "host": "sub.blueyeeeee.xyz",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-sub.blueyeeeee.xyz-unresolved",
+    "host": "sub.blueyeeeee.xyz",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-sub.dishang.com-cn",
+    "host": "sub.dishang.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-sub.dishang.com-foreign",
+    "host": "sub.dishang.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-sub.dishang.com-unresolved",
+    "host": "sub.dishang.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-sub.lakecn.com-cn",
+    "host": "sub.lakecn.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-sub.lakecn.com-foreign",
+    "host": "sub.lakecn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-sub.lakecn.com-unresolved",
+    "host": "sub.lakecn.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
+  },
+  {
+    "id": "dec12-pan.sztbkj.com-cn",
+    "host": "pan.sztbkj.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "193.112.125.33"
+    ]
+  },
+  {
+    "id": "dec12-pan.sztbkj.com-foreign",
+    "host": "pan.sztbkj.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": [
+      "8.8.8.8"
+    ]
+  },
+  {
+    "id": "dec12-pan.sztbkj.com-unresolved",
+    "host": "pan.sztbkj.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "answers": []
   }
 ]

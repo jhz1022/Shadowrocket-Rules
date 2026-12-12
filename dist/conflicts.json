@@ -1,5 +1,59 @@
 [
   {
+    "action": "drop-direct",
+    "direct": "DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT",
+    "proxy": "DOMAIN,collaborateppe.download.prss.microsoft.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,msdn.download.prss.microsoft.com,DIRECT",
+    "proxy": "DOMAIN,msdn.download.prss.microsoft.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,surface.download.prss.microsoft.com,DIRECT",
+    "proxy": "DOMAIN,surface.download.prss.microsoft.com,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "proxy-first-exception",
+    "direct": "DOMAIN-SUFFIX,hko.hk,DIRECT",
+    "proxy": "DOMAIN,time.hko.hk,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,qwen.ai,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,qwen.ai,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN-SUFFIX,qwenlm.ai,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,qwenlm.ai,PROXY",
+    "stage": "ordinary-sources"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT",
+    "proxy": "DOMAIN,collaborateppe.download.prss.microsoft.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,msdn.download.prss.microsoft.com,DIRECT",
+    "proxy": "DOMAIN,msdn.download.prss.microsoft.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
+    "direct": "DOMAIN,surface.download.prss.microsoft.com,DIRECT",
+    "proxy": "DOMAIN,surface.download.prss.microsoft.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
     "action": "whitelist-direct-override",
     "direct": "DOMAIN,2mdn-cn.net,DIRECT",
     "proxy": "DOMAIN-SUFFIX,2mdn-cn.net,PROXY",
@@ -572,12 +626,6 @@
   {
     "action": "whitelist-direct-override",
     "direct": "DOMAIN,collaborate.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "regional-policy"
   },
@@ -1747,12 +1795,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN,msdn.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN,msdprod-ad.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "regional-policy"
@@ -2623,12 +2665,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN,surface.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN,surface.downloads.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "regional-policy"
@@ -3122,12 +3158,6 @@
   {
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,collaborate.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,collaborateppe.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "enhanced-whitelist"
   },
@@ -3649,12 +3679,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,msdn.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,msdprod-ad.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "enhanced-whitelist"
@@ -3915,12 +3939,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,support-cn.samsung.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,samsung.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,surface.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,microsoft.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {

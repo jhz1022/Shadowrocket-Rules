@@ -366,6 +366,7 @@ def verify(binary, bundle, work):
         process,log,version=run_core('guarded')
         try:
             for host,wanted in [('www.baidu.com','DIRECT'),('claude.ai','PROXY'),
+                                ('time.hko.hk','PROXY'),('sub.time.hko.hk','DIRECT'),
                                 ('unknown-cn.test','DIRECT'),('unknown-foreign.test','PROXY')]:
                 actual=http_probe(mixed,host,origin.server_address[1])
                 passed('native HTTP routing '+host+f' (observed {actual!r})',actual==wanted)
@@ -398,12 +399,14 @@ def verify(binary, bundle, work):
             passed('updated node can be explicitly selected',api('/proxies/PROXY','PUT',{'name':names[0]})[0]==204)
             passed('updated subscription node still follows protected rules',http_probe(mixed,'claude.ai',origin.server_address[1])=='PROXY')
             passed('node hostname independently bootstrapped',any(e.get('resolver')=='bootstrap' and e.get('name')=='node-bootstrap.test' for e in state.snapshot()))
-            for suffix,wanted in [('baidu.com','local'),('claude.ai','proxy'),('unknown-dns.test','proxy')]:
-                name=secrets.token_hex(6)+'.'+suffix
+            nonce=secrets.token_hex(6)
+            for name,wanted in [(nonce+'.baidu.com','local'),(nonce+'.claude.ai','proxy'),
+                                (nonce+'.unknown-dns.test','proxy'),('time.hko.hk','proxy'),
+                                (nonce+'.time.hko.hk','local')]:
                 before=len(state.snapshot())
-                passed('DNS answer '+suffix,dns_probe(dns_port,name)==0)
+                passed('DNS answer '+name,dns_probe(dns_port,name)==0)
                 seen=[e for e in state.snapshot()[before:] if e.get('kind')=='dns' and e.get('name')==name]
-                passed('DNS selected path '+suffix,bool(seen) and all(e['resolver'].startswith(wanted) for e in seen))
+                passed('DNS selected path '+name,bool(seen) and all(e['resolver'].startswith(wanted) for e in seen))
             state.live_dns.remove('proxy1')
             name=secrets.token_hex(6)+'.unknown-primary-failed.test'
             passed('one proxy resolver failed, other still answers',dns_probe(dns_port,name)==0)

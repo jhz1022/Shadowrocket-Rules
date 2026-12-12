@@ -26,6 +26,8 @@
     "oaistatic.com",
     "oaiusercontent.com",
     "openai.com",
+    "qwen.ai",
+    "qwenlm.ai",
     "spotify.com",
     "sydney.bing.com",
     "t.me",
@@ -76,6 +78,8 @@
     "baytfm.com",
     "betaints.com",
     "bhduhs.com",
+    "bjybzjx.com",
+    "blueyeeeee.xyz",
     "bocaviation.com",
     "bocgi.com",
     "bocigroup.com",
@@ -109,6 +113,7 @@
     "dhjsnx.com",
     "diaifu.net",
     "dingdongbao.com",
+    "dishang.com",
     "dldcsj.com",
     "dnscourse.xyz",
     "eezygoapi.com",
@@ -176,6 +181,7 @@
     "kelexuexi.com",
     "kkmmy.com",
     "kuleu.com",
+    "lakecn.com",
     "larksuitecdn.com",
     "ldboost.com",
     "leux.net",
@@ -1338,6 +1344,19 @@
         "https://docs.hi3d.ai/zh/api/api-reference/list/query-task",
         "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/reviews/2026-12-09-other185/README.md"
       ]
+    },
+    {
+      "id": "aoostar-cn-web",
+      "type": "DOMAIN",
+      "domains": [
+        "sztbkj.com",
+        "www.sztbkj.com"
+      ],
+      "reason": "天钡中文产品站及跳转入口，两轮大陆解析和 HTTPS 复测。",
+      "evidence": [
+        "https://www.sztbkj.com/",
+        "https://www.chongdiantou.com/brand/1765277719822.html"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
@@ -1370,6 +1389,7 @@
     "remo.video",
     "rtls-ingress-prod-cn.agoramdn.com",
     "stargame.group",
+    "sztbkj.com",
     "tlkg.com",
     "tokenhub.tencentmaas.com",
     "tooldeer.com",
@@ -1408,6 +1428,7 @@
     "www.peidiannao.com",
     "www.remo.video",
     "www.stargame.group",
+    "www.sztbkj.com",
     "www.tlkg.com",
     "www.tooldeer.com",
     "www.vpscompass.com",
@@ -1425,5 +1446,11 @@
     "xiaoyao.co",
     "zeda.net",
     "zhi35.com"
+  ],
+  "proxy_exact": [
+    "collaborateppe.download.prss.microsoft.com",
+    "msdn.download.prss.microsoft.com",
+    "surface.download.prss.microsoft.com",
+    "time.hko.hk"
   ]
 }
