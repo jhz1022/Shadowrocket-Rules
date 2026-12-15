@@ -1,5 +1,5 @@
 {
-  "config_sha256": "d4dde4d8b8cbe00d7640bd10f752ec3565c48930b0848b807177250959c6a058",
+  "config_sha256": "76b9027c1e7fc169220d6885fd0c869079ccfd6fb0e56c4d9c844200d8e55696",
   "conflicts": 792,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
@@ -60,7 +60,7 @@
     "china4": 344206077,
     "china6": 5431113124296056562925050481606656
   },
-  "mihomo_manifest_sha256": "adcacd07faa2610d9e9a4cfe1c3c8b38be5889a11a79199195a275e3474405a5",
+  "mihomo_manifest_sha256": "efbcd68ec64df78f2d16d04eed1b94e11651812c13c0576680c2dfcabd6700a5",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -370,10 +370,10 @@
     "dns_port_canaries": 6,
     "reviewed_route_canaries": 210,
     "routing_canaries": 31,
-    "rules": 147219,
+    "rules": 147222,
     "types": {
       "DOMAIN": 814,
-      "DOMAIN-SUFFIX": 136698,
+      "DOMAIN-SUFFIX": 136701,
       "DST-PORT": 1,
       "FINAL": 1,
       "IP-CIDR": 6276,
@@ -406,10 +406,10 @@
       "license": "GPL-3.0",
       "omitted_direct_regex": [],
       "records": 165,
-      "revision": "34bf5a95a2f2a41b1fb0d0dda3c1e9efc7b7fbbd",
+      "revision": "47d4aa602ab7b3a4bbd88284091880267bbd44e4",
       "sha256": "9fbb3bc9b6c9d81c4b1887ce4c81f816a676618592c3dbd2a8c742e14fbba32b",
       "unique": 165,
-      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/34bf5a95a2f2a41b1fb0d0dda3c1e9efc7b7fbbd/apple-cn.txt"
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/47d4aa602ab7b3a4bbd88284091880267bbd44e4/apple-cn.txt"
     },
     "china4": {
       "bytes": 97504,
@@ -434,7 +434,7 @@
       "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/0215340a4955a19376c4087a111cc89c61acc6de/china-rir6.txt"
     },
     "direct": {
-      "bytes": 358046,
+      "bytes": 358108,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [
@@ -443,10 +443,10 @@
         "regexp:^.+-mihayo\\.akamaized\\.net$"
       ],
       "records": 8231,
-      "revision": "de0da556efcedcde5a4f8e8499207418de689981",
-      "sha256": "247357ffba8c798624c0783bc3646ddc6f844081161da8fa04d0f5eb74702aca",
+      "revision": "59d75c314bb3de43e8f864dc86d35bf588d9fff7",
+      "sha256": "ead4d43206eccf32c7e2dd634dfd2d4a4363f7dc3eb63cbee05e53d7c74fb3db",
       "unique": 8228,
-      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/de0da556efcedcde5a4f8e8499207418de689981"
+      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/59d75c314bb3de43e8f864dc86d35bf588d9fff7"
     },
     "enhanced": {
       "bytes": 1374820,
@@ -463,24 +463,24 @@
         "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
       ],
       "records": 108615,
-      "revision": "34bf5a95a2f2a41b1fb0d0dda3c1e9efc7b7fbbd",
+      "revision": "47d4aa602ab7b3a4bbd88284091880267bbd44e4",
       "sha256": "a8d8274c3b05e7213415740b11642e01965c3382d46c11894e117791dea5bb8d",
       "unique": 108607,
-      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/34bf5a95a2f2a41b1fb0d0dda3c1e9efc7b7fbbd/direct-list.txt"
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/47d4aa602ab7b3a4bbd88284091880267bbd44e4/direct-list.txt"
     },
     "proxy": {
-      "bytes": 622275,
+      "bytes": 622334,
       "duplicates": 0,
       "license": "GPL-3.0",
       "omitted_direct_regex": [],
-      "records": 27312,
-      "revision": "1feb568f137194b1ed4924f00500e5b5025b48f1",
-      "sha256": "0a9053864bd2ee2a58b66af4d7aacb4ff784e5c452d40979792e2c845cc3e58c",
-      "unique": 27312,
-      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/1feb568f137194b1ed4924f00500e5b5025b48f1/proxy.txt"
+      "records": 27315,
+      "revision": "5997d44d26c1a1f505b545b8a4f24ace8b24c80b",
+      "sha256": "a058d53043e9c6e3ca4711ae80eecf5b3fa295581fe0acaa15c879dd78be823e",
+      "unique": 27315,
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/5997d44d26c1a1f505b545b8a4f24ace8b24c80b/proxy.txt"
     },
     "regional": {
-      "bytes": 358046,
+      "bytes": 358108,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [
@@ -493,10 +493,10 @@
         "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
       ],
       "records": 1127,
-      "revision": "de0da556efcedcde5a4f8e8499207418de689981",
-      "sha256": "247357ffba8c798624c0783bc3646ddc6f844081161da8fa04d0f5eb74702aca",
+      "revision": "59d75c314bb3de43e8f864dc86d35bf588d9fff7",
+      "sha256": "ead4d43206eccf32c7e2dd634dfd2d4a4363f7dc3eb63cbee05e53d7c74fb3db",
       "unique": 1120,
-      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/de0da556efcedcde5a4f8e8499207418de689981"
+      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/59d75c314bb3de43e8f864dc86d35bf588d9fff7"
     },
     "registry": {
       "bytes": 352461,
