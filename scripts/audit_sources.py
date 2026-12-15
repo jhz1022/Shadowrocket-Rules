@@ -140,12 +140,14 @@ def registry_parents(registry):
     return result
 
 
-def registry_suffix(name, registry):
+def registry_suffix(name, registry, parents=None):
     # Independently match exactly one wildcard label, respecting exceptions.
     labels = name.split('.')
     if '!' + name in registry:
         return False
-    return len(labels) == 1 or name in registry_parents(registry) or '*.' + '.'.join(labels[1:]) in registry
+    if parents is None:
+        parents = registry_parents(registry)
+    return len(labels) == 1 or name in parents or '*.' + '.'.join(labels[1:]) in registry
 
 
 def read_sources(root, specs):

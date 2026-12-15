@@ -29,6 +29,14 @@ def audit(root=build.ROOT, conf=None, previous=None):
     conf = conf if conf is not None else (root / 'dist/Shadowrocket.conf').read_text()
     specs = json.loads((root / 'sources/sources.json').read_text())
     raw = audit_sources.read_sources(root, specs)
+    # Keep the audit index local to this decoded snapshot. Repeated cache
+    # lookups can otherwise compare thousands of suffixes for every rule.
+    registry = raw['registry']
+    registry_parents = audit_sources.registry_parents(registry)
+
+    def is_registry(name):
+        return audit_sources.registry_suffix(name, registry, registry_parents)
+
     overrides = json.loads((root / 'config/overrides.json').read_text())
     reviewed = {section: {(g['type'], audit_sources.hostname(h)) for g in overrides[section]
                           for h in g['domains']} for section in ['lan_domains', 'direct_exceptions']}
@@ -42,11 +50,11 @@ def audit(root=build.ROOT, conf=None, previous=None):
     if allowed:
         raise build.BuildError('Full rule audit failed: registry-level DIRECT allowance')
     direct = {(kind, name) for kind, name in raw['direct'] | raw['enhanced'] if name in allowed or not (kind == 'DOMAIN-SUFFIX'
-              and (audit_sources.registry_suffix(name, raw['registry'])
+              and (is_registry(name)
                    or name in specs['direct_excluded_suffixes']))}
     regional = {(kind, name) for kind, name in raw['regional'] | raw['apple_cn']
                 if name in allowed or not (kind == 'DOMAIN-SUFFIX' and
-                    audit_sources.registry_suffix(name, raw['registry']))}
+                    is_registry(name))}
     omitted = set(overrides.get('omit_ordinary_direct_suffixes', []))
     direct.difference_update(('DOMAIN-SUFFIX', host) for host in omitted)
     direct -= held
@@ -87,7 +95,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
             exact.setdefault(parts[1], (index, parts[2]))
         elif parts[0] == 'DOMAIN-SUFFIX':
             if (parts[2] == 'DIRECT' and parts[1] not in local_suffix | {'gov.cn', 'edu.cn'}
-                    and audit_sources.registry_suffix(parts[1], raw['registry'])):
+                    and is_registry(parts[1])):
                 raise build.BuildError('Full rule audit failed: registry-level DIRECT suffix')
             suffix.setdefault(parts[1], (index, parts[2]))
 
@@ -153,7 +161,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
                       'reviewed-ordinary-suffix-omission' if ident == 'enhanced' and kind == 'DOMAIN-SUFFIX'
                       and host in omitted and route != 'DIRECT' else
                       'registry-filter' if kind == 'DOMAIN-SUFFIX' and host not in allowed
-                      and audit_sources.registry_suffix(host, raw['registry']) else
+                      and is_registry(host) else
                       'ordinary-proxy-priority' if route == 'PROXY' else 'direct')
             counts[reason] += 1
             if route != 'DIRECT':

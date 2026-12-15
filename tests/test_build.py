@@ -237,7 +237,13 @@ class PublishedSnapshotTests(unittest.TestCase):
         return b.generate(**args)
 
     def test_real_snapshot_is_deterministic(self):
-        first, second = self.generate(), self.generate()
+        first = self.generate()
+        # A second decode yields a distinct, equal registry. Count index
+        # lookups instead of relying on wall-clock timings on shared runners.
+        with patch.object(b, 'registry_boundaries', wraps=b.registry_boundaries) as boundaries:
+            second = self.generate()
+            # Filtering, validation and their two quarantine checks.
+            self.assertLessEqual(boundaries.call_count, 4)
         self.assertEqual(first, second)
         self.assertEqual(first['Shadowrocket.conf'], self.conf.encode())
 

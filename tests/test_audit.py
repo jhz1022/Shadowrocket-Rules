@@ -49,7 +49,9 @@ class FullAuditTests(unittest.TestCase):
             audit.audit(conf=candidate['Shadowrocket.conf'].decode())
 
     def test_published_source_boundary_model_and_ip_unions(self):
-        result = audit.audit()
+        with patch.object(audit_sources, 'registry_parents', wraps=audit_sources.registry_parents) as parents:
+            result = audit.audit()
+            self.assertLessEqual(parents.call_count, 1, 'Registry lookup repeated inside audit loop')
         self.assertGreater(result['domain_boundary_cases'], 100000)
         self.assertTrue(all(result['ip_union_equal'].values()))
 

@@ -190,10 +190,12 @@ def registry_boundaries(registry):
             for p in parents(rule.removeprefix('*.'))}
 
 
-def registry_suffix(name, registry):
+def registry_suffix(name, registry, boundaries=None):
     if '!' + name in registry:
         return False
-    return ('.' not in name or name in registry_boundaries(registry)
+    if boundaries is None:
+        boundaries = registry_boundaries(registry)
+    return ('.' not in name or name in boundaries
             or '*.' + name.partition('.')[2] in registry)
 
 
@@ -317,8 +319,11 @@ def precise_direct(rules, config, registry=None):
     allowed = set(config.get('direct_allowed_registry_suffixes', []))
     if allowed:
         raise BuildError('Unreviewed registry whitelist expansion')
+    # A cache hit on an equal but separately decoded frozenset compares the
+    # entire registry. Resolve the index once per batch, not once per domain.
+    boundaries = registry_boundaries(registry)
     return {r for r in rules if r.value in allowed or not (r.kind == 'DOMAIN-SUFFIX'
-            and (registry_suffix(r.value, registry) or r.value in excluded))}
+            and (registry_suffix(r.value, registry, boundaries) or r.value in excluded))}
 
 
 def resolve_conflicts(proxy, direct):
@@ -478,10 +483,11 @@ def rule_lines(conf):
 
 def quarantine_rules(rows, reviewed, registry):
     omitted, protected = set(), set()
+    boundaries = registry_boundaries(registry)
     for row in rows:
         host = row['host']
         if (not isinstance(host, str) or domain(host) != host or '.' not in host
-                or registry_suffix(host, registry)):
+                or registry_suffix(host, registry, boundaries)):
             raise BuildError('Invalid quarantine domain')
         if row['action'] == 'omit':
             omitted.add(Rule(row['kind'], host, 'DIRECT'))
@@ -554,6 +560,7 @@ def validate(conf, overrides=None, registry=None, pending=None):
         if set(actual) != {r.line() for r in reviewed[section]} or len(actual) != len(set(actual)):
             raise BuildError(f'Reviewed block differs from approved policy: {marker}')
     resolving_ip_rules = set(conf.split('# BEGIN CHINA IP\n')[1].split('# END CHINA IP')[0].splitlines())
+    boundaries = registry_boundaries(registry)
     for line in rules[:-1]:
         # This single security guard is the only permitted REJECT rule.
         # Upstream domain/IP data still cannot inject blocking policies.
@@ -567,7 +574,7 @@ def validate(conf, overrides=None, registry=None, pending=None):
                 raise BuildError('Malformed domain rule')
             reserved = {'local', 'lan', 'home.arpa', 'in-addr.arpa', 'ip6.arpa', 'gov.cn', 'edu.cn'}
             if parts[2] == 'DIRECT' and parts[0] == 'DOMAIN-SUFFIX' and (
-                    parts[1] not in reserved and registry_suffix(parts[1], registry)):
+                    parts[1] not in reserved and registry_suffix(parts[1], registry, boundaries)):
                 raise BuildError('Registry-level DIRECT rule is forbidden')
         elif parts[0] in ('IP-CIDR', 'IP-CIDR6'):
             if line in resolving_ip_rules:
@@ -718,9 +725,11 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
     omitted = {Rule('DOMAIN-SUFFIX', host, 'DIRECT') for host in overrides.get('omit_ordinary_direct_suffixes', [])}
     # Preserve separately listed children; discard only the unreviewed parent suffix.
     broad = {Rule('DOMAIN-SUFFIX', host, 'DIRECT') for host in overrides.get('exact_only_direct_hosts', [])}
-    direct = minimize(precise_direct(ordinary - omitted - broad - held, config, registry))
     regional_raw = all_rules['regional'] | all_rules['apple_cn']
-    regional = minimize(precise_direct(regional_raw - broad - held, config, registry))
+    combined = ordinary | regional_raw
+    excluded_registry = combined - precise_direct(combined, config, registry)
+    direct = minimize(ordinary - omitted - broad - held - excluded_registry)
+    regional = minimize(regional_raw - broad - held - excluded_registry)
     regional, regional_conflicts = resolve_conflicts(protected, regional)
     direct, conflicts = resolve_conflicts(protected, direct)
     for item in conflicts:
@@ -794,8 +803,7 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
     manifest = {'schema': 1, 'sources': sources, 'ip_coverage': coverage,
                 'quarantine': pending, 'quarantine_sha256': quarantine.checksum(pending),
                 'omitted_ordinary_direct_suffixes': sorted(r.value for r in ordinary & omitted),
-                'excluded_registry_direct': sorted(r.line() for r in ordinary | regional_raw
-                    if r not in precise_direct({r}, config, registry)),
+                'excluded_registry_direct': sorted(r.line() for r in excluded_registry),
                 'config_sha256': sha(content.encode()),
                 'generator_sha256': sha(Path(__file__).read_bytes()),
                 'template_sha256': sha(template.encode()),
