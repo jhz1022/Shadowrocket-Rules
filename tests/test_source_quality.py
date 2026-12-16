@@ -89,6 +89,45 @@ class SourceQualityTests(unittest.TestCase):
                                ('old', 'new', datetime.date(2026, 11, 4))]:
             self.assertTrue(q.apply_approvals([dict(finding)], approvals, old, new, date))
 
+    def test_filtered_regional_suffix_keeps_reviewed_exact_hosts_and_raw_evidence(self):
+        parent = ('DOMAIN-SUFFIX', 'vendor.example')
+        suffix = ('DOMAIN-SUFFIX', 'zh.vendor.example')
+        cdn = ('DOMAIN', 'cdn.zh.vendor.example')
+        before = raw(enhanced=[parent, cdn], proxy=[parent])
+        after = raw(enhanced=[parent, cdn], regional=[suffix], proxy=[parent])
+        rules = policy('DOMAIN,zh.vendor.example,DIRECT', 'DOMAIN,cdn.zh.vendor.example,DIRECT',
+                       'DOMAIN-SUFFIX,vendor.example,PROXY')
+        exact_only = {suffix[1], cdn[1]}
+        rows, changes, findings = q.transition_review(after, before, rules, rules, exact_only)
+        self.assertEqual(findings, [])
+        self.assertEqual(changes['regional']['added'], [suffix])
+        filtered = {r['host']: r['filtered_suffix_additions'] for r in rows if 'filtered_suffix_additions' in r}
+        self.assertEqual(filtered, {host: {'regional': [suffix]} for host in exact_only})
+        self.assertEqual(q.decision(rules, 'other.zh.vendor.example')['policy'], 'PROXY')
+        self.assertEqual(q.transition_review(after, after, rules, rules, exact_only)[2], [])
+
+    def test_exact_exception_cannot_mask_real_changes(self):
+        host = 'zh.vendor.example'
+        parent = ('DOMAIN-SUFFIX', 'vendor.example')
+        added = ('DOMAIN-SUFFIX', host)
+        before = raw(enhanced=[parent], proxy=[parent])
+        after = raw(enhanced=[parent], regional=[added], proxy=[parent])
+        exact = policy('DOMAIN,zh.vendor.example,DIRECT', 'DOMAIN-SUFFIX,vendor.example,PROXY')
+        widened = policy('DOMAIN,zh.vendor.example,DIRECT', 'DOMAIN-SUFFIX,zh.vendor.example,DIRECT',
+                         'DOMAIN-SUFFIX,vendor.example,PROXY')
+        for label, old, new, candidate, previous, approved in [
+                ('no exact-only restriction', before, after, exact, exact, set()),
+                ('new proxy', before, dict(after, proxy={parent, ('DOMAIN', host)}), exact, exact, {host}),
+                ('changed direct evidence', before, dict(after, direct={('DOMAIN', host)}), exact, exact, {host}),
+                ('withdrawal', dict(before, direct={('DOMAIN', host)}), after, exact, exact, {host}),
+                ('newly direct', before, after, exact, policy(), {host}),
+                ('suffix actually emitted', before, after, widened, exact, {host})]:
+            with self.subTest(label=label):
+                findings = q.transition_review(new, old, candidate, previous, approved)[2]
+                self.assertIn('new-direct-conflict', [r['type'] for r in findings])
+                if label == 'withdrawal':
+                    self.assertIn('removed-but-still-direct', [r['type'] for r in findings])
+
     def test_unknown_regex_and_changed_sample_block_instead_of_silent_omission(self):
         specs = {'sources': [{'id': 'direct'}]}
         manifest = {'sources': {'direct': {'omitted_direct_regex': ['regexp:example']}}}

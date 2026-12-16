@@ -22,6 +22,12 @@
 
 隔离记录及其摘要保存在 `dist/manifest.json`，原始来源完整保留。每轮重建和离线复现都应用已有记录，普通来源更新不会清空队列。隔离后重新审核来源、完整边界和变化预算。仍有未解决的冲突、未知正则、回归或超限就停止发布。
 
+### 已限定为精确直连的主机
+
+12 月 16 日的更新读到了[上游将 Oka 中文站正则改为后缀的变更](https://github.com/v2fly/domain-list-community/pull/4459)。项目已排除该后缀，只保留 `zh.okaapps.com` 和 `cdn.zh.okaapps.com` 两个中文站精确入口。旧审核把原始来源中的重叠当作新增直连，生成了与人工例外冲突的整段代理。
+
+新旧快照的本地策略摘要一致、同一精确直连仍命中，且相关变化只有已被排除的后缀新增时，报告在 `current_conflicts` 中标记 `filtered_suffix_additions`。原始证据仍保留。代理来源变化、撤表、其他直连证据变化或实际扩大直连范围继续进入复核。
+
 ## 调查和复核
 
 `python scripts/build.py` 将原始差异、审核和决策存入 `.build/update-review/`。执行 `python scripts/investigate.py` 查询公开 DNS、RDAP 和 BGP，记录在 `observations.json`。Actions 自动执行这两步。调查优先处理隔离项，每轮默认最多 16 个主机，超出范围的列入 deferred。待审主机按日轮换。网络异常、单次解析、注册地和低延迟均不能授权直连。
@@ -77,13 +83,13 @@ Apple Radio 保留上游的精确直连。v2fly 给 `full:radio.itunes.apple.com
 
 新出现的未登记正则、记录与源不一致、已登记样本的策略变化都会阻止发布。上游删除正则后，对应记录列为 inactive，供后续清理。不会执行上游正则，也不会把正则随意扩大成共享 CDN 后缀。
 
-当前 8 种缺口的代表性结果（不提供 DNS 答案）：
+登记的 8 种正则及其代表性结果（不提供 DNS 答案）：
 
 | 类型 | 样本当前如何处理 |
 | --- | --- |
 | 两类 awsdns-cn 主机 | 无域名直连命中，进入 IP 兜底/默认代理；有真实 DNS 答案时可能不同 |
 | mihayo 的 akamaized 主机 | 命中普通代理后缀 |
-| zh.okaapps 主机 | 已由 okaapps.com 后缀直连 |
+| zh.okaapps 主机 | 中文站及其 CDN 精确直连，其他子域走代理。12 月 16 日候选中该正则已转为 inactive |
 | 两类 Epic myqcloud 下载主机 | 已由 myqcloud.com 后缀直连 |
 | 指定 googlevideo 主机 | 受保护代理优先，维持 PROXY |
 | 指定 xn--ngstr-lra8j 主机 | 命中普通代理后缀 |

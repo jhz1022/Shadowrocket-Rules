@@ -65,7 +65,33 @@ def conflicts(raw, policy):
     return result
 
 
-def transition_review(raw, old, policy, old_policy):
+def filtered_suffix_additions(row, changes, exact_only, policy, old_policy):
+    """Prove that only already excluded suffixes changed at a reviewed exact host."""
+    host = row['host']
+    if host not in exact_only or row['rule'] != f'DOMAIN,{host},DIRECT':
+        return {}
+    if decision(old_policy, host)['rule'] != row['rule']:
+        return {}
+    # A newly listed child can be absent from old_conflicts even though an
+    # inherited proxy suffix already matched it. Compare the actual deltas.
+    if Index(changes['proxy']['added'] + changes['proxy']['removed']).hits(host):
+        return {}
+    filtered = {}
+    for name in DIRECT:
+        if Index(changes[name]['removed']).hits(host):
+            return {}
+        additions = Index(changes[name]['added']).hits(host)
+        for kind, suffix in additions:
+            if kind != 'DOMAIN-SUFFIX' or suffix not in exact_only:
+                return {}
+            if quarantine.direct_scope(policy, kind, suffix) or quarantine.direct_scope(old_policy, kind, suffix):
+                return {}
+        if additions:
+            filtered[name] = additions
+    return filtered
+
+
+def transition_review(raw, old, policy, old_policy, exact_only=frozenset()):
     current_conflicts = conflicts(raw, policy)
     old_conflicts = {r['host']: r for r in conflicts(old, old_policy)}
     findings, changes = [], {}
@@ -98,6 +124,10 @@ def transition_review(raw, old, policy, old_policy):
         if row['policy'] == 'DIRECT' and (previous is None or previous['policy'] != 'DIRECT'
                 or digest(row['direct_evidence']) != digest(previous['direct_evidence'])
                 or digest(row['proxy_evidence']) != digest(previous['proxy_evidence'])):
+            filtered = filtered_suffix_additions(row, changes, exact_only, policy, old_policy)
+            if filtered:
+                row['filtered_suffix_additions'] = filtered
+                continue
             findings.append({'type': 'new-direct-conflict', **row})
     return current_conflicts, changes, findings
 
@@ -224,8 +254,13 @@ def assess(root, previous=None):
         if build.sha(old_text.encode()) != old_manifest['config_sha256']:
             raise ValueError('Previous configuration checksum mismatch')
         baseline = digest(old_manifest)
+        overrides = json.loads((root / 'config/overrides.json').read_text())
+        exact_only = set()
+        if old_manifest['overrides_sha256'] == manifest['overrides_sha256'] == build.sha(build.json_bytes(overrides)):
+            build.reviewed_rules(overrides)
+            exact_only.update(overrides.get('exact_only_direct_hosts', []))
         rows, changes, findings = transition_review(raw, audit_sources.read_sources(previous, old_specs),
-                                                   policy, Policy(old_text))
+                                                   policy, Policy(old_text), exact_only)
     else:
         rows = conflicts(raw, policy)
     approval_file = json.loads((root / 'config/source-reviews.json').read_text())
