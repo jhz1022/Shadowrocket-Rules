@@ -1,5 +1,5 @@
 {
-  "config_sha256": "d01a58062dcb6ebc926295c1a71902f8434ce9806e515490eb8071db334ba554",
+  "config_sha256": "3e15eafb268518e00613a77ac1adafaa4552a33d2bcda53c56ad327f93c6c2b9",
   "conflicts": 792,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
@@ -57,10 +57,10 @@
   ],
   "generator_sha256": "08ac5ba7f7273510782145ede278de44984266e89aa8595bb81126c10943c7ae",
   "ip_coverage": {
-    "china4": 344246013,
-    "china6": 5431113100117540170632466987483136
+    "china4": 344253181,
+    "china6": 5431113162981682790593184072204288
   },
-  "mihomo_manifest_sha256": "0ae83e7d4c897cb22918a5871ef210fcf5ccd59831f5b81e7389c5f47114abbd",
+  "mihomo_manifest_sha256": "f11f6179af542426537378cbe346c14b5f0d5747c57b7b3822cd1c0701689eaa",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -369,14 +369,14 @@
     "dns_port_canaries": 6,
     "reviewed_route_canaries": 210,
     "routing_canaries": 31,
-    "rules": 147182,
+    "rules": 147166,
     "types": {
       "DOMAIN": 814,
       "DOMAIN-SUFFIX": 136658,
       "DST-PORT": 1,
       "FINAL": 1,
-      "IP-CIDR": 6273,
-      "IP-CIDR6": 3435
+      "IP-CIDR": 6272,
+      "IP-CIDR6": 3420
     }
   },
   "overrides_sha256": "9e366788fdd10639ca69afdb7122a50586e21c3534a9ba9153a888a262ed1b05",
@@ -418,6 +418,13 @@
     },
     {
       "action": "omit",
+      "host": "tabbit.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "theatomdata.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -445,7 +452,7 @@
       "source": "enhanced"
     }
   ],
-  "quarantine_sha256": "f6a46370c89f85122ef0dbf4447d17d0c117cc4f4b1db6be09c77379577ff38e",
+  "quarantine_sha256": "b59e089b9b9cdce8a5846193b680692b9dd05052a8b9f811a154710da0dd9fba",
   "schema": 1,
   "sources": {
     "apple_cn": {
@@ -460,29 +467,29 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/f51108ba335aa364b627e034691a804f1c25101a/apple-cn.txt"
     },
     "china4": {
-      "bytes": 97461,
+      "bytes": 97443,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [],
-      "records": 6265,
-      "revision": "87fb8b85bb27321c4c62112e54431a4805ee4b5b",
-      "sha256": "fc134f7b913f8595cbde5c72642593db2e601fc611dd459a698994274a505f75",
-      "unique": 6265,
-      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/87fb8b85bb27321c4c62112e54431a4805ee4b5b/china-rir.txt"
+      "records": 6264,
+      "revision": "99a2ece81d5ffc0178cdb9266a87fd4f04d920f7",
+      "sha256": "2aa2cc1b6a28fbe549488899130ba88efe4983b86b45f899ebf6c894b35cdc05",
+      "unique": 6264,
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/99a2ece81d5ffc0178cdb9266a87fd4f04d920f7/china-rir.txt"
     },
     "china6": {
-      "bytes": 57078,
+      "bytes": 56806,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [],
-      "records": 3431,
-      "revision": "87fb8b85bb27321c4c62112e54431a4805ee4b5b",
-      "sha256": "ba7caf0de5d261009a18982420f71ea815c0143995fba17c7a784e3559cf800a",
-      "unique": 3431,
-      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/87fb8b85bb27321c4c62112e54431a4805ee4b5b/china-rir6.txt"
+      "records": 3416,
+      "revision": "99a2ece81d5ffc0178cdb9266a87fd4f04d920f7",
+      "sha256": "53714ef224069e01797c69a407f0c477fea9049fdd400b1e0e47e599e2564162",
+      "unique": 3416,
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/99a2ece81d5ffc0178cdb9266a87fd4f04d920f7/china-rir6.txt"
     },
     "direct": {
-      "bytes": 357969,
+      "bytes": 358121,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [
@@ -490,11 +497,11 @@
         "regexp:.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
         "regexp:^.+-mihayo\\.akamaized\\.net$"
       ],
-      "records": 8230,
-      "revision": "ed62611d7bee44136a630e233c29e4cd07cf155c",
-      "sha256": "0558b090c0b6fa6c738d4f5d2e008c97af373a34945294cb291f0652a23365ec",
-      "unique": 8227,
-      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/ed62611d7bee44136a630e233c29e4cd07cf155c"
+      "records": 8233,
+      "revision": "345470dac5b0f053cfa7733a93a8fc5858baed67",
+      "sha256": "6bb38c4239d9362d8927773a093645547dc9314944b827fbe48c74ced7f21cde",
+      "unique": 8230,
+      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/345470dac5b0f053cfa7733a93a8fc5858baed67"
     },
     "enhanced": {
       "bytes": 1374245,
@@ -527,7 +534,7 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/050d60e54ef5122951c21f56c5e777daff501a50/proxy.txt"
     },
     "regional": {
-      "bytes": 357969,
+      "bytes": 358121,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [
@@ -539,21 +546,21 @@
         "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
       ],
       "records": 1127,
-      "revision": "ed62611d7bee44136a630e233c29e4cd07cf155c",
-      "sha256": "0558b090c0b6fa6c738d4f5d2e008c97af373a34945294cb291f0652a23365ec",
+      "revision": "345470dac5b0f053cfa7733a93a8fc5858baed67",
+      "sha256": "6bb38c4239d9362d8927773a093645547dc9314944b827fbe48c74ced7f21cde",
       "unique": 1121,
-      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/ed62611d7bee44136a630e233c29e4cd07cf155c"
+      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/345470dac5b0f053cfa7733a93a8fc5858baed67"
     },
     "registry": {
-      "bytes": 352461,
+      "bytes": 353020,
       "duplicates": 0,
       "license": "MPL-2.0",
       "omitted_direct_regex": [],
       "records": 6953,
-      "revision": "52389f110536e0a394bb64e93ed532183506f2da",
-      "sha256": "29b7fe2c9816743363a3661a60cac7a656cb545b5a658d95075738e5f69eb45b",
+      "revision": "19e7f321a5e762802c0604e4f0051acbebd04cbe",
+      "sha256": "8d3f2e012bb922778bcdfe833ea2b7e3590ebf7d787587c798eda1cbe6421d2e",
       "unique": 6953,
-      "url": "https://raw.githubusercontent.com/publicsuffix/list/52389f110536e0a394bb64e93ed532183506f2da/public_suffix_list.dat"
+      "url": "https://raw.githubusercontent.com/publicsuffix/list/19e7f321a5e762802c0604e4f0051acbebd04cbe/public_suffix_list.dat"
     }
   },
   "sources_spec_sha256": "99dab20cf81d757915c83a864159212583ff35b36f2fa4fd63f88898f87e02fe",
