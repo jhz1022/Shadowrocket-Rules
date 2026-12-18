@@ -1,5 +1,5 @@
 {
-  "config_sha256": "4b2e676d3bc99659779554ab3cf74b46be6cef83fc523a61d08b02f19cc2cd59",
+  "config_sha256": "3d2e0fdec1a08fc4546ef86476364e453b3dcc25fcb9582764b96689d18dbb3e",
   "conflicts": 790,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
@@ -57,10 +57,10 @@
   ],
   "generator_sha256": "08ac5ba7f7273510782145ede278de44984266e89aa8595bb81126c10943c7ae",
   "ip_coverage": {
-    "china4": 344249085,
-    "china6": 5432855624033267944061563324858368
+    "china4": 344248319,
+    "china6": 5431509242139037311935063881940992
   },
-  "mihomo_manifest_sha256": "652b4f609d5c69b589acafc2675d7b1af0d43b6f739ee359eb7a2a330c234927",
+  "mihomo_manifest_sha256": "16f4956ad4031e5a0eabb13d9890bc69d1a75091224e6d3e64eb8cd40e438883",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -369,14 +369,14 @@
     "dns_port_canaries": 6,
     "reviewed_route_canaries": 211,
     "routing_canaries": 31,
-    "rules": 147232,
+    "rules": 147169,
     "types": {
       "DOMAIN": 819,
       "DOMAIN-SUFFIX": 136664,
       "DST-PORT": 1,
       "FINAL": 1,
-      "IP-CIDR": 6277,
-      "IP-CIDR6": 3470
+      "IP-CIDR": 6243,
+      "IP-CIDR6": 3441
     }
   },
   "overrides_sha256": "6e79bf32a1047245b7ccd78f752cf2bba0656a1ff2292e4369b9105550ba21c8",
@@ -1650,26 +1650,26 @@
       "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/56b01baefe7b9f61f1172599c6901417c6e30737/apple-cn.txt"
     },
     "china4": {
-      "bytes": 97529,
+      "bytes": 96965,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [],
-      "records": 6269,
-      "revision": "7d63891590b4c2547c00cdaacc9870c8f2f42599",
-      "sha256": "07442235d2aeace266ddbe6a0589797eb9b10ff8dd8ea1da74015556ba110211",
-      "unique": 6269,
-      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/7d63891590b4c2547c00cdaacc9870c8f2f42599/china-rir.txt"
+      "records": 6235,
+      "revision": "cb6031980f38fc022c47711a9a02b4020e1e52e7",
+      "sha256": "d2c66023dd3eebcf22de4011105fe9da691e6da932c4a21f03dca6a472fc9b26",
+      "unique": 6235,
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/cb6031980f38fc022c47711a9a02b4020e1e52e7/china-rir.txt"
     },
     "china6": {
-      "bytes": 57697,
+      "bytes": 57172,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [],
-      "records": 3466,
-      "revision": "7d63891590b4c2547c00cdaacc9870c8f2f42599",
-      "sha256": "c47b1f6555b1900455094d722c9495cf3770f756529ac2bc815dbf58fa5a7749",
-      "unique": 3466,
-      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/7d63891590b4c2547c00cdaacc9870c8f2f42599/china-rir6.txt"
+      "records": 3437,
+      "revision": "cb6031980f38fc022c47711a9a02b4020e1e52e7",
+      "sha256": "583aeb002100cac32ee5c20a6022d97bae34b7a4c6774f99c1696ee607b8277a",
+      "unique": 3437,
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/cb6031980f38fc022c47711a9a02b4020e1e52e7/china-rir6.txt"
     },
     "direct": {
       "bytes": 358150,
