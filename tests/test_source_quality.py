@@ -191,5 +191,69 @@ class SourceQualityTests(unittest.TestCase):
             self.assertEqual((root / 'dist/Shadowrocket.conf').read_bytes(), original)
 
 
+class MirrorTransitionTests(unittest.TestCase):
+    parent = ('DOMAIN-SUFFIX', 'example.org')
+    host = ('DOMAIN', 'api.example.org')
+
+    def reconcile(self, before, after, previous, candidate, *, mirrors=(), redundant=(), local=()):
+        _, changes, findings = q.transition_review(after, before, candidate, previous)
+        proof = q.digest({'mirrors': sorted(mirrors), 'redundant': sorted(redundant)})
+        review = {'redundancy_sha256': proof, 'confirmed_regional_hosts': ['api.example.org']}
+        return q.reconcile_mirror_transition(before, after, previous, changes, findings, local, review)
+
+    def test_review_is_limited_to_both_pinned_inputs_and_expiry(self):
+        old, new = {'sources': {'revision': 'old'}}, {'sources': {'revision': 'new'}}
+        review = {'previous_sources_sha256': q.digest(old['sources']),
+                  'candidate_sources_sha256': q.digest(new['sources']),
+                  'reason': 'exporter change', 'evidence': ['upstream'], 'expires': '2026-12-20'}
+        today = datetime.date(2026, 12, 18)
+        self.assertEqual(q.mirror_review([review], old, new, today), review)
+        for left, right in [(new, new), (old, old), (new, old)]:
+            self.assertIsNone(q.mirror_review([review], left, right, today))
+        self.assertIsNone(q.mirror_review([review], old, new, datetime.date(2026, 12, 21)))
+        self.assertIsNone(q.mirror_review([dict(review, evidence=[])], old, new, today))
+
+    def test_mirrored_host_and_covered_proxy_removal_keep_both_raw_findings(self):
+        before = raw(enhanced=[self.host], regional=[self.host], proxy=[self.host, self.parent])
+        after = raw(regional=[self.host], proxy=[self.parent])
+        rules = policy('DOMAIN,api.example.org,DIRECT', 'DOMAIN-SUFFIX,example.org,PROXY')
+        remaining, matched = self.reconcile(before, after, rules, rules, mirrors=[self.host], redundant=[self.host])
+        self.assertEqual(remaining, [])
+        self.assertEqual({m['type'] for m in matched}, {'removed-but-still-direct', 'new-direct-conflict'})
+        # A valid proof cannot be reused for a different set of duplicate rows.
+        self.assertEqual(self.reconcile(before, after, rules, rules, mirrors=[self.host]), (matched, []))
+
+    def test_expanded_child_only_under_same_regional_parent(self):
+        before = raw(enhanced=[self.parent], regional=[self.parent])
+        child = ('DOMAIN-SUFFIX', 'cdn.example.org')
+        after = raw(enhanced=[child], regional=[self.parent])
+        rules = policy('DOMAIN-SUFFIX,example.org,DIRECT')
+        remaining, matched = self.reconcile(before, after, rules, rules, mirrors=[self.parent])
+        self.assertEqual(remaining, [])
+        self.assertEqual(len(matched), 1)
+        changed = policy('DOMAIN-SUFFIX,cdn.example.org,DIRECT', 'DOMAIN-SUFFIX,example.org,DIRECT')
+        self.assertEqual(len(self.reconcile(before, after, rules, changed, mirrors=[self.parent])[0]), 1)
+
+    def test_actual_withdrawal_and_new_proxy_still_block(self):
+        rules = policy('DOMAIN,api.example.org,DIRECT')
+        for old, new, mirrors in [
+                (raw(enhanced=[self.host]), raw(regional=[self.host]), []),
+                (raw(enhanced=[self.host], regional=[self.host]), raw(regional=[self.host], proxy=[self.parent]), [self.host]),
+                (raw(enhanced=[self.parent], regional=[self.host]), raw(regional=[self.host]), [])]:
+            remaining, matched = self.reconcile(old, new, rules, rules, mirrors=mirrors)
+            self.assertTrue(remaining)
+            self.assertEqual(matched, [])
+
+    def test_corroboration_requires_existing_local_exact_and_same_route(self):
+        before = raw(proxy=[self.parent])
+        after = raw(regional=[self.host], proxy=[self.parent])
+        direct = policy('DOMAIN,api.example.org,DIRECT')
+        for previous, local, count in [(direct, ['api.example.org'], 1), (direct, [], 0),
+                                       (policy(), ['api.example.org'], 0)]:
+            remaining, matched = self.reconcile(before, after, previous, direct, local=local)
+            self.assertEqual(len(matched), count)
+            self.assertEqual(len(remaining), 1 - count)
+
+
 if __name__ == '__main__':
     unittest.main()

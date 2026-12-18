@@ -94,6 +94,22 @@
       ]
     }
   ],
+  "mirror_transitions": [
+    {
+      "previous_sources_sha256": "497840760b2e41bac7e6942e142c3fa04e81a5169a1e3b6fc8aa35b4302e9173",
+      "candidate_sources_sha256": "e2e31a92bb369c8da499b410c116f1172cb1d493a77bbd5b03028762a10954f6",
+      "redundancy_sha256": "3068f533a8b12d25bebf7eb345223349cfb2dcea208a7f3e1a4f10dafc045767",
+      "confirmed_regional_hosts": ["amp-api-edge.media.apple.com"],
+      "reason": "Loyalsoldier 停止重复导入区域记录。仅核对两版区域表同名同类型的重复项、已有代理后缀覆盖的冗余项，以及本地已单独核实的 iCloud+ 精确入口。",
+      "evidence": [
+        "https://github.com/Loyalsoldier/domain-list-custom/pull/161",
+        "https://github.com/v2fly/domain-list-community/pull/4502",
+        "docs/ICLOUD_STORAGE.md",
+        "docs/reviews/2026-12-18-export/README.md"
+      ],
+      "expires": "2027-01-17"
+    }
+  ],
   "transition_reviews": [
     {
       "id": "b2c3e8267c4bec89af6d1ef2e1400bbefeba338cb5f86cb2c35562eee38a4c5b",

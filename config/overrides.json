@@ -1583,6 +1583,17 @@
         "https://www.yostar.net/pc/html/new.html?id=70&lang=cn",
         "https://www.yostar.net/"
       ]
+    },
+    {
+      "id": "lx-music-resolver",
+      "type": "DOMAIN",
+      "domains": [
+        "c.wwwweb.top"
+      ],
+      "reason": "LX Music 自定义音源的播放地址解析接口。Mac 实测精确直连后起播等待缩短。",
+      "evidence": [
+        "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/LX_MUSIC.md"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
@@ -1592,6 +1603,7 @@
     "acghelper.com",
     "ali-doctor.com",
     "baytfm.com",
+    "c.wwwweb.top",
     "calgoncarbon-china.com",
     "captive.apple.com",
     "cdn.zh.okaapps.com",

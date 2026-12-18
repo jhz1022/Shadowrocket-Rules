@@ -71,5 +71,23 @@
       "ai-cn-answer-api.openai.com"
     ],
     "validation_scope": "ChatGPT reply and logs on Wi-Fi/5G; Claude was not opened. China-address cases are synthetic."
+  },
+  {
+    "id": "lx-music-resolver",
+    "problem": "LX Music 自定义音源解析接口走代理时，部分歌曲起播延迟或换源。",
+    "evidence": [
+      "docs/LX_MUSIC.md"
+    ],
+    "case_ids": [
+      "lx-music-resolver",
+      "lx-music-resolver-foreign",
+      "lx-music-resolver-dns-guard",
+      "lx-music-parent",
+      "lx-music-sibling",
+      "lx-music-child",
+      "lx-music-child-cn",
+      "lx-music-outside"
+    ],
+    "validation_scope": "Mac 本地精确直连后复测 3 首歌曲。相邻域名、地址和端口边界由静态用例验证。"
   }
 ]

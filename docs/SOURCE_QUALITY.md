@@ -53,6 +53,10 @@ Actions 中的 `Replay rule quarantine` 可手动回放 12 月 9 日到 12 日�
 
 上游同步时间差也可能触发复核，导致更新暂缓。
 
+### 2026-12-18 区域直连重复项退出增强表
+
+上游调整了导出方式。[本次核对](reviews/2026-12-18-export/README.md)绑定前后两份来源清单及重复记录的摘要，要求来源定义与本地策略一致。逐项核对通过的记录保存在 `equivalent_source_changes`。新代理冲突、真实撤表和扩大直连仍走原复核流程。来源摘要变化或记录过期后，这次核对不再适用。
+
 ### 2026-11-07 的九项待审规则
 
 腾讯游戏的变动发生在分类引用上。v2fly 把 `category-games-cn` 中的引用改为 `include:tencent-games @-!cn`，即排除带 `!cn` 的条目。这次新增并标记海外业务的是 `tencentgames.com`、`levelinfinite.com` 和 `nikke-en.com`。待审的八个域名仍在原文件里，均无标签。[上游补丁](https://github.com/v2fly/domain-list-community/pull/4261/files)

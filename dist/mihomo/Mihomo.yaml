@@ -215,6 +215,7 @@ rule-providers:
       - "DOMAIN,bag.itunes.apple.com"
       - "DOMAIN,baytfm.com"
       - "DOMAIN,bpapi.apple.com"
+      - "DOMAIN,c.wwwweb.top"
       - "DOMAIN,calgoncarbon-china.com"
       - "DOMAIN,captive.apple.com"
       - "DOMAIN,cdn.zh.okaapps.com"

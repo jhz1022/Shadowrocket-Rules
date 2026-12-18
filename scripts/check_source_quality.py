@@ -132,6 +132,60 @@ def transition_review(raw, old, policy, old_policy, exact_only=frozenset()):
     return current_conflicts, changes, findings
 
 
+def mirror_review(reviews, previous, candidate, today):
+    for review in reviews:
+        if (review.get('reason') and review.get('evidence')
+                and datetime.date.fromisoformat(review['expires']) >= today
+                and review['previous_sources_sha256'] == digest(previous['sources'])
+                and review['candidate_sources_sha256'] == digest(candidate['sources'])):
+            return review
+    return None
+
+
+def reconcile_mirror_transition(old, raw, old_policy, changes, findings, local_exact, review):
+    """Match a recorded exporter transition without changing either input or routing."""
+    mirrors = (old['enhanced'] - raw['enhanced']) & old['regional'] & raw['regional']
+    shared_proxy = Index(old['proxy'] & raw['proxy'])
+    redundant = {r for r in old['proxy'] - raw['proxy'] if shared_proxy.covers(r)}
+    proof = digest({'mirrors': sorted(mirrors), 'redundant': sorted(redundant)})
+    if proof != review['redundancy_sha256']:
+        return findings, []
+
+    # Removing a mirrored parent from the flattened list can expose previously
+    # compressed child rows. The original parent must still cover each child.
+    parents = Index(mirrors)
+    children = {r for r in changes['enhanced']['added'] if parents.covers(r)}
+    # A regional exact addition can only corroborate a separately reviewed
+    # local exact rule. It cannot establish a new DIRECT route.
+    confirmed = {r for r in changes['regional']['added']
+                 if r[0] == 'DOMAIN' and r[1] in local_exact and r[1] in review['confirmed_regional_hosts']}
+    eligible = {('enhanced', 'removed'): mirrors, ('enhanced', 'added'): children,
+                ('proxy', 'removed'): redundant, ('regional', 'added'): confirmed}
+    verified = Index(mirrors | children | redundant | confirmed)
+    other_changes = Index({row for name, delta in changes.items() for direction, rows in delta.items()
+                           for row in rows if row not in eligible.get((name, direction), ())})
+
+    def unchanged(sample):
+        host = sample['host']
+        return (bool(verified.hits(host)) and not other_changes.hits(host)
+                and decision(old_policy, host)['rule'] == sample['rule'])
+
+    remaining, equivalent = [], []
+    for finding in findings:
+        if finding['type'] == 'removed-but-still-direct':
+            matches = (finding['source'] == 'enhanced' and finding['removed'] in mirrors
+                       and all(unchanged(s) for s in finding['retained_samples']))
+        elif finding['type'] == 'new-direct-conflict':
+            matches = unchanged(finding)
+        else:
+            matches = False
+        if matches:
+            equivalent.append(finding)
+        else:
+            remaining.append(finding)
+    return remaining, equivalent
+
+
 def gap_review(specs, inputs, manifest, reviews, policy):
     actual = defaultdict(list)
     for spec in specs['sources']:
@@ -243,12 +297,13 @@ def assess(root, previous=None):
         json.loads((root / 'config/coverage-review.json').read_text()), policy)
     incidents = incident_review(root, text)
     blockers += [{'type': 'incident-regression', 'id': r['id']} for r in incidents if r['failures']]
+    approval_file = json.loads((root / 'config/source-reviews.json').read_text())
+    equivalent = []
     findings, changes, baseline = [], {}, None
     if previous is not None:
         previous = Path(previous)
         old_specs = json.loads((previous / 'sources/sources.json').read_text())
-        verify_source_migration(old_specs, specs,
-            json.loads((root / 'config/source-reviews.json').read_text()))
+        verify_source_migration(old_specs, specs, approval_file)
         old_text = (previous / 'dist/Shadowrocket.conf').read_text()
         old_manifest = json.loads((previous / 'dist/manifest.json').read_text())
         if build.sha(old_text.encode()) != old_manifest['config_sha256']:
@@ -256,19 +311,29 @@ def assess(root, previous=None):
         baseline = digest(old_manifest)
         overrides = json.loads((root / 'config/overrides.json').read_text())
         exact_only = set()
-        if old_manifest['overrides_sha256'] == manifest['overrides_sha256'] == build.sha(build.json_bytes(overrides)):
-            build.reviewed_rules(overrides)
+        same_policy = (old_manifest['overrides_sha256'] == manifest['overrides_sha256']
+                       == build.sha(build.json_bytes(overrides)))
+        if same_policy:
+            reviewed, _ = build.reviewed_rules(overrides)
             exact_only.update(overrides.get('exact_only_direct_hosts', []))
-        rows, changes, findings = transition_review(raw, audit_sources.read_sources(previous, old_specs),
-                                                   policy, Policy(old_text), exact_only)
+        old = audit_sources.read_sources(previous, old_specs)
+        old_policy = Policy(old_text)
+        rows, changes, findings = transition_review(raw, old, policy, old_policy, exact_only)
+        if same_policy and old_specs == specs:
+            review = mirror_review(approval_file.get('mirror_transitions', []), old_manifest, manifest,
+                                   datetime.datetime.now(datetime.timezone.utc).date())
+            if review:
+                local_exact = {r.value for r in reviewed['direct_exceptions'] if r.kind == 'DOMAIN'}
+                findings, equivalent = reconcile_mirror_transition(
+                    old, raw, old_policy, changes, findings, local_exact, review)
     else:
         rows = conflicts(raw, policy)
-    approval_file = json.loads((root / 'config/source-reviews.json').read_text())
     blockers += apply_approvals(findings, approval_file, baseline, digest(manifest))
     return {'schema': 1, 'passed': not blockers, 'baseline_present': previous is not None,
             'config_sha256': manifest['config_sha256'], 'source_provenance': manifest['sources'],
             'source_relationship': 'direct/regional derive from v2fly; Loyalsoldier also builds on v2fly. Source count is NOT independent votes.',
             'current_conflicts': rows, 'source_changes': changes, 'review_queue': findings,
+            'equivalent_source_changes': equivalent,
             'quarantine': pending,
             'conversion_gaps': gaps, 'inactive_gap_reviews': stale_gaps,
             'incidents': incidents, 'blockers': blockers,
@@ -285,6 +350,7 @@ def summary(report):
                   f"| Previous snapshots compared | {report['baseline_present']} |",
                   f"| Current overlapping domain boundaries (inventory, not confirmed errors) | {len(report['current_conflicts'])} |",
                   f"| Changes requiring review | {len(report['review_queue'])} |",
+                  f"| Verified exporter transition findings | {len(report['equivalent_source_changes'])} |",
                   f"| Quarantined rules awaiting review | {len(report['quarantine'])} |",
                   f"| Conversion gaps (full regex coverage unknown) | {len(report['conversion_gaps'])} |",
                   f"| Tracked real-world regressions | {len(report['incidents'])} |",

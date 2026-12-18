@@ -22104,5 +22104,58 @@
     "host": "child.cdn.zh.okaapps.com",
     "policy": "PROXY",
     "routing_dns_requested": false
+  },
+  {
+    "id": "lx-music-resolver",
+    "host": "c.wwwweb.top",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "lx-music-resolver-foreign",
+    "host": "c.wwwweb.top",
+    "answers": ["8.8.8.8"],
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "lx-music-resolver-dns-guard",
+    "host": "c.wwwweb.top",
+    "port": 53,
+    "policy": "REJECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "lx-music-parent",
+    "host": "wwwweb.top",
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "lx-music-sibling",
+    "host": "other.wwwweb.top",
+    "answers": ["8.8.8.8"],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "lx-music-child",
+    "host": "sub.c.wwwweb.top",
+    "answers": ["8.8.8.8"],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "lx-music-child-cn",
+    "host": "sub.c.wwwweb.top",
+    "answers": ["193.112.125.33"],
+    "policy": "DIRECT",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "lx-music-outside",
+    "host": "c.wwwweb.top.outside.invalid",
+    "policy": "PROXY",
+    "routing_dns_requested": true
   }
 ]
