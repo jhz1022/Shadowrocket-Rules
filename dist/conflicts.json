@@ -13,26 +13,8 @@
   },
   {
     "action": "drop-direct",
-    "direct": "DOMAIN,collaborateppe.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN,collaborateppe.download.prss.microsoft.com,PROXY",
-    "stage": "ordinary-sources"
-  },
-  {
-    "action": "drop-direct",
-    "direct": "DOMAIN,msdn.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN,msdn.download.prss.microsoft.com,PROXY",
-    "stage": "ordinary-sources"
-  },
-  {
-    "action": "drop-direct",
     "direct": "DOMAIN,status.alibabacloud.com,DIRECT",
     "proxy": "DOMAIN,status.alibabacloud.com,PROXY",
-    "stage": "ordinary-sources"
-  },
-  {
-    "action": "drop-direct",
-    "direct": "DOMAIN,surface.download.prss.microsoft.com,DIRECT",
-    "proxy": "DOMAIN,surface.download.prss.microsoft.com,PROXY",
     "stage": "ordinary-sources"
   },
   {
@@ -265,6 +247,12 @@
   },
   {
     "action": "drop-direct",
+    "direct": "DOMAIN,clickserver.googleads.com,DIRECT",
+    "proxy": "DOMAIN,clickserver.googleads.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
     "direct": "DOMAIN,cn.alibabacloud.com,DIRECT",
     "proxy": "DOMAIN,cn.alibabacloud.com,PROXY",
     "stage": "protected-over-regional"
@@ -283,6 +271,12 @@
   },
   {
     "action": "drop-direct",
+    "direct": "DOMAIN,sandbox.itunes.apple.com,DIRECT",
+    "proxy": "DOMAIN,sandbox.itunes.apple.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "drop-direct",
     "direct": "DOMAIN,status.alibabacloud.com,DIRECT",
     "proxy": "DOMAIN,status.alibabacloud.com,PROXY",
     "stage": "protected-over-regional"
@@ -291,6 +285,12 @@
     "action": "drop-direct",
     "direct": "DOMAIN,surface.download.prss.microsoft.com,DIRECT",
     "proxy": "DOMAIN,surface.download.prss.microsoft.com,PROXY",
+    "stage": "protected-over-regional"
+  },
+  {
+    "action": "proxy-first-exception",
+    "direct": "DOMAIN-SUFFIX,msn.cn,DIRECT",
+    "proxy": "DOMAIN-SUFFIX,browser.events.data.msn.cn,PROXY",
     "stage": "protected-over-regional"
   },
   {
@@ -789,12 +789,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN,clickserve.dartsearch.net,DIRECT",
     "proxy": "DOMAIN-SUFFIX,dartsearch.net,PROXY",
-    "stage": "regional-policy"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN,clickserver.googleads.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,clickserver.googleads.com,PROXY",
     "stage": "regional-policy"
   },
   {
@@ -3543,12 +3537,6 @@
     "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,hechaji.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,hechaji.com,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,heyuedi.com,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,heyuedi.com,PROXY",
     "stage": "enhanced-whitelist"
   },
   {
