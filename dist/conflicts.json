@@ -3919,12 +3919,6 @@
   },
   {
     "action": "whitelist-direct-override",
-    "direct": "DOMAIN-SUFFIX,thzu.cc,DIRECT",
-    "proxy": "DOMAIN-SUFFIX,thzu.cc,PROXY",
-    "stage": "enhanced-whitelist"
-  },
-  {
-    "action": "whitelist-direct-override",
     "direct": "DOMAIN-SUFFIX,tigerbrokers.com,DIRECT",
     "proxy": "DOMAIN-SUFFIX,tigerbrokers.com,PROXY",
     "stage": "enhanced-whitelist"

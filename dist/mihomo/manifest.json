@@ -1,18 +1,18 @@
 {
   "blocks": {
     "china-ip": 9724,
-    "direct": 109436,
+    "direct": 109338,
     "lan": 18,
     "local-names": 18,
     "protected": 79,
-    "proxy": 26657,
+    "proxy": 26687,
     "regional": 1076,
     "reviewed-direct": 193
   },
   "files": {
     "Mihomo.yaml": {
-      "bytes": 5418808,
-      "sha256": "4803965b525c1f732ca79e3356f92d74b88071057c5d4c87fc7b37dc0734d7ed"
+      "bytes": 5416433,
+      "sha256": "15bc964d150257c7bb041ff49fe4fa01b441beec05ed144eb1f060b0a5fdc5cb"
     }
   },
   "final_reject_guard": true,
@@ -20,7 +20,7 @@
   "node_state": "UNCONFIGURED_REJECT",
   "schema": 1,
   "settings_sha256": "ffe0a65a1f12ba3129396917ba74408bb3cc63c2ce54b9bcfba2d6adf9342d47",
-  "source_config_sha256": "aca7048c08293c2d3830e3268ad085493318474cee2c33dbf4bcadcfbb754dbb",
-  "source_rules": 147203,
+  "source_config_sha256": "21b10b5bb219736bac89b39e772b33329d3c2b37138920079517aca371b425ee",
+  "source_rules": 147135,
   "unsupported_udp_guards": 2
 }
