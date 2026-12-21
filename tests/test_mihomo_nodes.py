@@ -2,13 +2,15 @@ from pathlib import Path
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'))
+sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'tests')]
 import prepare_mihomo_nodes as nodes
 import mihomo
+from private_permissions import assert_private
 
 
 class PrivateNodeTests(unittest.TestCase):
@@ -67,10 +69,35 @@ class PrivateNodeTests(unittest.TestCase):
             path=Path(tmp)/'nodes.private.yaml'
             url='https://subscription.example/mihomo/token$KEEP?key=quote%22'
             nodes.write_private(path,mihomo.yaml_bytes(nodes.provider_config(url)))
-            self.assertEqual(path.stat().st_mode&0o777,0o600)
+            assert_private(self,path)
             self.assertEqual(yaml.safe_load(path.read_text())['proxy-providers']['nodes']['url'],url)
             with self.assertRaises(ValueError):
                 nodes.write_private(Path(tmp)/'public.yaml',b'secret')
+
+    def test_replacement_has_private_permissions_and_no_leftover_file(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'配置.private.ini'
+            path.write_bytes(b'old')
+            nodes.write_private(path,b'new')
+            assert_private(self,path)
+            self.assertEqual(path.read_bytes(),b'new')
+            self.assertEqual(list(Path(tmp).iterdir()),[path])
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Requires Windows file security descriptors')
+    def test_unprotected_acl_blocks_write_and_preserves_original(self):
+        import win32security
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/'nodes.private.yaml'
+            nodes.write_private(path,b'original')
+            sd=win32security.GetFileSecurity(str(path),win32security.OWNER_SECURITY_INFORMATION |
+                                            win32security.DACL_SECURITY_INFORMATION)
+            sd.SetSecurityDescriptorControl(win32security.SE_DACL_PROTECTED,0)
+            with patch('private_files.security.GetSecurityInfo',return_value=sd), \
+                    patch('private_files.win32file.WriteFile') as write, self.assertRaises(PermissionError):
+                nodes.write_private(path,b'secret')
+            write.assert_not_called()
+            self.assertEqual(path.read_bytes(),b'original')
+            self.assertEqual(list(Path(tmp).iterdir()),[path])
 
 
 if __name__=='__main__':

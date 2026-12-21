@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Read-only precondition for live probes; not proof of VPN or egress behavior."""
 import argparse
+from contextlib import closing
 import hashlib
 import ipaddress
 import plistlib
@@ -52,7 +53,8 @@ def require_active_config(conf, database=None):
                 key, value = line.split('=', 1)
                 general[key.strip().lower()] = ''.join(value.split())
     try:
-        with sqlite3.connect(Path(database).resolve().as_uri() + '?mode=ro', uri=True) as conn:
+        uri = Path(database).resolve().as_uri() + '?mode=ro'
+        with closing(sqlite3.connect(uri, uri=True)) as conn:
             actual = []
             for kind, value, policy, extra in conn.execute(
                     "select name,value,option,ext from config where lower(section)='rule' "

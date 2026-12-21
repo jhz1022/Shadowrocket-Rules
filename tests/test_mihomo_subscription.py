@@ -12,12 +12,34 @@ import contextlib
 import yaml
 
 ROOT=Path(__file__).resolve().parents[1]
-sys.path.insert(0,str(ROOT/'scripts'))
+sys.path[:0]=[str(ROOT/'scripts'),str(ROOT/'tests')]
 import check_mihomo_subscription as subscription
 import mihomo
+from private_permissions import assert_private
+from private_files import ensure_private_directory
 
 
 class SubscriptionReadTests(unittest.TestCase):
+    def test_private_work_directory_can_be_reused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work=Path(tmp)/'private'
+            ensure_private_directory(work)
+            ensure_private_directory(work)
+            assert_private(self,work)
+
+    @unittest.skipUnless(sys.platform == 'win32', 'Requires Windows ACL inheritance')
+    def test_inherited_work_directory_rejected_before_network_or_cleanup(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            work=Path(tmp)/'shared'
+            work.mkdir()
+            report=work/'summary.json'
+            report.write_bytes(b'previous')
+            with patch.object(subscription.urllib.request,'build_opener') as opener, \
+                    self.assertRaises(PermissionError):
+                subscription.check_subscription('https://sub.example/mihomo/token',Path('mihomo'),work)
+            opener.assert_not_called()
+            self.assertEqual(report.read_bytes(),b'previous')
+
     def fixture(self,tmp,returncode=0,payload=None):
         base=Path(tmp)
         bundle=base/'bundle';bundle.mkdir()
@@ -49,8 +71,9 @@ class SubscriptionReadTests(unittest.TestCase):
             for text in ('private-token','private-uuid','private.example','private-name'):
                 self.assertNotIn(text,json.dumps(result))
                 self.assertNotIn(text,str(run.call_args.args[0]))
+            assert_private(self,base/'private')
             for path in (base/'private').iterdir():
-                if path.is_file():self.assertEqual(path.stat().st_mode&0o777,0o600)
+                if path.is_file():assert_private(self,path)
 
     def test_native_failure_stays_a_failure_with_private_diagnostics(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -61,6 +84,7 @@ class SubscriptionReadTests(unittest.TestCase):
                 subscription.check_subscription('https://sub.example/mihomo/private-token',
                     Path('/native-mihomo'),base/'private',bundle=bundle)
             self.assertFalse((base/'private/summary.json').exists())
+            assert_private(self,base/'private/native-diagnostic.private.txt')
 
     def test_non_node_response_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:

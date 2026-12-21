@@ -16,8 +16,8 @@
 - `config/openclash-local-nodes.ini`：本地覆写模块模板，不注册、不启用、不包含订阅地址。
 - `config/openclash-update-policy.sh`：调用 OpenClash 原生订阅更新器，仅为更新进程设置
   本机混合代理；运行时读取已有认证，临时文件 mode 0600，结束即清理，不改变全机出口。
-- `scripts/prepare_mihomo_nodes.py`：读取本地私有订阅 URL 文件，生成 mode 0600 的
-  节点提供者 YAML 和本地模块；不会下载订阅、操作路由器或启动代理。
+- `scripts/prepare_mihomo_nodes.py` 读取本地私有订阅 URL 文件，生成仅限当前用户访问的
+  节点提供者 YAML 和本地模块。它不会下载订阅、操作路由器或启动代理。
 
 规则采用一份完整的更新快照，避免八个独立 HTTP 规则集刷新时混用不同日期的数据。
 构建仍由 Python 标准库完成；PyYAML 6.0.3 是独立产物验证的开发依赖，使用安全加载器，
@@ -177,5 +177,11 @@ python3 scripts/check_mihomo_subscription.py \
   --binary /path/to/mihomo
 ```
 
-原始响应、私有候选及原生诊断只存 `.build/subscription-check/`，文件权限 0600。
-公开报告仅含节点数量、协议与语法结果，不含 URL、名称、地址、UUID。
+原始响应、私有候选、原生诊断及摘要默认保存在 `.build/subscription-check/`。
+摘要仅含节点数量、协议与语法结果等信息，不含 URL、名称、地址、UUID。
+
+两种私有订阅工具在 macOS 和 Linux 上将输出文件权限设为 `0600`，订阅检查目录为 `0700`。
+Windows 使用 Python 3.12 和 `requirements-test.txt` 中的 Windows 专用依赖 pywin32。
+写入前会校验文件的访问控制列表，阻止继承父目录权限，只授权当前用户。
+订阅检查还会验证工作目录的权限。如果旧目录继承了其他用户的权限，检查会在联网前停止。
+此时用 `--work-dir` 指定本地 NTFS 卷上尚未创建的目录，工具会创建私有目录并保留旧目录的原有权限。

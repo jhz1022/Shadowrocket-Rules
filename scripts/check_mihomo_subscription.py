@@ -2,7 +2,7 @@
 """Read a private subscription and validate node syntax without starting a proxy.
 
 No credentials, URL, node names or addresses are printed. Raw subscription,
-private candidate and native diagnostics stay in ignored files with mode 0600.
+private candidate and native diagnostics stay in files restricted to the current user.
 """
 import argparse
 from collections import Counter
@@ -18,6 +18,7 @@ import yaml
 from check_mihomo import load_yaml
 from mihomo import yaml_bytes
 from prepare_mihomo_nodes import provider_config, write_private
+from private_files import atomic_private_write, ensure_private_directory
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -31,8 +32,7 @@ class SameHostRedirect(urllib.request.HTTPRedirectHandler):
 
 
 def check_subscription(url,binary,work,allow_http=False,bundle=ROOT/'dist/mihomo'):
-    work.mkdir(parents=True,exist_ok=True)
-    work.chmod(0o700)
+    ensure_private_directory(work)
     (work/'summary.json').unlink(missing_ok=True)
     provider_config(url,allow_http)
     opener=urllib.request.build_opener(urllib.request.ProxyHandler({}),SameHostRedirect())
@@ -60,7 +60,7 @@ def check_subscription(url,binary,work,allow_http=False,bundle=ROOT/'dist/mihomo
     result=subprocess.run([str(binary),'-t','-d',str(work),'-f',str(candidate)],
                           stdout=subprocess.PIPE,stderr=subprocess.STDOUT,timeout=40)
     diagnostic=work/'native-diagnostic.private.txt'
-    diagnostic.write_bytes(result.stdout);diagnostic.chmod(0o600)
+    atomic_private_write(diagnostic,result.stdout)
     if result.returncode:
         raise ValueError('Private native node syntax check failed; inspect the private diagnostic locally')
     summary={'node_count':len(nodes),'protocols':dict(Counter(node.get('type','missing') for node in nodes)),
@@ -70,7 +70,7 @@ def check_subscription(url,binary,work,allow_http=False,bundle=ROOT/'dist/mihomo
              'panel_configuration_changed':False,'subscription_transport':urlsplit(url).scheme,
              'subscription_rules_and_dns_imported':False}
     report=work/'summary.json'
-    report.write_text(json.dumps(summary,indent=2)+'\n');report.chmod(0o600)
+    atomic_private_write(report,(json.dumps(summary,indent=2)+'\n').encode())
     return summary
 
 

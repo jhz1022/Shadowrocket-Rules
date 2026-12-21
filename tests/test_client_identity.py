@@ -1,3 +1,4 @@
+from contextlib import closing
 from pathlib import Path
 import sqlite3
 import plistlib
@@ -28,7 +29,7 @@ class ClientIdentityTests(unittest.TestCase):
         conf = '[General]\ndns-server = system\n[Rule]\nDOMAIN,example.com,PROXY\nFINAL,PROXY\n[Host]\n'
         with tempfile.TemporaryDirectory() as tmp:
             database = Path(tmp) / 'client.db'
-            with sqlite3.connect(database) as conn:
+            with closing(sqlite3.connect(database)) as conn, conn:
                 conn.execute('create table config (docid integer, section text, name text, value text, option text, ext text)')
                 conn.executemany('insert into config values (?,?,?,?,?,?)', [
                     (1, 'general', 'dns-server', 'system', None, None),
@@ -41,6 +42,7 @@ class ClientIdentityTests(unittest.TestCase):
                 with self.assertRaises(identity.ClientConfigMismatch):
                     identity.require_active_config(changed, database)
             self.assertEqual(database.read_bytes(), before)
+            database.unlink()  # Windows rejects deletion while SQLite holds a handle.
 
     def test_missing_database_cannot_be_created_or_claimed_as_valid(self):
         with tempfile.TemporaryDirectory() as tmp:

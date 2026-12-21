@@ -7,12 +7,11 @@ DNS, groups or DIRECT choices in that response are not imported.
 """
 import argparse
 import ipaddress
-import os
 from pathlib import Path
-import tempfile
 from urllib.parse import urlsplit
 
 from mihomo import yaml_bytes
+from private_files import atomic_private_write
 
 ROOT=Path(__file__).resolve().parents[1]
 
@@ -55,17 +54,7 @@ def module_content(url, root=ROOT):
 def write_private(path, data):
     if not path.name.endswith(('.private.yaml','.private.yml','.private.ini')):
         raise ValueError('Private output must end in .private.yaml, .private.yml or .private.ini')
-    path.parent.mkdir(parents=True,exist_ok=True)
-    fd,temp=tempfile.mkstemp(prefix='.'+path.name,dir=path.parent)
-    try:
-        with os.fdopen(fd,'wb') as stream:
-            stream.write(data)
-            stream.flush();os.fsync(stream.fileno())
-        os.chmod(temp,0o600)
-        os.replace(temp,path)
-    finally:
-        if os.path.exists(temp):
-            os.unlink(temp)
+    atomic_private_write(path, data)
 
 
 def main():
@@ -80,7 +69,7 @@ def main():
     module=module_content(url)
     write_private(args.output,yaml_bytes(value))
     write_private(args.module_output,module)
-    print('Prepared private provider and local module, mode 0600. No URL printed, fetched or deployed.')
+    print('Prepared private provider and local module for the current user. No URL printed, fetched or deployed.')
 
 
 if __name__=='__main__':
