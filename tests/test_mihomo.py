@@ -12,7 +12,20 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'scripts'))
 import mihomo
 import check_mihomo
+from verify_mihomo_native import providers_ready
 from check_routing_contract import Policy
+
+
+class NativeStartupTests(unittest.TestCase):
+    def test_wait_for_all_providers_after_the_controller_opens(self):
+        expected = ['lan', 'direct']
+        lan = {'ruleCount': 6}
+        for partial in (None, {}, {'lan':lan}, {'lan':lan, 'direct':None},
+                        {'lan':lan, 'direct':{'ruleCount':0}},
+                        {'lan':lan, 'direct':{'ruleCount':None}}):
+            with self.subTest(partial=partial):
+                self.assertFalse(providers_ready({'providers':partial}, expected))
+        self.assertTrue(providers_ready({'providers':{'lan':lan,'direct':{'ruleCount':1}}}, expected))
 
 
 class MihomoTests(unittest.TestCase):

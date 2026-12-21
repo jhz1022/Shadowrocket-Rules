@@ -273,6 +273,19 @@ def udp_probe(port,host,target_port):
                 return False
 
 
+def providers_ready(response, expected):
+    """Mihomo can expose a null or partial provider map during ApplyConfig."""
+    loaded = response.get('providers') if isinstance(response, dict) else None
+    if not isinstance(loaded, dict) or not expected:
+        return False
+    for key in expected:
+        entry = loaded.get(key)
+        count = entry.get('ruleCount') if isinstance(entry, dict) else None
+        if type(count) is not int or count <= 0:
+            return False
+    return True
+
+
 def verify(binary, bundle, work):
     work.mkdir(parents=True,exist_ok=True)
     (work/'result.json').unlink(missing_ok=True)
@@ -350,36 +363,33 @@ def verify(binary, bundle, work):
             config_path.write_text(yaml.safe_dump(config,sort_keys=False,allow_unicode=True))
             log=(work/f'{label}.log').open('wb')
             process=subprocess.Popen([str(binary),'-d',str(staged),'-f',str(config_path)],stdout=log,stderr=subprocess.STDOUT)
-            deadline=time.monotonic()+20
-            while time.monotonic()<deadline:
-                if process.poll() is not None:
-                    log.close()
-                    raise AssertionError(f'Native core exited: {label}; inspect its log')
-                try:
-                    headers={'Authorization':'Bearer '+token}
-                    request=urllib.request.Request(f'http://127.0.0.1:{controller}/version',headers=headers)
-                    with urllib.request.urlopen(request,timeout=1) as response:
-                        version=json.load(response)
-                    request=urllib.request.Request(f'http://127.0.0.1:{controller}/providers/rules',headers=headers)
-                    with urllib.request.urlopen(request,timeout=1) as response:
-                        loaded=json.load(response)['providers']
-                    if all(loaded.get(name,{}).get('ruleCount',0)>0 for name in config['rule-providers']):
-                        # ApplyConfig opens its API/listeners before finishing
-                        # providers, GC and tunnel.OnRunning(). Wait on a separate
-                        # loopback-IP readiness probe, not a domain-policy test.
-                        if http_probe(mixed,'127.0.0.1',origin.server_address[1])=='DIRECT':
-                            status,nodes=api('/providers/proxies/nodes')
-                            names=[n['name'] for n in nodes['proxies']]
-                            if not names:
-                                time.sleep(.1)
-                                continue
-                            status,_=api('/proxies/PROXY','PUT',{'name':names[0]})
-                            assert status==204
-                            return process,log,version
-                except (OSError,ValueError):
+            deadline = time.monotonic() + 20
+            try:
+                while time.monotonic() < deadline:
+                    if process.poll() is not None:
+                        raise AssertionError(f'Native core exited: {label}; inspect its log')
+                    try:
+                        status, response = api('/providers/rules')
+                        if status == 200 and providers_ready(response, config['rule-providers']):
+                            # The API opens before the tunnel and node provider are ready.
+                            status, nodes = api('/providers/proxies/nodes')
+                            proxies = nodes.get('proxies') if isinstance(nodes, dict) else None
+                            if status == 200 and proxies and http_probe(
+                                    mixed, '127.0.0.1', origin.server_address[1]) == 'DIRECT':
+                                status, _ = api('/proxies/PROXY', 'PUT', {'name':proxies[0]['name']})
+                                if status == 204:
+                                    status, version = api('/version')
+                                    if status == 200 and version:
+                                        return process, log, version
+                    except (OSError, ValueError):
+                        pass  # Retry transient connection/JSON errors only during startup.
                     time.sleep(.1)
-            process.terminate();process.wait(timeout=10);log.close()
-            raise AssertionError('Native core did not become ready')
+                raise AssertionError('Native core did not become ready')
+            except BaseException:
+                process.terminate()
+                process.wait(timeout=10)
+                log.close()
+                raise
         process,log,version=run_core('guarded')
         try:
             loaded = api('/providers/rules')[1]['providers']
