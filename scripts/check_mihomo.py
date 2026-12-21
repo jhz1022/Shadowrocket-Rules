@@ -67,7 +67,7 @@ def check(root=ROOT, output=None):
     require(set(config) == {'mode','mixed-port','allow-lan','bind-address','log-level','ipv6',
                             'find-process-mode','profile','sniffer','tun','hosts','proxies','proxy-groups',
                             'dns','rule-providers','rules'}, 'Unexpected public profile fields')
-    require(config['tun'] == {'enable':False, 'stack':'mixed', 'auto-route':True, 'strict-route':True,
+    require(config['tun'] == {'enable':False, 'stack':'mips', 'auto-route':True, 'strict-route':True,
                               'auto-detect-interface':True, 'mtu':1500,
                               'dns-hijack':['any:53','tcp://any:53']}, 'TUN contract changed')
     require(config['profile'] == {'store-fake-ip': True} and config['sniffer'] == {'enable':False}
@@ -114,7 +114,10 @@ def check(root=ROOT, output=None):
     expanded.append('FINAL,PROXY')
     require(expanded == [','.join(row) for row in original.rows], 'Full ordered rule/flag equivalence failed')
     require(manifest['source_rules'] == len(expanded), 'Rule-count provenance differs')
-    require(set(config['rule-providers']) == set(providers), 'Extra/missing routing providers')
+    require(config['rule-providers'].get('subscription-bootstrap') == {
+        'type':'inline', 'behavior':'domain', 'payload':['subscription.invalid']}
+        and manifest.get('dns_only') == ['subscription-bootstrap'], 'Invalid public bootstrap placeholder')
+    require(set(config['rule-providers']) == set(providers) | {'subscription-bootstrap'}, 'Extra/missing routing providers')
     require(manifest['blocks'] == {k:len(v) for k,v in providers.items()} and
             manifest['windows_rules'] == 2 and manifest['node_state'] == 'UNCONFIGURED_REJECT',
             'Provider counts or node state changed')
@@ -126,6 +129,7 @@ def check(root=ROOT, output=None):
     domain_layers = [(n, p) for n, p in order if n and n not in ('lan-ip','china-ip')]
     expected_policy = [('rule-set:'+n, ['rcode://success'] if n == 'lan'
                         else local if p == 'DIRECT' else proxy) for n, p in domain_layers]
+    expected_policy.insert(0, ('rule-set:subscription-bootstrap', bootstrap))
     dns = config['dns']
     require(list(dns['nameserver-policy'].items()) == expected_policy, 'Ordered DNS routing contract changed')
     require(dns['fake-ip-filter'] == [f'RULE-SET,{n},'+('real-ip' if p == 'DIRECT' else 'fake-ip')

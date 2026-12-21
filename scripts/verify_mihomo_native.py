@@ -26,6 +26,7 @@ import urllib.error
 
 import yaml
 from check_mihomo import load_yaml
+from prepare_mihomo_nodes import verge_merge
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -171,6 +172,9 @@ class SubscriptionHandler(socketserver.BaseRequestHandler):
         self.request.recv(8192)
         state=self.server.state
         state.record(kind='node-subscription-fetch',mode=state.subscription_mode)
+        if state.subscription_mode=='offline':
+            self.request.sendall(b'HTTP/1.1 503 Unavailable\r\nContent-Length: 0\r\nConnection: close\r\n\r\n')
+            return
         if state.subscription_mode=='malformed':
             body=b'not a proxy subscription'
         elif state.subscription_mode=='empty':
@@ -327,27 +331,33 @@ def verify(binary, bundle, work):
             'dns':{'enable':False,'nameserver':['192.0.2.123']},
             'proxy-groups':[{'name':'PROXY','type':'select','proxies':['DIRECT']}],
         }
-        config['proxies']=[]
-        config['proxy-providers']={'nodes':{'type':'http',
-            'url':f'http://subscription-bootstrap.test:{subscription.server_address[1]}/mihomo/fixture',
-            'path':'./proxy_provider/nodes.private.yaml','interval':3600,'proxy':'DIRECT',
-            'health-check':{'enable':False}}}
-        config['proxy-groups'][0].pop('proxies')
-        config['proxy-groups'][0]['use']=['nodes']
+        # Exercise the real private merge. Only transport and health probes
+        # change for loopback. No ad hoc nameserver-policy entry in this test.
+        merge=verge_merge(f'https://subscription-bootstrap.test:{subscription.server_address[1]}/mihomo/fixture')
+        config['rule-providers'].update(merge.pop('rule-providers'))
+        config.update(merge)
+        provider=config['proxy-providers']['nodes']
+        provider['url']=provider['url'].replace('https://','http://',1)
+        provider['health-check']={'enable':False}
+        cache=staged/provider['path']
         def endpoint(name,via):
             return f'tcp://127.0.0.1:{resolvers[name].server_address[1]}#{via}'
         proxy=[endpoint('proxy1','PROXY'),endpoint('proxy2','PROXY')]
         config['dns']['nameserver']=proxy
         config['dns']['direct-nameserver']=proxy
         config['dns']['default-nameserver']=[endpoint('bootstrap','DIRECT')]
+        public_bootstrap=config['dns']['proxy-server-nameserver']
         config['dns']['proxy-server-nameserver']=[endpoint('bootstrap','DIRECT')]
         for name in config['dns']['nameserver-policy']:
+            if name == 'rule-set:subscription-bootstrap':
+                passed('subscription DNS uses node bootstrap resolvers',
+                       config['dns']['nameserver-policy'][name] == public_bootstrap)
+                config['dns']['nameserver-policy'][name]=[endpoint('bootstrap','DIRECT')]
+                continue
             if name == 'rule-set:lan':
                 continue
             config['dns']['nameserver-policy'][name]=([endpoint('local','DIRECT')]
                 if name.split(':')[1] in ('local-names','windows','reviewed-direct','regional','direct') else proxy)
-        config['dns']['nameserver-policy']={'subscription-bootstrap.test':[endpoint('bootstrap','DIRECT')],
-                                           **config['dns']['nameserver-policy']}
         config_path=staged/'fixture.yaml'
         def api(path,method='GET',body=None):
             data=json.dumps(body).encode() if body is not None else (b'' if method=='PUT' else None)
@@ -376,11 +386,9 @@ def verify(binary, bundle, work):
                             proxies = nodes.get('proxies') if isinstance(nodes, dict) else None
                             if status == 200 and proxies and http_probe(
                                     mixed, '127.0.0.1', origin.server_address[1]) == 'DIRECT':
-                                status, _ = api('/proxies/PROXY', 'PUT', {'name':proxies[0]['name']})
-                                if status == 204:
-                                    status, version = api('/version')
-                                    if status == 200 and version:
-                                        return process, log, version
+                                status, version = api('/version')
+                                if status == 200 and version:
+                                    return process, log, version
                     except (OSError, ValueError):
                         pass  # Retry transient connection/JSON errors only during startup.
                     time.sleep(.1)
@@ -390,8 +398,12 @@ def verify(binary, bundle, work):
                 process.wait(timeout=10)
                 log.close()
                 raise
+        passed('cold start has no provider cache', not cache.exists())
         process,log,version=run_core('guarded')
         try:
+            passed('cold start selected the sole node automatically',
+                   api('/proxies/PROXY')[1]['now']=='fixture-node')
+            passed('cold start persisted provider', cache.is_file() and cache.stat().st_size>0)
             loaded = api('/providers/rules')[1]['providers']
             for key, provider in config['rule-providers'].items():
                 count = loaded[key]['ruleCount']
@@ -399,6 +411,8 @@ def verify(binary, bundle, work):
             for host,wanted in [('www.baidu.com','DIRECT'),('claude.ai','PROXY'),
                                 ('time.hko.hk','PROXY'),('sub.time.hko.hk','DIRECT'),
                                 ('www.tabbit.com','DIRECT'), ('flashduty.com','DIRECT'),
+                                ('www.gaoding.art','DIRECT'),('cdn.openaimerge.com','PROXY'),
+                                ('api.oaistatsig.com','PROXY'),
                                 ('api.githubcopilot.com','PROXY'), ('gemini.google.com','PROXY'),
                                 ('unknown-cn.test','DIRECT'),('unknown-foreign.test','PROXY')]:
                 actual=http_probe(mixed,host,origin.server_address[1])
@@ -408,11 +422,11 @@ def verify(binary, bundle, work):
             passed('private LAN query stays off upstream DNS',
                    not any(e.get('name') == 'nas.lan' for e in state.snapshot()[before:]))
             for host in ('www.msftconnecttest.com', 'dns.msftncsi.com', 'www.baidu.com',
-                         'www.flashduty.com', 'tabbit.com'):
+                         'www.flashduty.com', 'tabbit.com', 'gaoding.art', 'www.gaoding.art'):
                 passed('real IP returned for ' + host,
                        ipv4_probe(dns_port, host) == ipaddress.IPv4Address('127.0.0.1'))
             for host in ('claude.ai', 'unknown-ip.test', 'child.www.msftconnecttest.com',
-                         'sub.tabbit.com', 'sub.www.flashduty.com'):
+                         'sub.tabbit.com', 'sub.www.flashduty.com', 'sub.gaoding.art', 'cdn.openaimerge.com'):
                 passed('fake IP returned for ' + host,
                        ipv4_probe(dns_port, host) in ipaddress.ip_network('198.18.0.0/16'))
             before=len(state.snapshot())
@@ -429,9 +443,11 @@ def verify(binary, bundle, work):
             passed('subscription hostname independently bootstrapped',any(e.get('resolver')=='bootstrap' and e.get('name')=='subscription-bootstrap.test' for e in state.snapshot()))
             passed('complete subscription cannot override reviewed rules or DNS',api('/configs')[1]['mode']=='rule')
             original_nodes=[n['name'] for n in api('/providers/proxies/nodes')[1]['proxies']]
-            for mode in ('malformed','empty'):
+            initial_cache=cache.read_bytes()
+            for mode in ('malformed','empty','offline'):
                 state.subscription_mode=mode
                 passed('invalid node subscription update rejected: '+mode,api('/providers/proxies/nodes','PUT')[0]==503)
+                passed('last valid disk cache retained: '+mode,cache.read_bytes()==initial_cache)
                 passed('last valid nodes retained: '+mode,
                        [n['name'] for n in api('/providers/proxies/nodes')[1]['proxies']]==original_nodes)
                 passed('protected routing survives bad node update: '+mode,
@@ -441,14 +457,18 @@ def verify(binary, bundle, work):
             passed('valid node-only subscription update accepted',api('/providers/proxies/nodes','PUT')[0]==204)
             names=[n['name'] for n in api('/providers/proxies/nodes')[1]['proxies']]
             passed('new node appears without replacing public rule policy',names==['fixture-node-v2'])
-            passed('updated node can be explicitly selected',api('/proxies/PROXY','PUT',{'name':names[0]})[0]==204)
+            passed('updated node selected automatically',api('/proxies/PROXY')[1]['now']==names[0])
             passed('updated subscription node still follows protected rules',http_probe(mixed,'claude.ai',origin.server_address[1])=='PROXY')
             passed('node hostname independently bootstrapped',any(e.get('resolver')=='bootstrap' and e.get('name')=='node-bootstrap.test' for e in state.snapshot()))
             nonce=secrets.token_hex(6)
             for name,wanted in [('www.msftconnecttest.com','local'),('dns.msftncsi.com','local'),
                                 ('www.tabbit.com','local'),('flashduty.com','local'),
+                                ('www.gaoding.art','local'),(nonce+'.gaoding.art','proxy'),
+                                (nonce+'.oaistatsig.com','proxy'),('cdn.openaimerge.com','proxy'),
                                 (nonce+'.tabbit.com','proxy'),(nonce+'.flashduty.com','proxy'),
                                 (nonce+'.baidu.com','local'),(nonce+'.claude.ai','proxy'),
+                                (nonce+'.subscription-bootstrap.test','proxy'),
+                                ('not-subscription-bootstrap.test','proxy'),
                                 (nonce+'.unknown-dns.test','proxy'),('time.hko.hk','proxy'),
                                 (nonce+'.time.hko.hk','local')]:
                 before=len(state.snapshot())
@@ -475,11 +495,32 @@ def verify(binary, bundle, work):
             passed('node failure prevents proxy DNS answer',dns_probe(dns_port,name)!=0)
             passed('node outage never queries local DNS for unknown name',not any(e.get('resolver')=='local' and e.get('name')==name for e in state.snapshot()[before:]))
             state.node_enabled=True
+            passed('protected traffic recovers without reselecting a node',
+                   http_probe(mixed,'claude.ai',origin.server_address[1])=='PROXY')
+            passed('proxy DNS recovers without restart',dns_probe(dns_port,nonce+'.recovered.test')==0)
             before=len(state.snapshot())
             passed('unsupported UDP is rejected',not udp_probe(mixed,'claude.ai',echo.server_address[1]))
             passed('unsupported UDP did not reach DIRECT origin',not any(e['kind']=='direct-udp' for e in state.snapshot()[before:]))
         finally:
             process.terminate(); process.wait(timeout=10);log.close()
+        state.subscription_mode='offline'
+        process,log,_=run_core('cached-restart')
+        try:
+            passed('offline restart uses last good node',
+                   api('/proxies/PROXY')[1]['now']=='fixture-node-v2'
+                   and http_probe(mixed,'claude.ai',origin.server_address[1])=='PROXY')
+        finally:
+            process.terminate();process.wait(timeout=10);log.close()
+        state.subscription_mode='valid'
+        cache.write_bytes(b'proxies: [')
+        before=len(state.snapshot())
+        process,log,_=run_core('damaged-cache')
+        try:
+            passed('invalid cache redownloaded automatically',
+                   any(e.get('kind')=='node-subscription-fetch' for e in state.snapshot()[before:])
+                   and http_probe(mixed,'claude.ai',origin.server_address[1])=='PROXY')
+        finally:
+            process.terminate();process.wait(timeout=10);log.close()
         # A negative control demonstrates that the guard, not a broken UDP test
         # fixture, prevents a protected name from falling through to CN DIRECT.
         config['rules']=[r for r in config['rules'] if not r.startswith('AND,((NETWORK,udp),')]

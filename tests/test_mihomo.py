@@ -85,7 +85,7 @@ class MihomoTests(unittest.TestCase):
     def test_order_and_guards_cannot_silently_change(self):
         # Reauthenticate a corrupted serialization to test the semantic checker,
         # rather than merely testing its content-hash gate.
-        for mutate in ('guard', 'order', 'dns', 'tun', 'scope', 'credentials', 'suffix', 'empty-node-direct'):
+        for mutate in ('guard', 'order', 'dns', 'tun', 'scope', 'credentials', 'suffix', 'bootstrap', 'empty-node-direct'):
             with self.subTest(mutate=mutate), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 shutil.copytree(ROOT/'dist', root/'dist')
@@ -100,6 +100,8 @@ class MihomoTests(unittest.TestCase):
                     config['tun']['strict-route'] = False
                 elif mutate == 'scope':
                     config['rule-providers']['windows']['payload'][0] = '+.msftconnecttest.com'
+                elif mutate == 'bootstrap':
+                    config['rule-providers']['subscription-bootstrap']['payload'] = ['+.example.org']
                 elif mutate == 'credentials':
                     config['proxy-providers'] = {}
                 elif mutate == 'suffix':

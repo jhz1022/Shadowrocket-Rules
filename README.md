@@ -27,6 +27,8 @@ https://raw.githubusercontent.com/jhz1022/Shadowrocket-Rules/main/dist/Shadowroc
 
 **公共配置没有节点**。先按[Windows 部署说明](docs/MIHOMO.md)在该订阅的独立 YAML 扩展中接入自己的节点，核对生效配置，再开启 TUN。无需本地扩展脚本。空节点组拒绝连接，避免受保护服务意外直连。
 
+使用 3x-ui 自动更新节点时，请在**订阅专属扩展**中按[无缓存启动说明](docs/MIHOMO.md#节点也要自动更新时)填写订阅的精确主机名。已在用旧扩展的用户也需要补上这一项。公共配置不会获取或推断你的私有订阅域名。
+
 两端从相同的有序规则生成。Windows 另加两条精确的联网检测规则，使用原生域名和 IP 规则集，规则随单个订阅一起更新。[规则审计与体积对比](docs/POLICY_AUDIT.md)记录了删减实验与限制。
 
 ## 分流方式

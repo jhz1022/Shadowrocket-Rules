@@ -24,10 +24,23 @@ class PrivateNodeTests(unittest.TestCase):
 
     def test_verge_merge_cannot_overwrite_public_dns_or_rules(self):
         value=nodes.verge_merge('https://subscription.example/mihomo/token')
-        self.assertEqual(set(value), {'proxy-providers','proxy-groups'})
+        self.assertEqual(set(value), {'proxy-providers','proxy-groups','rule-providers'})
+        self.assertEqual(value['rule-providers'], {'subscription-bootstrap': {
+            'type':'inline', 'behavior':'domain', 'payload':['subscription.example']}})
         self.assertEqual(value['proxy-groups'], [
             {'name':'PROXY','type':'select','use':['nodes'],'empty-fallback':'REJECT'}])
         self.assertIn('direct',value['proxy-providers']['nodes']['exclude-type'].split('|'))
+
+    def test_bootstrap_accepts_only_an_exact_hostname(self):
+        for host in ('*.example.org', '+.example.org', '.example.org', 'example..org',
+                     'example.org.', 'host:70000', 'host:0', '@host.test', 'user@host.test',
+                     '1.2.3.444', 'a%2eb.example', 'a,b.example', 'a/b'):
+            with self.subTest(host=host), self.assertRaises(ValueError):
+                nodes.verge_merge('https://' + host + '/mihomo/private')
+        for host in ('192.0.2.10', '[2001:db8::1]'):
+            self.assertNotIn('rule-providers', nodes.verge_merge('https://' + host + '/mihomo/x'))
+        cfg = nodes.verge_merge('https://SUB.Example:2096/mihomo/abc?name=x')
+        self.assertEqual(cfg['rule-providers']['subscription-bootstrap']['payload'], ['sub.example'])
 
     def test_verge_checks_node_even_when_idle(self):
         value=nodes.verge_merge('https://subscription.example/mihomo/token')

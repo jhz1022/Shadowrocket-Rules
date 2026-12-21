@@ -4,7 +4,7 @@
     "rows": 143,
     "sha256": "0cd96a94c1bc8decb0f8ab95c35f8442066b4239c78b880c0506530b91cbe92d"
   },
-  "config_sha256": "e1953634278eb4708d57cc5f8c598c16bb928406be027177d8c22c2759eab066",
+  "config_sha256": "961ef4e4c0563435059b0daaf88e44ac86b1e3207875bff6a3c4775c53692ebd",
   "conflicts": 789,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
@@ -65,7 +65,7 @@
     "china4": 344248063,
     "china6": 5432776353558349993211948666191872
   },
-  "mihomo_manifest_sha256": "7c8743c516611ffc00639b80897af3b97848c64fcff143f385f6b7cc2e9e6591",
+  "mihomo_manifest_sha256": "26e58bc5b23d5ceb3b0e9d96406d3ff7ef723e990651bc018be78145f7189490",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -372,11 +372,11 @@
   ],
   "output": {
     "dns_port_canaries": 6,
-    "reviewed_route_canaries": 215,
+    "reviewed_route_canaries": 217,
     "routing_canaries": 31,
-    "rules": 146999,
+    "rules": 147002,
     "types": {
-      "DOMAIN": 822,
+      "DOMAIN": 825,
       "DOMAIN-SUFFIX": 136439,
       "DST-PORT": 1,
       "FINAL": 1,
@@ -384,7 +384,7 @@
       "IP-CIDR6": 3484
     }
   },
-  "overrides_sha256": "853bfc573f53d98943b62bacbea357757de39e5811d7753be2419e0a2ee9333f",
+  "overrides_sha256": "f5bf380f8f7ee5159393259081cd1516a254270fdfa4fc08794281651a8c2d48",
   "policy_compiler_sha256": "9a16436638df1860fe268d8ee8de0fd40f47a4cd8e246ba7c0d562e0aa6d6bc7",
   "quarantine": [
     {

@@ -6,6 +6,8 @@ The 3x-ui /mihomo/<sub-id> response is consumed as nodes only. Public routing,
 DNS, groups or DIRECT choices in that response are not imported.
 """
 import argparse
+import ipaddress
+import re
 from pathlib import Path
 from urllib.parse import urlsplit
 
@@ -22,6 +24,9 @@ def provider_config(url, allow_http=False):
         raise ValueError('Subscription must use an explicitly allowed scheme without inline basic-auth or fragment')
     if '/clash-legacy/' in parsed.path:
         raise ValueError('VLESS needs the Mihomo endpoint, not clash-legacy')
+    # Force validation of authority and port before constructing a DNS selector.
+    if parsed.port == 0 or '\\' in parsed.netloc or '@' in parsed.netloc:
+        raise ValueError('Invalid subscription authority')
     return {'proxy-providers': {'nodes': {
         'type':'http', 'url':url, 'path':'./proxy_provider/nodes.private.yaml',
         'interval':3600, 'proxy':'DIRECT', 'size-limit':16*1024*1024,
@@ -34,6 +39,17 @@ def provider_config(url, allow_http=False):
 def verge_merge(url):
     """A per-profile static merge. Lists are replaced in full by Verge."""
     result = provider_config(url)
+    host = urlsplit(url).hostname
+    try:
+        ipaddress.ip_address(host)
+    except ValueError:
+        labels = host.split('.')
+        if (len(host) > 253 or len(labels) < 2 or labels[-1].isdigit()
+                or any(not re.fullmatch(r'[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?', label)
+                       for label in labels)):
+            raise ValueError('Expected one exact ASCII subscription hostname')
+        result['rule-providers'] = {'subscription-bootstrap': {
+            'type': 'inline', 'behavior': 'domain', 'payload': [host]}}
     result['proxy-groups'] = [{'name':'PROXY', 'type':'select', 'use':['nodes'],
                                'empty-fallback':'REJECT'}]
     return result

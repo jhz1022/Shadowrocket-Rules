@@ -22318,5 +22318,104 @@
     "answers": [
       "223.5.5.5"
     ]
+  },
+  {
+    "id": "gaoding-web-gaoding.art",
+    "host": "gaoding.art",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "gaoding-boundary-child.gaoding.art",
+    "host": "child.gaoding.art",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "gaoding-boundary-not-gaoding.art",
+    "host": "not-gaoding.art",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "gaoding-boundary-gaoding.art.outside.invalid",
+    "host": "gaoding.art.outside.invalid",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "gaoding-cn-child-gaoding.art",
+    "host": "child.gaoding.art",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "gaoding-web-www.gaoding.art",
+    "host": "www.gaoding.art",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "gaoding-boundary-child.www.gaoding.art",
+    "host": "child.www.gaoding.art",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "gaoding-boundary-not-www.gaoding.art",
+    "host": "not-www.gaoding.art",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "gaoding-boundary-www.gaoding.art.outside.invalid",
+    "host": "www.gaoding.art.outside.invalid",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "gaoding-cn-child-www.gaoding.art",
+    "host": "child.www.gaoding.art",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "protected-openai-cdn.openaimerge.com",
+    "host": "cdn.openaimerge.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "protected-openai-oaistatsig.com",
+    "host": "oaistatsig.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "protected-openai-api.oaistatsig.com",
+    "host": "api.oaistatsig.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
   }
 ]

@@ -5,25 +5,28 @@
     "lan": 6,
     "lan-ip": 12,
     "local-names": 18,
-    "protected": 83,
-    "proxy": 26612,
+    "protected": 85,
+    "proxy": 26611,
     "regional": 1075,
-    "reviewed-direct": 197,
+    "reviewed-direct": 199,
     "windows": 2
   },
+  "dns_only": [
+    "subscription-bootstrap"
+  ],
   "files": {
     "Mihomo.yaml": {
-      "bytes": 2603168,
-      "sha256": "05f8a81febbe2616fb338e3d04d83d4f31f78d0f994e7773c796209b7ad33a02"
+      "bytes": 2603462,
+      "sha256": "4e73b18680f9aab759cc96174a888944ade1ef5a6653e45c322e700503e9d434"
     }
   },
   "final_reject_guard": true,
-  "generator_sha256": "8c6cbcc7394cbf4f9c0c61afc84dc2c4591b8ef30a23c9366f11b7e2a6b93261",
+  "generator_sha256": "f8ea6395c12e313cb17f0b464a3102c6a2d89db282e4aaece3d07cc3f74b3692",
   "node_state": "UNCONFIGURED_REJECT",
   "schema": 1,
   "settings_sha256": "123bfef3fba3b9d836da6837d6ecfd26a2091c82a20cd48ecc880c6743a83efc",
-  "source_config_sha256": "e1953634278eb4708d57cc5f8c598c16bb928406be027177d8c22c2759eab066",
-  "source_rules": 146999,
+  "source_config_sha256": "961ef4e4c0563435059b0daaf88e44ac86b1e3207875bff6a3c4775c53692ebd",
+  "source_rules": 147002,
   "target": "Clash Verge Rev",
   "unsupported_udp_guards": 2,
   "windows_rules": 2

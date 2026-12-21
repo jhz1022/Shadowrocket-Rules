@@ -159,13 +159,18 @@ def generate(conf, settings=None, *, blocks=None):
             upstream = local_dns if action == 'DIRECT' else proxy_dns
             policy['rule-set:' + name] = ['rcode://success'] if name == 'lan' else upstream
             fake_filter.append(f'RULE-SET,{name},' + ('real-ip' if action == 'DIRECT' else 'fake-ip'))
+    # DNS only. A per-profile merge supplies one exact hostname, never a
+    # suffix or a routing bypass. The reserved placeholder has no credentials.
+    providers['subscription-bootstrap'] = {
+        'type': 'inline', 'behavior': 'domain', 'payload': ['subscription.invalid']}
+    policy = {'rule-set:subscription-bootstrap': bootstrap, **policy}
     rules.extend(['MATCH,PROXY', 'MATCH,REJECT'])
     fake_filter.append('MATCH,fake-ip')
     config = {
         'mixed-port': 7897, 'allow-lan': False, 'bind-address': '127.0.0.1',
         'mode': 'rule', 'log-level': 'info', 'ipv6': False, 'find-process-mode': 'strict',
         'profile': {'store-fake-ip': True}, 'sniffer': {'enable': False},
-        'tun': {'enable': False, 'stack': 'mixed', 'auto-route': True,
+        'tun': {'enable': False, 'stack': 'mips', 'auto-route': True,
                 'auto-detect-interface': True, 'strict-route': True, 'mtu': 1500,
                 'dns-hijack': ['any:53', 'tcp://any:53']},
         'hosts': {'localhost': '127.0.0.1'},
@@ -199,6 +204,7 @@ def generate(conf, settings=None, *, blocks=None):
         'settings_sha256': digest(json.dumps(settings, sort_keys=True).encode()),
         'node_state': 'UNCONFIGURED_REJECT', 'source_rules': sum(counts.values()) + 2 - len(WINDOWS),
         'windows_rules': len(WINDOWS), 'target': 'Clash Verge Rev',
+        'dns_only': ['subscription-bootstrap'],
         'blocks': counts, 'unsupported_udp_guards': 2, 'final_reject_guard': True,
         'files': {name: {'sha256': digest(data), 'bytes': len(data)} for name, data in sorted(files.items())},
     }

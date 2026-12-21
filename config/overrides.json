@@ -49,6 +49,7 @@
     "nflximg.net",
     "nflxvideo.net",
     "oaistatic.com",
+    "oaistatsig.com",
     "oaiusercontent.com",
     "openai.com",
     "pikpak.me",
@@ -1621,6 +1622,19 @@
         "https://flashduty.com/",
         "https://www.flashduty.com/"
       ]
+    },
+    {
+      "id": "gaoding-art-mainland-web",
+      "type": "DOMAIN",
+      "domains": [
+        "gaoding.art",
+        "www.gaoding.art"
+      ],
+      "reason": "国内独立网络使用两家 DNS 各验证两轮，根域跳转到 www，首页证书和稿定 AI 身份一致。仅这两个入口直连。",
+      "evidence": [
+        "https://gaoding.art/",
+        "https://www.gaoding.art/"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
@@ -1643,6 +1657,7 @@
     "flashduty.com",
     "futuniuniu.com",
     "gacicv.com",
+    "gaoding.art",
     "hanbodianzi.com",
     "hitcard.space",
     "hitem3dstatic.zaohaowu.net",
@@ -1702,6 +1717,7 @@
     "www.flashduty.com",
     "www.futuniuniu.com",
     "www.gacicv.com",
+    "www.gaoding.art",
     "www.goldbach.tech",
     "www.hanbodianzi.com",
     "www.hitcard.space",
@@ -1752,6 +1768,7 @@
   "proxy_exact": [
     "aistudio.google.com",
     "api.alibabacloud.com",
+    "cdn.openaimerge.com",
     "cn.alibabacloud.com",
     "collaborateppe.download.prss.microsoft.com",
     "gemini.google.com",

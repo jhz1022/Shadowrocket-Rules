@@ -69,7 +69,8 @@ class PolicyCoverageTests(unittest.TestCase):
         conf = (ROOT/'dist/Shadowrocket.conf').read_text()
         pol = Policy(conf.split('# BEGIN PROXY\n')[0] + conf.split('# END PROXY\n')[1])
         for h in ('gemini.google.com','generativelanguage.googleapis.com',
-                  'aistudio.google.com','api.githubcopilot.com'):
+                  'aistudio.google.com','api.githubcopilot.com',
+                  'cdn.openaimerge.com','oaistatsig.com','api.oaistatsig.com'):
             result = pol.decide(h, lambda _: ['223.5.5.5'])
             self.assertEqual((result['policy'],result['routing_dns_requested']),('PROXY',False))
 

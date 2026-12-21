@@ -12,7 +12,7 @@ sniffer:
   enable: false
 tun:
   enable: false
-  stack: "mixed"
+  stack: "mips"
   auto-route: true
   auto-detect-interface: true
   strict-route: true
@@ -64,6 +64,9 @@ dns:
     - "https://8.8.8.8/dns-query#PROXY"
   direct-nameserver-follow-policy: true
   nameserver-policy:
+    "rule-set:subscription-bootstrap":
+      - "https://223.5.5.5/dns-query#DIRECT"
+      - "https://223.6.6.6/dns-query#DIRECT"
     "rule-set:lan":
       - "rcode://success"
     "rule-set:local-names":
@@ -109,14 +112,14 @@ rule-providers:
     type: "inline"
     behavior: "domain"
     payload:
-      ["aistudio.google.com","api.alibabacloud.com","clickserver.googleads.com","cn.alibabacloud.com","collaborateppe.download.prss.microsoft.com","gemini.google.com","generativelanguage.googleapis.com","gitlab-assets.oss-cn-hongkong.aliyuncs.com",
+      ["aistudio.google.com","api.alibabacloud.com","cdn.openaimerge.com","clickserver.googleads.com","cn.alibabacloud.com","collaborateppe.download.prss.microsoft.com","gemini.google.com","generativelanguage.googleapis.com","gitlab-assets.oss-cn-hongkong.aliyuncs.com",
        "msdn.download.prss.microsoft.com","sandbox.itunes.apple.com","status.alibabacloud.com","surface.download.prss.microsoft.com","time.hko.hk","www.lbkrs.com","+.agefans.com","+.alicloud.com","+.anthropic.com","+.apple-relay.apple.com","+.apple-relay.cloudflare.com","+.apple.news","+.binancezh.kim","+.browser.events.data.msn.cn","+.c.mi.com","+.chatgpt.com","+.claude.ai","+.claude.com","+.copilot.cloud.microsoft","+.copilot.com","+.copilot.microsoft.com","+.disneyplus.com","+.dssott.com","+.futuau.com",
        "+.futufin.com",
        "+.futunn.com","+.fututrade.com","+.fututrustee.com","+.github.com",
        "+.github.io","+.githubassets.com","+.githubcopilot.com","+.githubusercontent.com","+.googlevideo.com","+.honkaiimpact3.com","+.honkaistarrail.com",
        "+.hotcoin.com","+.hoyo.link","+.hoyoverse.com","+.inshotapp.com",
-       "+.itigerup.com","+.joox.com","+.kimi.ai","+.ldplayer.net","+.likee.video","+.likeevideo.ru","+.minimax.io","+.moomoo.com","+.moonshot.ai","+.netflix.com","+.news-edge.apple.com","+.news-events.apple.com","+.news.apple.com","+.nflximg.net","+.nflxvideo.net","+.oaistatic.com","+.oaiusercontent.com","+.openai.com","+.pikpak.me","+.pikpakdrive.com","+.pokemon-unitepgame.com","+.qoder.com","+.qwen.ai","+.qwenlm.ai",
-       "+.ru.ccb.com","+.spotify.com","+.sydney.bing.com","+.t.me","+.tantaly.com","+.telegram.org","+.tv.apple.com","+.webnovel.com","+.youtu.be","+.youtube.com",
+       "+.itigerup.com","+.joox.com","+.kimi.ai","+.ldplayer.net","+.likee.video","+.likeevideo.ru","+.minimax.io","+.moomoo.com","+.moonshot.ai","+.netflix.com","+.news-edge.apple.com","+.news-events.apple.com","+.news.apple.com","+.nflximg.net","+.nflxvideo.net","+.oaistatic.com","+.oaistatsig.com","+.oaiusercontent.com","+.openai.com","+.pikpak.me","+.pikpakdrive.com","+.pokemon-unitepgame.com","+.qoder.com","+.qwen.ai",
+       "+.qwenlm.ai","+.ru.ccb.com","+.spotify.com","+.sydney.bing.com","+.t.me","+.tantaly.com","+.telegram.org","+.tv.apple.com","+.webnovel.com","+.youtu.be","+.youtube.com",
        "+.zenlesszonezero.com"]
   windows:
     type: "inline"
@@ -130,16 +133,16 @@ rule-providers:
       ["0.cn.pool.ntp.org","1.cn.pool.ntp.org","2.cn.pool.ntp.org","265.com","3.cn.pool.ntp.org","529650.xyz",
        "757abc.com","account-cn.alibabacloud.com","acghelper.com","ali-doctor.com","amp-api-edge.apps.apple.com","amp-api-edge.media.apple.com","amp-api-search-edge.apps.apple.com","amp-api-updates.apps.apple.com","amp-api.apps.apple.com","api-edge.apps.apple.com","appldnld.apple.com","appldnld.g.aaplimg.com","apps.apple.com",
        "bag.itunes.apple.com",
-       "baytfm.com","bpapi.apple.com","c.wwwweb.top","calgoncarbon-china.com","captive.apple.com","cdn.zh.okaapps.com","cds-cdn.v.aaplimg.com","chaoway.net","cn.human-horizons.com","cn.pool.ntp.org","configuration.apple.com","ctzpj.com","cxacg.com","dg3yy.com","dggdjt.com","dl.delivery.mp.microsoft.com","download.microsoft.com","download.windowsupdate.com","flashduty.com","futuniuniu.com","gacicv.com","gdmf-ados.apple.com","gdmf.apple.com","gg.apple.com",
-       "gs.apple.com",
+       "baytfm.com","bpapi.apple.com","c.wwwweb.top","calgoncarbon-china.com","captive.apple.com","cdn.zh.okaapps.com","cds-cdn.v.aaplimg.com","chaoway.net","cn.human-horizons.com","cn.pool.ntp.org","configuration.apple.com","ctzpj.com","cxacg.com","dg3yy.com","dggdjt.com","dl.delivery.mp.microsoft.com","download.microsoft.com","download.windowsupdate.com","flashduty.com","futuniuniu.com","gacicv.com","gaoding.art","gdmf-ados.apple.com","gdmf.apple.com",
+       "gg.apple.com","gs.apple.com",
        "hanbodianzi.com","hitcard.space","hitem3dstatic.zaohaowu.net","ig.apple.com","init.itunes.apple.com","iosapps.itunes.apple.com","iosapps.itunes.g.aaplimg.com","is1-ssl.mzstatic.com","is2-ssl.mzstatic.com","is3-ssl.mzstatic.com","is4-ssl.mzstatic.com","is5-ssl.mzstatic.com","itunes.apple.com","jlc-bj.com","jlc-jdgf.com","kuke.com","laohu8.com","ldboost.com","liangyuji.com","logitech.com.cn","logitechg.com.cn","longbridge.cn","longportapp.cn",
        "maa.plus","maafw.com","mayihttp.com","mb518.com","mesu.apple.com","miniso.com","mixjia233.com","ms.kuke.com","n0vadesktop.com","officecdn.microsoft.com","okaapps.com","orcaterm.com","oscdn.apple.com","osrecovery.apple.com","osxapps.itunes.apple.com","osxapps.itunes.g.aaplimg.com","p20-buy.itunes.apple.com","paijitang.com","peidiannao.com","powercx.com",
        "prts.plus","qiao-cn.com","remo.video","rtls-ingress-prod-cn.agoramdn.com","sf16-sg.larksuitecdn.com",
        "skl.apple.com","stargame.group","static.powercx.com","static.tigerbbs.com","swcatalog.apple.com","swcdn.apple.com","swdist.apple.com","swdownload.apple.com","swscan.apple.com","sztbkj.com","tabbit.com","tigerbbs.com","time-ios.apple.com","time-macos.apple.com","time.apple.com","tlkg.com","tokenhub.tencentmaas.com","tooldeer.com","tozzger.com","tylk.cc","universalbeijingresort.com","updates-http.cdn-apple.com","updates.cdn-apple.com","vpscompass.com",
        "webcnstatic.yostar.net","whgqkj.com","www.265.com","www.529650.xyz","www.757abc.com","www.acghelper.com",
        "www.adachina.com","www.airbnb.cn","www.ali-doctor.com","www.arena-cn.com",
-       "www.artd.pro","www.baytfm.com","www.calgoncarbon-china.com","www.chaoway.net","www.chencao.com","www.ctzpj.com","www.cxacg.com","www.dg3yy.com","www.dggdjt.com","www.dynacw.com.cn","www.flashduty.com","www.futu.cn","www.futuniuniu.com","www.gacicv.com","www.goldbach.tech","www.hanbodianzi.com","www.hitcard.space","www.jingxi-wl.com","www.jlc-bj.com","www.jlc-jdgf.com","www.kuke.com","www.laohu8.com","www.ldboost.com","www.liangyuji.com",
-       "www.lodop.net","www.logitechg.com.cn","www.longportapp.cn","www.maa.plus","www.mayihttp.com","www.mb518.com",
+       "www.artd.pro","www.baytfm.com","www.calgoncarbon-china.com","www.chaoway.net","www.chencao.com","www.ctzpj.com","www.cxacg.com","www.dg3yy.com","www.dggdjt.com","www.dynacw.com.cn","www.flashduty.com","www.futu.cn","www.futuniuniu.com","www.gacicv.com","www.gaoding.art","www.goldbach.tech","www.hanbodianzi.com","www.hitcard.space","www.jingxi-wl.com","www.jlc-bj.com","www.jlc-jdgf.com","www.kuke.com","www.laohu8.com","www.ldboost.com",
+       "www.liangyuji.com","www.lodop.net","www.logitechg.com.cn","www.longportapp.cn","www.maa.plus","www.mayihttp.com","www.mb518.com",
        "www.miniso.com","www.movan.tech","www.msi.cn",
        "www.okaapps.com","www.orcaterm.com","www.paijitang.com","www.peidiannao.com","www.powercx.com","www.remo.video","www.stargame.group","www.sztbkj.com","www.tabbit.com","www.tigerbbs.com","www.tlkg.com","www.tooldeer.com","www.universalbeijingresort.com","www.vpscompass.com","www.whgqkj.com","www.wustec.com","www.xaippc.com","www.xiaodingfang.com","www.xiaokuai.com","www.xiaoyao.co","www.yixlab.com","www.yostar.net","www.zeda.net","www.zhi35.com",
        "www.zxstech.com","xiaokuai.com","xiaoyao.co","xp.apple.com","yostar.net","zeda.net","zh.okaapps.com","zhi35.com","+.edu.cn","+.gov.cn","+.hsbc.com.cn","+.hsbcinsurance.com.cn","+.hsbcqh.com.cn"]
@@ -10139,8 +10142,8 @@ rule-providers:
        "+.nvidia.se","+.nvidia.tw","+.nvidiaforhp.com","+.nvidiagrid.net","+.nvtongzhisheng.org","+.nwxs8.com","+.nxta.org",
        "+.nxtdig.com.hk","+.nxtdig.com.tw","+.nxtv.jp","+.nyaa.eu","+.nyaa.net","+.nyaa.si","+.nyahentai.re","+.nyansa.com","+.nybooks.com","+.nym97.net","+.nypost.com",
        "+.nypost.help","+.nypostreprints.com","+.nyt.com","+.nyt.net","+.nytchina.com","+.nytcn.me","+.nytco.com","+.nyti.ms","+.nytimes.com","+.nytimg.com","+.nytstyle.com","+.o-courier.ru","+.o-uchi.ru","+.o2action.co.kr","+.o3.ru",
-       "+.o365weve-dev.com","+.o365weve-ppe.com","+.o365weve.com","+.o3o.ca","+.o3t.ru","+.o3team.ru","+.o7.com","+.oaistatsig.com","+.oanda.com","+.oanencore.com","+.oann.com","+.oasis.io","+.oath.cloud","+.oath.com","+.oauthz.com","+.objectarx.com","+.observable.net","+.obsrvbl.com","+.obutsumania.com","+.obutu.com","+.obyte.org","+.ocbmwdealers.com","+.ocourier.ru","+.ocsp-certum.com",
-       "+.ocsp-responder.com","+.october-review.org","+.octocaptcha.com","+.ocul.us","+.oculus-china.com","+.oculus.com","+.oculus2014.com","+.oculus3d.com","+.oculusblog.com","+.oculusbrand.com","+.oculuscasino.net","+.oculuscdn.com","+.oculusconnect.com","+.oculusdiving.com","+.oculusforbusiness.com","+.oculusrift.com","+.oculusvr.com","+.odkl.ru","+.odnoklasniki.by","+.odnoklasniki.ua","+.odnoklassniki.am","+.odnoklassniki.by","+.odnoklassniki.co.ee","+.odnoklassniki.eu",
+       "+.o365weve-dev.com","+.o365weve-ppe.com","+.o365weve.com","+.o3o.ca","+.o3t.ru","+.o3team.ru","+.o7.com","+.oanda.com","+.oanencore.com","+.oann.com","+.oasis.io","+.oath.cloud","+.oath.com","+.oauthz.com","+.objectarx.com","+.observable.net","+.obsrvbl.com","+.obutsumania.com","+.obutu.com","+.obyte.org","+.ocbmwdealers.com","+.ocourier.ru","+.ocsp-certum.com","+.ocsp-responder.com",
+       "+.october-review.org","+.octocaptcha.com","+.ocul.us","+.oculus-china.com","+.oculus.com","+.oculus2014.com","+.oculus3d.com","+.oculusblog.com","+.oculusbrand.com","+.oculuscasino.net","+.oculuscdn.com","+.oculusconnect.com","+.oculusdiving.com","+.oculusforbusiness.com","+.oculusrift.com","+.oculusvr.com","+.odkl.ru","+.odnoklasniki.by","+.odnoklasniki.ua","+.odnoklassniki.am","+.odnoklassniki.by","+.odnoklassniki.co.ee","+.odnoklassniki.eu",
        "+.odnoklassniki.lv","+.odnoklassniki.ru","+.odnoklassniki.tj","+.odysee.com","+.oecd-ilibrary.org","+.oed.com","+.oekakiskey.com","+.oex.com","+.office","+.office.com","+.office.net","+.office365.com","+.office365love.com","+.office365tw.com","+.officeoftibet.com","+.officialbeatsbydreshop.com",
        "+.officialbeatsbydrestore.com","+.officialdrdre.com","+.officialheadphone.com","+.offresspecialesbmw.ca","+.offrezdesipods.com","+.offworldindustries.com","+.offworldindustries.net","+.ofiii.com","+.ofile.org",
        "+.ogakikyoritsu.co.jp","+.ogaoga.org","+.ogate.org","+.oghost.com.br","+.oglobo.com.br","+.ogp.me","+.ohentai.org","+.ohgratisporrfilm.com","+.ohmyrss.com","+.ohpornocasero.com","+.ohpornovideo.com","+.ohsesso.com","+.ohsexfilm.com","+.ohsexotube.com","+.ohyeah1080.com","+.oiobbs.com","+.oitabank.co.jp","+.ok.me","+.ok.ru","+.ok.xxx","+.okaapps.com","+.okayfreedom.com","+.okazudouga.tokyo","+.okbank.ru",
@@ -11667,6 +11670,11 @@ rule-providers:
        "2a13:1801:210::/44","2a13:1801:220::/43",
        "2a13:1801:240::/42","2a13:1801:280::/41","2a13:1801:300::/40","2a13:1801:4000::/34","2a13:1801:400::/38","2a13:1801:8000::/33","2a13:1801:800::/37","2a13:1801::/40","2a13:1802:1000::/36","2a13:1802:100::/40","2a13:1802:2000::/35","2a13:1802:200::/39","2a13:1802:20::/43","2a13:1802:4000::/34","2a13:1802:400::/38","2a13:1802:40::/42","2a13:1802:8000::/34","2a13:1802:800::/37","2a13:1802:80::/41","2a13:1802:c000::/48","2a13:1802:c002::/47","2a13:1802:c004::/46","2a13:1802:c008::/45","2a13:1802:c020::/43",
        "2a13:1802:c040::/42","2a13:1802:c080::/41","2a13:1802:c100::/40","2a13:1802:c200::/39","2a13:1802:c400::/38","2a13:1802:c800::/37","2a13:1802:d000::/36","2a13:1802:e000::/35","2a13:1803::/32","2a13:1804::/30","2a13:7100::/29","2a13:8b40::/29","2c0f:f7a8:8011::/48","2c0f:f7a8:8050::/48","2c0f:f7a8:805f::/48","2c0f:f7a8:8150::/48","2c0f:f7a8:815f::/48","2c0f:f7a8:8211::/48","2c0f:f7a8:9041::/48"]
+  subscription-bootstrap:
+    type: "inline"
+    behavior: "domain"
+    payload:
+      ["subscription.invalid"]
 rules:
   - "RULE-SET,lan,DIRECT"
   - "RULE-SET,lan-ip,DIRECT,no-resolve"
