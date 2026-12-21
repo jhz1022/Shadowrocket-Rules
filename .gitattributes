@@ -1,0 +1,8 @@
+# Source and artifact bytes are authenticated by the build manifests.
+*.py text eol=lf
+*.yaml text eol=lf
+*.yml text eol=lf
+*.conf text eol=lf
+*.json text eol=lf
+dist/** -text
+*.sh text eol=lf

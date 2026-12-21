@@ -1,19 +1,16 @@
 #!/usr/bin/env python3
-"""Prepare a LOCAL private node-provider file, never change a router or fetch it.
+"""Optional offline preparation of a private Clash Verge Rev YAML merge.
 
 Reads the subscription URL from a private file, not a command-line argument.
 The 3x-ui /mihomo/<sub-id> response is consumed as nodes only. Public routing,
 DNS, groups or DIRECT choices in that response are not imported.
 """
 import argparse
-import ipaddress
 from pathlib import Path
 from urllib.parse import urlsplit
 
 from mihomo import yaml_bytes
 from private_files import atomic_private_write
-
-ROOT=Path(__file__).resolve().parents[1]
 
 
 def provider_config(url, allow_http=False):
@@ -28,32 +25,23 @@ def provider_config(url, allow_http=False):
     return {'proxy-providers': {'nodes': {
         'type':'http', 'url':url, 'path':'./proxy_provider/nodes.private.yaml',
         'interval':3600, 'proxy':'DIRECT', 'size-limit':16*1024*1024,
-        'health-check':{'enable':False}, 'header':{'User-Agent':['mihomo']},
+        'exclude-type':'direct|reject|reject-drop|pass|compatible',
+        'health-check':{'enable':True, 'lazy':False, 'interval':300,
+                        'url':'https://www.gstatic.com/generate_204'}, 'header':{'User-Agent':['mihomo']},
     }}}
 
 
-def module_content(url, root=ROOT):
-    # Node-subscription fetching must bootstrap before any proxy nodes exist.
-    # This is a narrow, explicit control-plane hostname exception, never a
-    # catch-all/system DNS fallback for ordinary unknown/proxy destinations.
-    host=urlsplit(url).hostname
-    bootstrap=['https://223.5.5.5/dns-query#DIRECT','https://223.6.6.6/dns-query#DIRECT']
-    # OpenClash 0.48.002 treats #DIRECT as a proxied resolver and appends four
-    # plaintext resolvers. Modules run after that rewrite: restore the reviewed
-    # explicit bootstrap list, including when the subscription uses an IP.
-    dns_fragment={'proxy-server-nameserver':bootstrap}
-    try:
-        ipaddress.ip_address(host)
-    except ValueError:
-        dns_fragment['+nameserver-policy']={host:bootstrap}
-    fragment=yaml_bytes({'dns':dns_fragment}).decode().split('\n',1)[1].rstrip()
-    template=(root/'config/openclash-local-nodes.ini').read_text()
-    return template.replace('# NODE_SUBSCRIPTION_BOOTSTRAP_POLICY',fragment).encode()
+def verge_merge(url):
+    """A per-profile static merge. Lists are replaced in full by Verge."""
+    result = provider_config(url)
+    result['proxy-groups'] = [{'name':'PROXY', 'type':'select', 'use':['nodes'],
+                               'empty-fallback':'REJECT'}]
+    return result
 
 
 def write_private(path, data):
-    if not path.name.endswith(('.private.yaml','.private.yml','.private.ini')):
-        raise ValueError('Private output must end in .private.yaml, .private.yml or .private.ini')
+    if not path.name.endswith(('.private.yaml','.private.yml')):
+        raise ValueError('Private output must end in .private.yaml or .private.yml')
     atomic_private_write(path, data)
 
 
@@ -61,15 +49,13 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--subscription-file',type=Path,required=True)
     parser.add_argument('--output',type=Path,default=Path('.build/nodes.private.yaml'))
-    parser.add_argument('--module-output',type=Path,default=Path('.build/nodes.private.ini'))
-    parser.add_argument('--allow-http',action='store_true',help='Only for an explicitly authorized existing HTTP subscription')
     args=parser.parse_args()
-    url=args.subscription_file.read_text().strip()
-    value=provider_config(url,args.allow_http)
-    module=module_content(url)
-    write_private(args.output,yaml_bytes(value))
-    write_private(args.module_output,module)
-    print('Prepared private provider and local module for the current user. No URL printed, fetched or deployed.')
+    try:
+        value=verge_merge(args.subscription_file.read_text().strip())
+        write_private(args.output,yaml_bytes(value))
+    except (ValueError, OSError) as exc:
+        parser.exit(1, f'Private merge failed ({type(exc).__name__}). Check URL and file permissions.\n')
+    print('Prepared private Verge merge for the current user. No URL printed, fetched or deployed.')
 
 
 if __name__=='__main__':

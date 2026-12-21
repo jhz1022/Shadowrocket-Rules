@@ -22157,5 +22157,166 @@
     "host": "c.wwwweb.top.outside.invalid",
     "policy": "PROXY",
     "routing_dns_requested": true
+  },
+  {
+    "id": "root-tabbit.com",
+    "host": "tabbit.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false,
+    "dns_error": true
+  },
+  {
+    "id": "root-sub.tabbit.com",
+    "host": "sub.tabbit.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "root-www.tabbit.com",
+    "host": "www.tabbit.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false,
+    "dns_error": true
+  },
+  {
+    "id": "root-sub.www.tabbit.com",
+    "host": "sub.www.tabbit.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "root-unlisted.tabbit.com-cn",
+    "host": "unlisted.tabbit.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-tabbit.com.outside.invalid",
+    "host": "tabbit.com.outside.invalid",
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "root-nottabbit.com",
+    "host": "nottabbit.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "root-flashduty.com",
+    "host": "flashduty.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false,
+    "dns_error": true
+  },
+  {
+    "id": "root-sub.flashduty.com",
+    "host": "sub.flashduty.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "root-www.flashduty.com",
+    "host": "www.flashduty.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": false,
+    "dns_error": true
+  },
+  {
+    "id": "root-sub.www.flashduty.com",
+    "host": "sub.www.flashduty.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true,
+    "dns_error": true
+  },
+  {
+    "id": "root-unlisted.flashduty.com-cn",
+    "host": "unlisted.flashduty.com",
+    "policy": "DIRECT",
+    "routing_dns_requested": true,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-flashduty.com.outside.invalid",
+    "host": "flashduty.com.outside.invalid",
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "root-notflashduty.com",
+    "host": "notflashduty.com",
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "root-aistudio.google.com-cn",
+    "host": "aistudio.google.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-api.githubcopilot.com-cn",
+    "host": "api.githubcopilot.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-githubcopilot.com-cn",
+    "host": "githubcopilot.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-sandbox.itunes.apple.com-cn",
+    "host": "sandbox.itunes.apple.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-clickserver.googleads.com-cn",
+    "host": "clickserver.googleads.com",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-browser.events.data.msn.cn-cn",
+    "host": "browser.events.data.msn.cn",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
+  },
+  {
+    "id": "root-child.browser.events.data.msn.cn-cn",
+    "host": "child.browser.events.data.msn.cn",
+    "policy": "PROXY",
+    "routing_dns_requested": false,
+    "answers": [
+      "223.5.5.5"
+    ]
   }
 ]

@@ -150,8 +150,13 @@ class SourceQualityTests(unittest.TestCase):
         manifest = json.loads((ROOT / 'dist/manifest.json').read_text())
         expected = {p for s in manifest['sources'].values() for p in s.get('omitted_direct_regex', [])}
         self.assertEqual({r['pattern'] for r in report['conversion_gaps']}, expected)
-        self.assertTrue(all(r['reviewed'] and r['coverage'].startswith('UNKNOWN')
-                            for r in report['conversion_gaps']))
+        for row in report['conversion_gaps']:
+            self.assertTrue(row['reviewed'])
+            state = row['subtree']['status']
+            expected = {'covered-direct':'DIRECT:', 'proxy-subtree':'PROXY:'}.get(state, 'UNKNOWN:')
+            self.assertTrue(row['coverage'].startswith(expected))
+        self.assertEqual(sum(report['overlap_outcomes'].values()), len(report['current_conflicts']))
+        self.assertEqual(sum(report['quarantine_outcomes'].values()), len(report['quarantine']))
         self.assertGreater(len(report['current_conflicts']), 0)
         self.assertGreaterEqual(len(report['incidents']), 3)
 

@@ -18,6 +18,7 @@ import time
 import urllib.error
 import urllib.request
 import mihomo
+import policy
 import quarantine
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -756,19 +757,27 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
                               'action': 'whitelist-direct-override',
                               'direct': r.line(), 'proxy': p.line()})
     direct_suffix = {r.value: r for r in regional | direct if r.kind == 'DOMAIN-SUFFIX'}
-    ordered_proxy = sorted(proxy)
-    for p in ordered_proxy:
+    # Only reviewed suffixes need a reverse lookup of proxy descendants.
+    descendants = {r.value: [] for r in explicit if r.kind == 'DOMAIN-SUFFIX'}
+    for p in sorted(proxy):
+        for name in parents(p.value):
+            if name in descendants:
+                descendants[name].append(p)
         for name in parents(p.value):
             if name in direct_suffix and name != p.value:
                 conflicts.append({'stage': 'enhanced-whitelist', 'action': 'whitelist-parent-override',
                                   'direct': direct_suffix[name].line(), 'proxy': p.line()})
                 break
-    for section, entries in reviewed.items():
+    for entries in reviewed.values():
         for rule, ident in sorted(entries.items()):
-            for p in ordered_proxy:
-                if domain_overlap(rule, p):
-                    conflicts.append({'action': 'reviewed-direct-override', 'stage': 'reviewed-policy', 'group': ident,
-                                      'direct': rule.line(), 'proxy': p.line()})
+            hits = {p_suffix[h] for h in parents(rule.value) if h in p_suffix}
+            if rule.kind == 'DOMAIN-SUFFIX':
+                hits.update(descendants[rule.value])
+            elif rule.value in p_exact:
+                hits.add(p_exact[rule.value])
+            for p in sorted(hits):
+                conflicts.append({'action': 'reviewed-direct-override', 'stage': 'reviewed-policy', 'group': ident,
+                                  'direct': rule.line(), 'proxy': p.line()})
     # Never let an upstream entry duplicate or shadow reserved local namespaces.
     reserved = {'local', 'lan', 'home.arpa', 'in-addr.arpa', 'ip6.arpa', 'localhost'}
     for rule in proxy | direct | regional | protected:
@@ -787,16 +796,13 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
                 raise BuildError(f'{ident}: abnormal covered address change')
         kind = 'IP-CIDR' if ident == 'china4' else 'IP-CIDR6'
         ip_rules.update(Rule(kind, str(net), 'DIRECT') for net in nets)
-    content = template
-    for marker, rules in [('LOCAL_NAME_RULES', reviewed['lan_domains']),
-                          ('PROTECTED_RULES', protected), ('REGIONAL_RULES', regional),
-                          ('REVIEWED_DIRECT_RULES', reviewed['direct_exceptions']),
-                          ('PROXY_RULES', proxy), ('DIRECT_RULES', direct), ('IP_RULES', ip_rules)]:
-        token = '{{' + marker + '}}'
-        if content.count(token) != 1:
-            raise BuildError('Missing or repeated template token')
-        ordered = sorted(rules, key=lambda r: (r.kind, r.value))
-        content = content.replace(token, '\n'.join(r.line(resolve=marker == 'IP_RULES') for r in ordered))
+    try:
+        blocks, content, covered = policy.compile_blocks(template, {
+            'LOCAL NAMES': reviewed['lan_domains'], 'PROTECTED': protected,
+            'REGIONAL': regional, 'REVIEWED DIRECT': reviewed['direct_exceptions'],
+            'PROXY': proxy, 'DIRECT': direct, 'CHINA IP': ip_rules})
+    except ValueError as exc:
+        raise BuildError(str(exc)) from exc
     stats = validate(content, overrides, registry, pending)
     if stats['rules'] > config['max_output_rules'] or len(content.encode()) > config['max_output_bytes']:
         raise BuildError('Output exceeds reviewed client size budget')
@@ -811,9 +817,12 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
                 'overrides_sha256': sha(json_bytes(overrides)),
                 'output': stats, 'conflicts': len(conflicts)}
     files = {'Shadowrocket.conf': content.encode(), 'manifest.json': json_bytes(manifest),
-             'conflicts.json': json_bytes(conflicts)}
+             'conflicts.json': json_bytes(conflicts), 'compaction.json': json_bytes(covered)}
+    manifest['compaction'] = {'rows': len(covered), 'sha256': sha(files['compaction.json']),
+                              'bytes_saved': sum(len(row['row'].encode()) + 1 for row in covered)}
     files.update({f'inputs/{snapshot_name(spec)}': inputs[spec['id']] for spec in config['sources']})
-    files.update(mihomo.generate(content, mihomo_settings))
+    manifest['policy_compiler_sha256'] = sha(Path(policy.__file__).read_bytes())
+    files.update(mihomo.generate(content, mihomo_settings, blocks=blocks))
     manifest['mihomo_manifest_sha256'] = sha(files['mihomo/manifest.json'])
     files['manifest.json'] = json_bytes(manifest)
     return files
@@ -864,10 +873,15 @@ def run(root=ROOT, output=None, offline=False, check=False, report_dir=None):
         print('CHECK_OK: complete configuration and provenance reproduce exactly')
         return False
     # Revision-only changes are not publications. Keep the last published provenance.
-    if not source_changes and unchanged and baseline and all(baseline.get(k) == json.loads(files['manifest.json']).get(k)
-                                      for k in ('generator_sha256', 'template_sha256', 'sources_spec_sha256', 'overrides_sha256', 'mihomo_manifest_sha256', 'quarantine_sha256')) \
+    identity = ('generator_sha256', 'policy_compiler_sha256', 'template_sha256',
+                'sources_spec_sha256', 'overrides_sha256', 'mihomo_manifest_sha256',
+                'quarantine_sha256', 'compaction')
+    candidate = json.loads(files['manifest.json'])
+    if (not source_changes and unchanged and baseline
+            and all(baseline.get(k) == candidate.get(k) for k in identity)
             and all((output / name).exists() and (output / name).read_bytes() == data
-                    for name, data in files.items() if name.startswith('mihomo/')):
+                    for name, data in files.items() if name.startswith('mihomo/')
+                    or name in ('conflicts.json', 'compaction.json'))):
         print('NO_CHANGE: keeping published configuration and its source snapshots')
         return False
     # No mutation occurs before ALL downloads, parsing, gates and canaries pass.

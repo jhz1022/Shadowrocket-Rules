@@ -8,6 +8,7 @@ on:
   push:
     branches: ['main']
     paths:
+      - '.gitattributes'
       - 'config/**'
       - 'sources/sources.json'
       - 'scripts/**'
@@ -24,6 +25,22 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    env:
+      PYTHONUTF8: '1'
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - run: python -m unittest discover -s tests -v
+      - run: python scripts/build.py --offline --check
+
   verify:
     runs-on: ubuntu-latest
     timeout-minutes: 20
@@ -48,6 +65,10 @@ jobs:
         run: python scripts/check_routing_contract.py --output .build/routing-contract.json
       - name: Check Mihomo rule order, DNS paths and failure guards
         run: python scripts/check_mihomo.py --output .build/mihomo-contract.json
+      - name: Measure redundant rules and test layer removal
+        run: python scripts/analyze_policy.py
+      - name: Run pinned native core with isolated failure fixtures
+        run: bash scripts/ci_mihomo.sh
       - name: Save independent policy audit
         if: ${{ !cancelled() && hashFiles('.build/source-quality.json') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -57,13 +78,15 @@ jobs:
             .build/policy-audit.json
             .build/routing-contract.json
             .build/mihomo-contract.json
+            .build/layers.json
+            .build/mihomo-native/result.json
             .build/source-quality.json
             .build/source-quality.md
           include-hidden-files: true
           if-no-files-found: error
 
   update:
-    needs: verify
+    needs: [verify, windows]
     if: github.event_name != 'pull_request' && github.ref_name == github.event.repository.default_branch
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -102,6 +125,10 @@ jobs:
         run: python scripts/check_routing_contract.py --output .build/routing-contract.json
       - name: Check candidate Mihomo output and fail-closed contract
         run: python scripts/check_mihomo.py --output .build/mihomo-contract.json
+      - name: Measure redundant rules and test layer removal
+        run: python scripts/analyze_policy.py
+      - name: Run pinned native core with isolated failure fixtures
+        run: bash scripts/ci_mihomo.sh
       - name: Save policy coverage, exceptions and transition summary
         if: ${{ !cancelled() && hashFiles('.build/policy-audit.json', '.build/source-quality.json', '.build/update-review/*.json') != '' }}
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
@@ -112,6 +139,8 @@ jobs:
             .build/policy-audit.json
             .build/routing-contract.json
             .build/mihomo-contract.json
+            .build/layers.json
+            .build/mihomo-native/result.json
             .build/source-quality.json
             .build/source-quality.md
           include-hidden-files: true

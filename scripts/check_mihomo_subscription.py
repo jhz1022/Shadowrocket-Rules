@@ -47,14 +47,18 @@ def check_subscription(url,binary,work,allow_http=False,bundle=ROOT/'dist/mihomo
     if not isinstance(subscription,dict) or not isinstance(subscription.get('proxies'),list) or not subscription['proxies']:
         raise ValueError('Server did not return Mihomo YAML with a nonempty proxies list')
     nodes=subscription['proxies']
-    if len(nodes)>10000 or any(not isinstance(n,dict) for n in nodes):
-        raise ValueError('Invalid or oversized node collection')
+    if len(nodes) != 1 or not isinstance(nodes[0], dict):
+        raise ValueError('Expected a single private node')
+    node = nodes[0]
+    if (node.get('type') != 'vless' or node.get('network', 'tcp') != 'tcp'
+            or node.get('tls') is not True or node.get('skip-cert-verify', False) is not False):
+        raise ValueError('Expected VLESS over TCP with verified TLS')
     names=[node.get('name') for node in nodes]
     if any(not isinstance(n,str) or not n for n in names) or len(set(names))!=len(names):
         raise ValueError('Missing/duplicate node names in subscription')
     config=load_yaml(bundle/'Mihomo.yaml')
     config['proxies']=nodes
-    config['proxy-groups'][0]['proxies']=['REJECT']+names
+    config['proxy-groups'][0]['proxies']=names
     candidate=work/'Mihomo.private.yaml'
     write_private(candidate,yaml_bytes(config))
     result=subprocess.run([str(binary),'-t','-d',str(work),'-f',str(candidate)],

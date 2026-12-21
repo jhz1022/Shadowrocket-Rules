@@ -1,0 +1,17 @@
+# Private per-profile YAML merge. Replace placeholders only in Clash Verge Rev.
+proxies:
+  - name: Private-VPS
+    type: vless
+    server: node.example.invalid
+    port: 443
+    uuid: REPLACE_LOCALLY
+    network: tcp
+    tls: true
+    servername: node.example.invalid
+    skip-cert-verify: false
+    udp: false
+proxy-groups:
+  - name: PROXY
+    type: select
+    proxies: [Private-VPS]
+    empty-fallback: REJECT

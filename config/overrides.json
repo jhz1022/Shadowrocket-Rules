@@ -24,6 +24,7 @@
     "github.com",
     "github.io",
     "githubassets.com",
+    "githubcopilot.com",
     "githubusercontent.com",
     "googlevideo.com",
     "honkaiimpact3.com",
@@ -1594,6 +1595,32 @@
       "evidence": [
         "https://github.com/jhz1022/Shadowrocket-Rules/blob/main/docs/LX_MUSIC.md"
       ]
+    },
+    {
+      "id": "tabbit-mainland-web",
+      "type": "DOMAIN",
+      "domains": [
+        "tabbit.com",
+        "www.tabbit.com"
+      ],
+      "reason": "国内直连两轮验证了官网跳转、证书和首页，仅允许这两个主机名。其他子域仍按独立规则判断。",
+      "evidence": [
+        "https://tabbit.com/",
+        "https://www.tabbit.com/"
+      ]
+    },
+    {
+      "id": "flashduty-mainland-web",
+      "type": "DOMAIN",
+      "domains": [
+        "flashduty.com",
+        "www.flashduty.com"
+      ],
+      "reason": "国内直连两轮验证了官网跳转、证书和首页，仅允许这两个主机名。其他子域仍按独立规则判断。",
+      "evidence": [
+        "https://flashduty.com/",
+        "https://www.flashduty.com/"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
@@ -1613,6 +1640,7 @@
     "cxacg.com",
     "dg3yy.com",
     "dggdjt.com",
+    "flashduty.com",
     "futuniuniu.com",
     "gacicv.com",
     "hanbodianzi.com",
@@ -1645,6 +1673,7 @@
     "static.powercx.com",
     "static.tigerbbs.com",
     "sztbkj.com",
+    "tabbit.com",
     "tigerbbs.com",
     "tlkg.com",
     "tokenhub.tencentmaas.com",
@@ -1670,6 +1699,7 @@
     "www.cxacg.com",
     "www.dg3yy.com",
     "www.dggdjt.com",
+    "www.flashduty.com",
     "www.futuniuniu.com",
     "www.gacicv.com",
     "www.goldbach.tech",
@@ -1696,6 +1726,7 @@
     "www.remo.video",
     "www.stargame.group",
     "www.sztbkj.com",
+    "www.tabbit.com",
     "www.tigerbbs.com",
     "www.tlkg.com",
     "www.tooldeer.com",
@@ -1719,9 +1750,12 @@
     "zhi35.com"
   ],
   "proxy_exact": [
+    "aistudio.google.com",
     "api.alibabacloud.com",
     "cn.alibabacloud.com",
     "collaborateppe.download.prss.microsoft.com",
+    "gemini.google.com",
+    "generativelanguage.googleapis.com",
     "gitlab-assets.oss-cn-hongkong.aliyuncs.com",
     "msdn.download.prss.microsoft.com",
     "status.alibabacloud.com",
