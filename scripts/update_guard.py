@@ -29,14 +29,18 @@ def assess(report, limits, reviews=None, today=None):
         raise ValueError('Update guard requires the previous published configuration')
     samples = report['domain_boundary_cases']
     changes = report['boundary_policy_changes']
+    states = ('PROXY', 'IP_STAGE', 'DIRECT')
+    valid = {a + ' -> ' + b for a in states for b in states if a != b}
     if type(samples) is not int or samples <= 0 or any(
-            key not in {'PROXY -> DIRECT', 'DIRECT -> PROXY'} or
+            key not in valid or
             type(value) is not int or value < 0 for key, value in changes.items()):
         raise ValueError('Invalid domain transition evidence')
     total = sum(changes.values())
     if total > samples:
         raise ValueError('Domain transition evidence exceeds sample count')
-    to_direct = changes.get('PROXY -> DIRECT', 0)
+    # Losing explicit proxy protection can open DIRECT via a later IP match.
+    to_direct = sum(changes.get(k, 0) for k in
+                    ('PROXY -> DIRECT', 'PROXY -> IP_STAGE', 'IP_STAGE -> DIRECT'))
     reasons = []
     for name, value, cap in [
         ('domain_changes', total, limits['max_domain_changes']),

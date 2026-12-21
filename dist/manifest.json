@@ -55,12 +55,12 @@
     "DOMAIN-SUFFIX,xn--zfr164b,DIRECT",
     "DOMAIN-SUFFIX,yun,DIRECT"
   ],
-  "generator_sha256": "08ac5ba7f7273510782145ede278de44984266e89aa8595bb81126c10943c7ae",
+  "generator_sha256": "6e234debed893e93ab031f7bf396860c6ed6c64ccaa61f506bf9bdc3f0b64e38",
   "ip_coverage": {
     "china4": 344248063,
     "china6": 5432776353558349993211948666191872
   },
-  "mihomo_manifest_sha256": "1be1c88cdcd94ca3306ef8ec07f37af9ef1309dec7a29faffabfdacfccf00c66",
+  "mihomo_manifest_sha256": "b25241229249fe115fd868eacd04dfededb4a0820ee7a1e7f4dff81c859004e4",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -380,6 +380,7 @@
     }
   },
   "overrides_sha256": "6e79bf32a1047245b7ccd78f752cf2bba0656a1ff2292e4369b9105550ba21c8",
+  "policy_compiler_sha256": "ce1552ad81926f0080455c9058a39e490e937f1d5d852cb76f1c1fd66336b372",
   "quarantine": [
     {
       "action": "omit",

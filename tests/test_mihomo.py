@@ -28,6 +28,12 @@ class MihomoTests(unittest.TestCase):
         self.assertGreaterEqual(result['routing_cases'], 115)
         self.assertEqual(result['routing_failures'], 0)
 
+    def test_verge_subscription_budget_and_native_indexes(self):
+        self.assertLessEqual(len(self.files['mihomo/Mihomo.yaml']), 3840 * 1024)
+        for key, provider in self.config['rule-providers'].items():
+            self.assertEqual(provider['behavior'], 'ipcidr' if key in ('lan-ip','china-ip') else 'domain')
+        self.assertEqual(self.config['dns']['nameserver-policy']['rule-set:lan'], ['rcode://success'])
+
     def test_native_failure_policy_is_explicit_not_direct(self):
         rules = self.config['rules']
         for group in ('protected', 'proxy'):
@@ -57,7 +63,7 @@ class MihomoTests(unittest.TestCase):
     def test_order_and_guards_cannot_silently_change(self):
         # Reauthenticate a corrupted serialization to test the semantic checker,
         # rather than merely testing its content-hash gate.
-        for mutate in ('guard', 'order', 'dns', 'empty-node-direct'):
+        for mutate in ('guard', 'order', 'dns', 'tun', 'scope', 'credentials', 'suffix', 'empty-node-direct'):
             with self.subTest(mutate=mutate), tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
                 shutil.copytree(ROOT/'dist', root/'dist')
@@ -68,6 +74,14 @@ class MihomoTests(unittest.TestCase):
                     config['rules'][2], config['rules'][3] = config['rules'][3], config['rules'][2]
                 elif mutate == 'dns':
                     config['dns']['direct-nameserver'] = ['system']
+                elif mutate == 'tun':
+                    config['tun']['strict-route'] = False
+                elif mutate == 'scope':
+                    config['rule-providers']['windows']['payload'][0] = '+.msftconnecttest.com'
+                elif mutate == 'credentials':
+                    config['proxy-providers'] = {}
+                elif mutate == 'suffix':
+                    config['rule-providers']['protected']['payload'][0] = '+.example.test'
                 else:
                     config['proxy-groups'][0]['proxies'] = ['DIRECT']
                 data = mihomo.yaml_bytes(config)

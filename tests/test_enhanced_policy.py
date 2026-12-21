@@ -77,7 +77,7 @@ class EnhancedPolicyTests(unittest.TestCase):
         old = conf.replace('# BEGIN DIRECT\n',
             '# BEGIN DIRECT\nDOMAIN,unlisted-previous.invalid,DIRECT\n', 1)
         result = audit.audit(previous=old)
-        self.assertEqual(result['boundary_policy_changes'], {'DIRECT -> PROXY': 1})
+        self.assertEqual(result['boundary_policy_changes'], {'DIRECT -> IP_STAGE': 1})
 
 
 if __name__ == '__main__':

@@ -84,7 +84,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
             return 'DIRECT'
         if host in p_exact or lineage & p_suffix:
             return 'PROXY'
-        return 'PROXY'
+        return 'IP_STAGE'
 
     # Actual decisions use output order, independently of generate/minimize/conflict code.
     exact, suffix = {}, {}
@@ -102,7 +102,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
     def actual(host):
         matches = [exact[host]] if host in exact else []
         matches.extend(suffix[x] for x in ancestors(host) if x in suffix)
-        return min(matches)[1] if matches else 'PROXY'
+        return min(matches)[1] if matches else 'IP_STAGE'
 
     samples = {'never-listed.example.invalid', 'localhost', 'nas.local', 'nas.home.arpa'}
     # Include output-only boundaries too, so an injected rule cannot escape the
@@ -131,7 +131,7 @@ def audit(root=build.ROOT, conf=None, previous=None):
         if previous is not None:
             old_matches = [old_exact[host]] if host in old_exact else []
             old_matches += [old_suffix[h] for h in ancestors(host) if h in old_suffix]
-            before = min(old_matches)[1] if old_matches else 'PROXY'
+            before = min(old_matches)[1] if old_matches else 'IP_STAGE'
             if before != got:
                 transitions[before + ' -> ' + got] += 1
                 if len(changed_examples) < 100:
@@ -162,7 +162,8 @@ def audit(root=build.ROOT, conf=None, previous=None):
                       and host in omitted and route != 'DIRECT' else
                       'registry-filter' if kind == 'DOMAIN-SUFFIX' and host not in allowed
                       and is_registry(host) else
-                      'ordinary-proxy-priority' if route == 'PROXY' else 'direct')
+                      'ordinary-proxy-priority' if route == 'PROXY' else
+                      'ip-stage' if route == 'IP_STAGE' else 'direct')
             counts[reason] += 1
             if route != 'DIRECT':
                 exceptions.append({'source': ident, 'type': kind, 'host': host,

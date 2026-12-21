@@ -36,11 +36,11 @@
 - **没有有效缓存时**，订阅请求不会等待远端；生成器可能跳过远程规则，继续输出默认节点组
   和 `MATCH,PROXY`。不能把这一路径理解为本项目的严格失败关闭。
 - `Profile-Update-Interval` 默认 12 小时，是给客户端的建议，不等于客户端立刻刷新；
-  “面板更新了规则”和“OpenClash 已下载并使用新版”是两件事。
+  “面板更新了规则”和“Clash Verge Rev 已下载并使用新版”是两件事。
 
 ## 已采用的方案
 
-3x-ui 只生成节点订阅；公共规则、DNS 和拒绝保护在 OpenClash/Mihomo 主配置内。
+使用自动更新节点时，3x-ui 只生成节点订阅；公共规则、DNS 和拒绝保护在 Clash Verge Rev 的 Mihomo 主配置内。
 节点订阅通过原生 `proxy-providers` 提取 `proxies`，即使响应包含其他规则或 DNS 也不接收。
 节点地址、UUID 和订阅 token 均不进入本仓库；公共配置与私有节点提供者独立更新。
 详见 [部署与验证](MIHOMO.md)。

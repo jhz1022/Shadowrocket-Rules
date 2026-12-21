@@ -1,187 +1,62 @@
-# Mihomo / OpenClash 输出与本地验证
+# Windows 长期开启 Clash Verge Rev
 
-本目标复用现有审核过的源数据和 Shadowrocket 构建结果，不引入新的分流名单。
-节点由 3x-ui 的 Mihomo 订阅独立提供；规则和 DNS 由本仓库维护。
-不让 3x-ui 再合并公共规则，原因和源码审查见 [3x-ui 订阅说明](3X_UI_SUBSCRIPTION.md)。
+适用基线为 Clash Verge Rev 2.6.0、Mihomo 1.19.35、单个 VLESS + TCP + TLS 节点。iPhone 继续用原来的 Shadowrocket 订阅。公共配置中没有节点，首次使用前要在本机接入自己的节点。
 
-## 文件与更新边界
+## 一次配置
 
-- `dist/Shadowrocket.conf`：原有输出，分流规则及 General 设置不变。
-- `dist/mihomo/Mihomo.yaml`：完整、无节点的 YAML；八个规则集内嵌在同一个文件。
-- `dist/mihomo/manifest.json`：源配置身份、生成器身份、完整规则数与产物摘要。
-- `config/mihomo.json`：部署网络的明确直连 DNS。当前使用该网络实际配置的上游 `223.5.5.5`，
-  适配旁路由 `192.168.1.99/24`；网关 `192.168.1.1` 的 DNS 端口已实测拒绝连接，不能把网关默认当作解析器。
-  换网络前必须核对，不能将它改成 OpenClash 自身
-  或 `system` 而制造 dnsmasq → Mihomo → dnsmasq 自环。
-- `config/openclash-local-nodes.ini`：本地覆写模块模板，不注册、不启用、不包含订阅地址。
-- `config/openclash-update-policy.sh`：调用 OpenClash 原生订阅更新器，仅为更新进程设置
-  本机混合代理；运行时读取已有认证，临时文件 mode 0600，结束即清理，不改变全机出口。
-- `scripts/prepare_mihomo_nodes.py` 读取本地私有订阅 URL 文件，生成仅限当前用户访问的
-  节点提供者 YAML 和本地模块。它不会下载订阅、操作路由器或启动代理。
+1. 备份当前可用的配置，保留旧客户端以便回退。先保持 Verge 的 TUN 和系统代理关闭。**两套 TUN 不可同时接管默认路由**。
+2. 在订阅页添加远程配置，地址见下。把自动更新间隔设为 1440 分钟，首次下载需有可用的 GitHub 访问路径。仓库每天 12:23（北京时间）检查上游，有变动且全部检查通过才发布。客户端刷新与仓库发布时间彼此独立。
+3. 只编辑这份订阅的独立 YAML 扩展。复制[单节点模板](../config/verge-node.example.yaml)，在客户端内替换节点地址、端口、UUID 和证书对应的 SNI。传输、flow、指纹及 ALPN 以真实入站设置为准。保留证书校验。UDP 未经实测，初始关闭，确认两端都支持后再打开。不要把私有配置写回 Git、截图或上传诊断记录。
+4. 选择规则模式，关闭系统代理、局域网共享和单独的 DNS 覆写。检查全局扩展没有覆盖分组、规则、DNS。核对运行配置中 PROXY 只含自己的节点，健康时可以打开境外站点。若仍显示 REJECT，先修复本地扩展。
+5. 安装并启用服务模式，停止旧客户端的 TUN，再开启 Verge 的虚拟网卡。界面可覆盖订阅字段，核对实际生效的是 mixed 栈、自动路由、自动检测网卡、严格路由、MTU 1500，DNS 劫持包含 UDP 和 TCP 的 53 端口。订阅默认关闭 TUN，由界面管理开关。测试通过后再开启随系统启动和静默启动。
+6. 执行下方验收，手动更新一次，重启客户端后再次核对。独立 YAML 与远程订阅分开保存。不要把实际节点写进下载的公共 YAML。
 
-规则采用一份完整的更新快照，避免八个独立 HTTP 规则集刷新时混用不同日期的数据。
-构建仍由 Python 标准库完成；PyYAML 6.0.3 是独立产物验证的开发依赖，使用安全加载器，
-拒绝重复键，不参与上游业务分类。通过 `requirements-test.txt` 固定版本。
-
-## 保留的分流契约
-
-展开 `RULE-SET` 后，全部原规则、顺序、DIRECT/PROXY/REJECT 与解析标志逐条一致：
-
-局域网 → DNS 端口保护 → 本地管理名称 → 受保护服务 → 已审查直连例外 →
-区域服务 → 普通直连 → 普通代理 → 中国 IP → 默认代理。
-
-- 不新增 `.cn` 总直连、GEOIP 数据库替代或广告拦截。
-- 中国 IP 使用原 IPv4/IPv6 地址集合，不改变覆盖范围。
-- LAN IP 规则保留 `no-resolve`；中国 IP 层允许未知域名触发解析。
-- `FINAL,PROXY` 转成 `MATCH,PROXY`。
-- Mihomo 会跳过不支持 UDP 的出站，因此两个代理层后紧接相同集合的 UDP REJECT。
-  最终代理后另有 REJECT，避免内核的隐式直连默认值。
-- 无节点时 `PROXY` 只有明确的 `REJECT`。这不是可用节点，不允许无人确认就启用。
-
-## DNS 契约
-
-`nameserver-policy`、Fake-IP 过滤都沿用相同的域名层顺序。
-Mihomo 对 classical 集合提示“DNS 仅使用域名规则”是预期行为：IP 判断仍在路由阶段，
-DNS 选择不依赖其 IP 条目。不要排序或合并这些有序域名层。
-
-| 查询用途 | 路径 |
-| --- | --- |
-| 已分类 DIRECT 与局域网名称 | 当前网络实际采用的直连 DNS `223.5.5.5:53#DIRECT`；不是无 DNS 服务的网关 |
-| PROXY、未分类域名 | `1.1.1.1` 与 `8.8.8.8` DoH，均指定 `#PROXY` |
-| 节点域名 | 独立阿里 DoH，指定 `#DIRECT` |
-| 私有节点订阅的域名 | 本地模块增加该**精确主机名**的独立引导解析，指定 `#DIRECT` |
-
-最后一项只服务于节点订阅冷启动，是明确的控制面主机名例外，不是未知域名的系统 DNS 回退。
-模块以前置合并保持其优先级；其他域名继续遵循公开规则。URL 是 IP 字面量时不添加例外。
-
-`direct-nameserver-follow-policy: true`，而 DIRECT 默认解析器仍为经代理 DoH，
-确保未分类域名在中国 IP 层决定 DIRECT 后，不被再次交给本地 DNS。
-不使用 Mihomo 的国内/国外 `fallback-filter` 重写此决策，也不使用系统 hosts 改写代理域名。
-两台代理 DNS 均故障时，不退回本地 DNS；节点失败时，应代理请求失败，直连业务仍可用。
-
-IPv4 兼容设置不等于在客户端禁用了系统 IPv6。选定终端的原生 IPv6 路径仍需部署时单独验收。
-
-## 私有节点文件与 OpenClash 接入
-
-接入前先准备本地私有文件；此命令本身不启用代理：
-
-```sh
-python3 scripts/prepare_mihomo_nodes.py \
-  --subscription-file /path/to/subscription.private.txt
-```
-
-该文件应含一条自己的 HTTPS Mihomo 订阅地址。3x-ui 可使用 `/mihomo/<sub-id>`，
-也可使用面板配置的 Clash/Mihomo 路径；VLESS 不应使用 `/clash-legacy/`。
-不要将 URL 放在命令行、公开配置或提交记录中。
-
-对于用户已明确指定的现有 HTTP 订阅，准备与检查命令可加 `--allow-http`；
-默认仍拒绝 HTTP。HTTP 地址和响应内的节点凭据是明文传输，后续应在订阅服务配置 TLS；
-这些工具不修改面板证书或自动改写订阅地址。User-Agent 固定为 `mihomo`，使 3x-ui 的
-格式自动识别入口返回 Mihomo YAML；不会自行猜测另一条订阅路径。
-
-生成 `.build/nodes.private.yaml` 与 `.build/nodes.private.ini`：
-
-1. 后续部署时，私有 YAML 对应 `/etc/openclash/custom/nodes.private.yaml`。
-2. 私有 INI 是本地覆写模块，匹配完整路径 `/etc/openclash/config/Mihomo.yaml`，注册时保持关闭。
-   v0.48.002 的 UCI 匹配字段必须是 `list config '/etc/openclash/config/Mihomo.yaml'`，
-   单个 `option config` 不会被 `config_list_foreach` 匹配，不能据此认定模块已加载。
-3. 原始公共配置更新后，本地模块仍在：它只注入 `proxy-providers.nodes` 和一个 `PROXY`
-   选择组，不接收节点订阅中的规则、DNS 或 DIRECT 选项。
-4. 公开主配置默认拒绝。填入有效订阅、验证并显式选中真实节点后才准备启用。
-5. 节点提供者每 3600 秒更新；规则由 OpenClash 的公共配置订阅更新。
-   准备脚本不创建定时任务、不注册模块，也不将地址写到路由器；实际部署须另行备份、验证。
-
-公共配置订阅地址是：
-
-```text
+~~~text
 https://raw.githubusercontent.com/jhz1022/Shadowrocket-Rules/main/dist/mihomo/Mihomo.yaml
-```
+~~~
 
-首次使用前应确认对应提交已推送、工作流验证通过，且该地址能返回完整配置。
-本地尚未推送的修改不会出现在订阅中；不能只填写 URL 就认定更新已经生效。
-要保留“单一规则快照”，不要再把规则集拆成若干独立更新 URL。
+## 节点也要自动更新时
 
-### OpenClash 覆写约束
+如果 3x-ui 已提供受信任的 HTTPS Mihomo 订阅，可用下面的独立 YAML **替换整个单节点模板**。仅向自己控制的订阅端点发送请求。使用仅含一个 VLESS 节点的专用订阅，确认端点能从国内直连，返回内容支持 TCP + TLS，节点列表和证书有效。此模式信任提供者更新的节点参数，排除直连类型不能替代服务端审查。详见 [3x-ui 导出说明](3X_UI_SUBSCRIPTION.md)。
 
-已按 v0.48.002 的 `yml_change.sh`、`yml_rules_change.sh`、`YAML.rb` 核对模块格式：
+~~~yaml
+proxy-providers:
+  nodes:
+    type: http
+    url: "https://subscription.example.invalid/mihomo/REPLACE_LOCALLY"
+    path: ./proxy_provider/nodes.private.yaml
+    proxy: DIRECT
+    interval: 3600
+    size-limit: 16777216
+    header:
+      User-Agent: [mihomo]
+    exclude-type: "direct|reject|reject-drop|pass|compatible"
+    health-check:
+      enable: true
+      lazy: false
+      interval: 300
+      url: https://www.gstatic.com/generate_204
+proxy-groups:
+  - name: PROXY
+    type: select
+    use: [nodes]
+    empty-fallback: REJECT
+~~~
 
-- `enable_custom_dns=0`，禁用额外 Fake-IP、DNS 策略、hosts、规则和 BT/PT 直连覆写；
-  `china_ip_route=0` / `china_ip6_route=0`，不让另一份区域数据提前放行。
-- `disable_udp_quic=0`：不新增原规则没有的 UDP/443 拒绝。
-- `enable_redirect_dns=2`、`router_self_proxy=0`：DNS 由插件防火墙接管，避免默认的
-  Fake-IP + dnsmasq 转发 + 本机代理关闭组合插入额外的源地址 DIRECT 规则。
-- v0.48.002 的模块入口将 `ENABLE_REDIRECT_DNS` 误列为仅允许 0/1 的布尔量，模块不能写入 2。
-  应在面板原生选项选择“防火墙转发”，或部署时设置基础 UCI
-  `openclash.config.enable_redirect_dns=2`；本地模块不写该字段，也不降级为其他 DNS 模式。
-- v0.48.002 的引导 DNS 检查把 `#DIRECT` 也识别为经过代理，并自动追加四个明文解析器。
-  本地模块在该处理之后恢复已审查的 `proxy-server-nameserver` 列表；部署后必须读取最终运行
-  YAML，与公开规则及 DNS 契约逐项核对，不能只验证订阅源文件或模块预处理文件。
-- `ipv6_enable=0` / `ipv6_dns=0`，UDP 透明代理保持开启，限定内网访问。
-- 私有订阅 URL 用 `ruby_cover` 从数据文件载入，不作为模块环境变量展开；保留 URL 中的字面 `$`。
+**首次启动要能在没有代理时解析订阅端点**。若该域名没有独立直连解析路径，可在相同扩展的顶层 hosts 中仅映射自己的订阅域名到已核实的固定 IP，并保留 localhost 映射。证书仍须匹配原域名。IP 会变或不清楚解析路径时，选单节点模板。节点服务器自身使用独立的 proxy-server-nameserver。不要在扩展中填写 nameserver-policy，避免覆盖整张策略表。
 
-模块只准备本地文件，不是此刻已生效的路由器配置。真实 OpenClash 启动后的运行 YAML、
-DNS 抢答、浏览器 DoH、终端 IPv6、直接出口和节点出口都必须再次检查。
+节点检查每五分钟运行一次，状态可在客户端查看。探测失败也可能是检查目标异常。不能保证客户端主动弹出系统通知。静态单节点模式需手动测延迟。两个模式都没有 DIRECT 备用节点。节点故障期间，已知直连域名仍可用，受保护服务与依赖代理 DNS 的未知域名可能不可用。
 
-### 当前旁路由的更新入口
+## 分流与本机验收
 
-本机直连 `raw.githubusercontent.com` 实测超时，而经已验证节点可以下载公共规则。
-因此部署更新脚本为 `/etc/openclash/custom/update-policy.sh`，每日 00:00 由单独的
-`#shadowrocket-policy-update` cron 条目运行；关闭原生不带代理的 `auto_update`，避免重复任务。
-脚本继续使用原生下载、格式验证、原子替换及重启流程，不修改 OpenClash 程序文件。
-面板原生“更新”按钮仍走其原路径；在此网络上应使用上述脚本手动更新，或等待该定时任务。
-原生更新器会遍历所有已启用配置订阅，参数并非严格的单配置过滤器，因此现有 `3x-ui.yaml`
-条目也可能刷新；实际工作配置始终为 `Mihomo.yaml`，其中节点由 `nodes` 提供者独立每小时更新。
+- 公网直连域名返回真实 IP，经 223.5.5.5 和 223.6.6.6 明文 UDP 查询。受保护及未知域名采用 Fake-IP，解析通过代理访问加密 DNS。未知域名若解析到中国 IP 可直连，再未命中才交给代理。节点引导解析独立走国内加密 DNS。
+- 局域网 IP 段直连且不主动解析。对于 .lan、.local、home.arpa 及反向查询等私有名字，内核默认返回空结果，避免送到公网 DNS。NAS 若依赖内部名称，请在本地 hosts 提供精确映射或使用内网 IP。检查映射盘、打印机、休眠恢复、切换 Wi-Fi 和有线网络后的连通性。
+- Windows 联网检测仅放行 www.msftconnecttest.com 和 dns.msftncsi.com。访问 http://www.msftconnecttest.com/connecttest.txt 应返回 Microsoft Connect Test。再核对国内网站、受保护服务、未分类域名和节点中断时的连接记录。
+- 进程识别使用 strict，按需查找。没有游戏、浏览器、进程或大范围端口豁免。嗅探关闭。节点不支持 UDP 时，代理域名和最终兜底有拒绝保护。由 IP 阶段明确判为直连的流量仍走直连。
+- IPv4 为验证基线。系统 IPv6、应用私有 DoH、其他 VPN 和虚拟网卡可能绕开预期路径。启用后检查实际 IPv4、IPv6 及 DNS 出口。若异常，先关闭 Verge TUN，再恢复旧客户端。不要同时启动两套隧道。
 
-2026-11-16 部署实测：最终运行 YAML 的规则、DNS 与私有节点模块契约一致；隔离网络命名空间
-仅设置网关/DNS 后，百度 DIRECT、Cloudflare/GitHub PROXY 均为 HTTPS 200，证书校验通过；
-未知域名的中国 IP 直连与默认代理分别通过真实 DoH 请求验证。抓包确认测试中的代理/未知
-域名未通过明文 DNS 查询，直连查询发往 `223.5.5.5`。节点刷新与规则原生更新均成功。
-这些结果不能替代选定真实终端的 IPv6、浏览器安全 DNS 与 App 验收。
+## 维护与验证
 
-当前网络未提供可核实的私有名称 DNS 服务。原生 mDNS/局域网流量仍按本地网络旁路，
-但不能声称公共上游会解析 NAS 等私有名称；需要此功能时应提供实际可用的局域网解析器并单独验证。
+构建、审计和内核回环测试在仓库与 CI 完成。客户端只使用原生订阅和静态扩展。开发者可用 scripts/prepare_mihomo_nodes.py 离线生成私有 YAML，或用 scripts/check_mihomo_subscription.py 单独验证自己的订阅语法。运行时不需要这些工具。私有 URL 只从本地私密文件读取，禁止放进命令行或工作流。
 
-## 本地验证
-
-```sh
-python3 -m pip install -r requirements-test.txt
-python3 scripts/build.py --offline
-python3 scripts/build.py --offline --check
-python3 -m unittest discover -s tests -v
-python3 scripts/check_mihomo.py --output .build/mihomo-contract.json
-mihomo -t -d dist/mihomo -f dist/mihomo/Mihomo.yaml
-python3 scripts/verify_mihomo_native.py --binary /path/to/mihomo
-```
-
-`check_mihomo.py` 独立解析序列化 YAML、验证摘要、展开全部规则，并运行已有路由场景。
-同时测试规则换序、删除 UDP 拒绝、将空节点设成 DIRECT、增加系统 DNS 等故障是否被拦截。
-
-原生测试在 127.0.0.1 建立临时 DNS、节点订阅、SOCKS 节点与目的端；不改系统代理、DNS、
-路由或路由器。为可控地观察中国 IP 判断，测试副本增加 `127.0.0.1/32` 作为合成 CN 地址；
-把加密 DNS 上游换成通过同样 DIRECT/PROXY 路径的本地 TCP DNS。它验证引擎选择与故障行为，
-**不证明公网 DoH 的 TLS、真实 VLESS 认证、UDP 服务端能力或客户端透明转发已经可用**。
-
-测试读取完整的模拟 3x-ui YAML，并放入与公共配置相冲突的规则/DNS，检查只提取节点；
-覆盖有效节点更新、空/坏订阅保留最后有效节点、两台 DNS 都失败、节点失败及直连仍可用。
-UDP 测试有负向对照：删除拒绝保护后，相同请求确实会落入后面的合成中国 IP DIRECT；
-有保护时必须为 REJECT，且目的端不得收到数据。
-
-原始日志保存在 `.build/mihomo-native/`。提供真实节点后，下一轮还需验证证书/SNI/flow、
-节点与 DoH 冷启动、选中/未选中设备、IPv6，以及节点失效时的真实出口。
-
-私有订阅只读检查（仅 `-t` 解析真实节点，不启动其代理进程）：
-
-```sh
-python3 scripts/check_mihomo_subscription.py \
-  --subscription-file /path/to/subscription.private.txt \
-  --binary /path/to/mihomo
-```
-
-原始响应、私有候选、原生诊断及摘要默认保存在 `.build/subscription-check/`。
-摘要仅含节点数量、协议与语法结果等信息，不含 URL、名称、地址、UUID。
-
-两种私有订阅工具在 macOS 和 Linux 上将输出文件权限设为 `0600`，订阅检查目录为 `0700`。
-Windows 使用 Python 3.12 和 `requirements-test.txt` 中的 Windows 专用依赖 pywin32。
-写入前会校验文件的访问控制列表，阻止继承父目录权限，只授权当前用户。
-订阅检查还会验证工作目录的权限。如果旧目录继承了其他用户的权限，检查会在联网前停止。
-此时用 `--work-dir` 指定本地 NTFS 卷上尚未创建的目录，工具会创建私有目录并保留旧目录的原有权限。
+参考 [Verge 订阅扩展](https://www.clashverge.dev/guide/extend.html)、[2.6.0 下载逻辑](https://github.com/clash-verge-rev/clash-verge-rev/blob/v2.6.0/src-tauri/src/utils/network.rs#L232-L242)、[Mihomo 规则集](https://wiki.metacubex.one/config/rule-providers/)、[代理集合](https://wiki.metacubex.one/config/proxy-providers/)、[DNS](https://wiki.metacubex.one/config/dns/) 和 [TUN](https://wiki.metacubex.one/config/inbound/tun/)。

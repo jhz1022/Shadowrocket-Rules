@@ -48,7 +48,8 @@ class UpdateGuardTests(unittest.TestCase):
     def test_small_daily_changes_pass_but_each_budget_can_stop_publication(self):
         self.report['boundary_policy_changes'] = {'PROXY -> DIRECT': 16}
         self.assertTrue(update_guard.assess(self.report, self.limits)['passed'])
-        cases = [({'PROXY -> DIRECT': 501}, 600000, 'proxy_to_direct'),
+        cases = [({'PROXY -> IP_STAGE': 251, 'IP_STAGE -> DIRECT': 250}, 600000, 'proxy_to_direct'),
+                 ({'PROXY -> DIRECT': 501}, 600000, 'proxy_to_direct'),
                  ({'PROXY -> DIRECT': 101}, 100000, 'proxy_to_direct_ratio'),
                  ({'DIRECT -> PROXY': 2001}, 600000, 'domain_changes'),
                  ({'DIRECT -> PROXY': 501}, 100000, 'domain_change_ratio')]

@@ -1,4 +1,4 @@
 {
   "schema": 1,
-  "direct_dns": ["udp://223.5.5.5:53#DIRECT"]
+  "direct_dns": ["udp://223.5.5.5:53#DIRECT", "udp://223.6.6.6:53#DIRECT"]
 }

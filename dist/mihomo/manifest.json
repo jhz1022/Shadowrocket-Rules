@@ -2,25 +2,29 @@
   "blocks": {
     "china-ip": 9724,
     "direct": 109338,
-    "lan": 18,
+    "lan": 6,
+    "lan-ip": 12,
     "local-names": 18,
     "protected": 79,
     "proxy": 26687,
     "regional": 1076,
-    "reviewed-direct": 193
+    "reviewed-direct": 193,
+    "windows": 2
   },
   "files": {
     "Mihomo.yaml": {
-      "bytes": 5416433,
-      "sha256": "15bc964d150257c7bb041ff49fe4fa01b441beec05ed144eb1f060b0a5fdc5cb"
+      "bytes": 2661229,
+      "sha256": "1af900092dd1bf2ea03bd20e229eff083e41bda2419ab43e6fcea51128316c0a"
     }
   },
   "final_reject_guard": true,
-  "generator_sha256": "b0ad1e5a52a9eefd9a8c75402278b1c8fd958ea8f38b75040c1b5090de91d6d9",
+  "generator_sha256": "069eb82d4a72c703210f71c1693a4bdcee906d8f3afb58cbf545b8505a59c30d",
   "node_state": "UNCONFIGURED_REJECT",
   "schema": 1,
-  "settings_sha256": "ffe0a65a1f12ba3129396917ba74408bb3cc63c2ce54b9bcfba2d6adf9342d47",
+  "settings_sha256": "123bfef3fba3b9d836da6837d6ecfd26a2091c82a20cd48ecc880c6743a83efc",
   "source_config_sha256": "21b10b5bb219736bac89b39e772b33329d3c2b37138920079517aca371b425ee",
   "source_rules": 147135,
-  "unsupported_udp_guards": 2
+  "target": "Clash Verge Rev",
+  "unsupported_udp_guards": 2,
+  "windows_rules": 2
 }

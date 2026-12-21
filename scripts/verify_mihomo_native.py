@@ -1,15 +1,16 @@
 #!/usr/bin/env python3
 """Run native Mihomo against loopback-only DNS/node/origin fixtures.
 
-Never changes system routes/DNS or a router. Uses no real nodes or Internet
+Never changes system routes/DNS or starts a TUN interface. Uses no real nodes or Internet
 destinations. The staged copy replaces DNS transports by local TCP fixtures and
 adds a synthetic CN-IP witness (127.0.0.1/32). Thus it verifies routing/DNS/failure
-mechanics, NOT public DoH TLS, VLESS authentication, or transparent LAN routing.
+mechanics, NOT public DoH TLS, VLESS authentication, or Windows TUN routing.
 """
 import argparse
 from contextlib import ExitStack
 import copy
 import json
+import ipaddress
 from pathlib import Path
 import secrets
 import shutil
@@ -240,6 +241,18 @@ def dns_probe(port,name):
         return 'TIMEOUT'
 
 
+def ipv4_probe(port, name):
+    packet = dns_packet(name, 1)
+    with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as sock:
+        sock.settimeout(5)
+        sock.sendto(packet, ('127.0.0.1', port))
+        response = sock.recv(4096)
+    # Fixture responses contain one A record without additional sections.
+    if response[:2] != packet[:2] or struct.unpack_from('!HHH', response, 6) != (1, 0, 0):
+        raise AssertionError('Unexpected DNS response for ' + name)
+    return ipaddress.IPv4Address(response[-4:])
+
+
 def udp_probe(port,host,target_port):
     with socket.create_connection(('127.0.0.1',port),timeout=4) as control:
         control.settimeout(4)
@@ -285,7 +298,8 @@ def verify(binary, bundle, work):
             shutil.rmtree(staged)
         shutil.copytree(bundle,staged)
         config=load_yaml(staged/'Mihomo.yaml')
-        config['rule-providers']['china-ip']['payload'].append('IP-CIDR,127.0.0.1/32')
+        config['tun'] = {'enable': False}
+        config['rule-providers']['china-ip']['payload'].append('127.0.0.1/32')
         mixed,dns_port,controller=free_port(),free_port(),free_port()
         token=secrets.token_hex(16)
         config.update({'mixed-port':mixed,'external-controller':f'127.0.0.1:{controller}',
@@ -305,6 +319,7 @@ def verify(binary, bundle, work):
             'url':f'http://subscription-bootstrap.test:{subscription.server_address[1]}/mihomo/fixture',
             'path':'./proxy_provider/nodes.private.yaml','interval':3600,'proxy':'DIRECT',
             'health-check':{'enable':False}}}
+        config['proxy-groups'][0].pop('proxies')
         config['proxy-groups'][0]['use']=['nodes']
         def endpoint(name,via):
             return f'tcp://127.0.0.1:{resolvers[name].server_address[1]}#{via}'
@@ -314,8 +329,10 @@ def verify(binary, bundle, work):
         config['dns']['default-nameserver']=[endpoint('bootstrap','DIRECT')]
         config['dns']['proxy-server-nameserver']=[endpoint('bootstrap','DIRECT')]
         for name in config['dns']['nameserver-policy']:
+            if name == 'rule-set:lan':
+                continue
             config['dns']['nameserver-policy'][name]=([endpoint('local','DIRECT')]
-                if name.split(':')[1] in ('lan','local-names','reviewed-direct','regional','direct') else proxy)
+                if name.split(':')[1] in ('local-names','windows','reviewed-direct','regional','direct') else proxy)
         config['dns']['nameserver-policy']={'subscription-bootstrap.test':[endpoint('bootstrap','DIRECT')],
                                            **config['dns']['nameserver-policy']}
         config_path=staged/'fixture.yaml'
@@ -365,11 +382,25 @@ def verify(binary, bundle, work):
             raise AssertionError('Native core did not become ready')
         process,log,version=run_core('guarded')
         try:
+            loaded = api('/providers/rules')[1]['providers']
+            for key, provider in config['rule-providers'].items():
+                count = loaded[key]['ruleCount']
+                passed(f'loaded {key} rules: {count}', count == len(provider['payload']))
             for host,wanted in [('www.baidu.com','DIRECT'),('claude.ai','PROXY'),
                                 ('time.hko.hk','PROXY'),('sub.time.hko.hk','DIRECT'),
                                 ('unknown-cn.test','DIRECT'),('unknown-foreign.test','PROXY')]:
                 actual=http_probe(mixed,host,origin.server_address[1])
                 passed('native HTTP routing '+host+f' (observed {actual!r})',actual==wanted)
+            before = len(state.snapshot())
+            passed('private LAN lookup gets a local empty response', dns_probe(dns_port,'nas.lan') == 0)
+            passed('private LAN query stays off upstream DNS',
+                   not any(e.get('name') == 'nas.lan' for e in state.snapshot()[before:]))
+            for host in ('www.msftconnecttest.com', 'dns.msftncsi.com', 'www.baidu.com'):
+                passed('real IP returned for ' + host,
+                       ipv4_probe(dns_port, host) == ipaddress.IPv4Address('127.0.0.1'))
+            for host in ('claude.ai', 'unknown-ip.test', 'child.www.msftconnecttest.com'):
+                passed('fake IP returned for ' + host,
+                       ipv4_probe(dns_port, host) in ipaddress.ip_network('198.18.0.0/16'))
             before=len(state.snapshot())
             passed('TCP DNS port guard rejects before domain DIRECT policy',http_probe(mixed,'www.baidu.com',53)=='FAILED')
             passed('DNS guard sent no request to direct origin',not any(e['kind']=='direct-http' for e in state.snapshot()[before:]))
@@ -400,7 +431,8 @@ def verify(binary, bundle, work):
             passed('updated subscription node still follows protected rules',http_probe(mixed,'claude.ai',origin.server_address[1])=='PROXY')
             passed('node hostname independently bootstrapped',any(e.get('resolver')=='bootstrap' and e.get('name')=='node-bootstrap.test' for e in state.snapshot()))
             nonce=secrets.token_hex(6)
-            for name,wanted in [(nonce+'.baidu.com','local'),(nonce+'.claude.ai','proxy'),
+            for name,wanted in [('www.msftconnecttest.com','local'),('dns.msftncsi.com','local'),
+                                (nonce+'.baidu.com','local'),(nonce+'.claude.ai','proxy'),
                                 (nonce+'.unknown-dns.test','proxy'),('time.hko.hk','proxy'),
                                 (nonce+'.time.hko.hk','local')]:
                 before=len(state.snapshot())
@@ -420,6 +452,8 @@ def verify(binary, bundle, work):
             before=len(state.snapshot())
             passed('proxy node failure rejects protected HTTP',http_probe(mixed,'claude.ai',origin.server_address[1])=='FAILED')
             passed('protected HTTP never reaches DIRECT origin on node failure',not any(e['kind']=='direct-http' for e in state.snapshot()[before:]))
+            passed('Windows NCSI survives node outage',
+                   http_probe(mixed,'www.msftconnecttest.com',origin.server_address[1])=='DIRECT')
             passed('DIRECT HTTP survives node outage',http_probe(mixed,'www.baidu.com',origin.server_address[1])=='DIRECT')
             before=len(state.snapshot()); name=secrets.token_hex(6)+'.unknown-node-failed.test'
             passed('node failure prevents proxy DNS answer',dns_probe(dns_port,name)!=0)
@@ -442,7 +476,7 @@ def verify(binary, bundle, work):
             process.terminate();process.wait(timeout=10);log.close()
         passed('fixture produced no unexpected handler errors',not any(e['kind']=='fixture-error' for e in state.snapshot()))
     result={'native_core':version,'checks':outcomes,'failures':0,
-            'scope':__doc__,'real_vless_node':'NOT_CONFIGURED','router_proxy':'NOT_ENABLED'}
+            'scope':__doc__,'real_vless_node':'NOT_CONFIGURED','tun':'NOT_ENABLED'}
     (work/'result.json').write_text(json.dumps(result,ensure_ascii=False,indent=2)+'\n')
     return result
 
@@ -455,7 +489,7 @@ def main():
     args=parser.parse_args()
     result=verify(args.binary.resolve(),args.bundle.resolve(),args.work_dir.resolve())
     print(json.dumps({'native_core':result['native_core'],'checks':len(result['checks']),'failures':0,
-                      'real_vless_node':'NOT_CONFIGURED','router_proxy':'NOT_ENABLED'},indent=2))
+                      'real_vless_node':'NOT_CONFIGURED','tun':'NOT_ENABLED'},indent=2))
 
 
 if __name__=='__main__':

@@ -86,6 +86,18 @@ class SubscriptionReadTests(unittest.TestCase):
             self.assertFalse((base/'private/summary.json').exists())
             assert_private(self,base/'private/native-diagnostic.private.txt')
 
+    def test_untrusted_or_additional_outbounds_are_rejected(self):
+        node = {'name':'example','type':'vless','tls':True,'network':'tcp'}
+        for nodes in ([dict(node,type='direct')], [dict(node,**{'skip-cert-verify':True})],
+                      [dict(node,network='ws')], [node,dict(node,name='extra')]):
+            with tempfile.TemporaryDirectory() as tmp:
+                base,bundle,opener,_=self.fixture(tmp,payload={'proxies':nodes})
+                with patch.object(subscription.urllib.request,'build_opener',return_value=opener), \
+                     patch.object(subscription.subprocess,'run') as run, self.assertRaises(ValueError):
+                    subscription.check_subscription('https://sub.example/mihomo/token',
+                        Path('/native-mihomo'),base/'private',bundle=bundle)
+                run.assert_not_called()
+
     def test_non_node_response_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             base,bundle,opener,_=self.fixture(tmp,payload={'rules':['MATCH,DIRECT']})

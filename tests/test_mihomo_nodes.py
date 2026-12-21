@@ -20,35 +20,24 @@ class PrivateNodeTests(unittest.TestCase):
         self.assertEqual(set(config),{'proxy-providers'})
         self.assertEqual(config['proxy-providers']['nodes']['url'],url)
         self.assertEqual(config['proxy-providers']['nodes']['proxy'],'DIRECT')
-        self.assertFalse(config['proxy-providers']['nodes']['health-check']['enable'])
+        self.assertTrue(config['proxy-providers']['nodes']['health-check']['enable'])
 
-    def test_subscription_host_has_independent_narrow_bootstrap(self):
-        url='https://subscription.example/mihomo/private-token'
-        text=nodes.module_content(url).decode()
-        self.assertNotIn('private-token',text)
-        body=text.split('[YAML]\n')[1].split('[Overwrite]')[0]
-        policy=yaml.safe_load(body)['dns']['+nameserver-policy']
-        self.assertEqual(list(policy),['subscription.example'])
-        self.assertTrue(all(x.endswith('#DIRECT') for x in policy['subscription.example']))
-        self.assertEqual(yaml.safe_load(body)['proxy-groups'][0]['proxies'],['REJECT'])
-        self.assertIn('"proxy-providers"\n',text)
+    def test_verge_merge_cannot_overwrite_public_dns_or_rules(self):
+        value=nodes.verge_merge('https://subscription.example/mihomo/token')
+        self.assertEqual(set(value), {'proxy-providers','proxy-groups'})
+        self.assertEqual(value['proxy-groups'], [
+            {'name':'PROXY','type':'select','use':['nodes'],'empty-fallback':'REJECT'}])
+        self.assertIn('direct',value['proxy-providers']['nodes']['exclude-type'].split('|'))
 
-    def test_firewall_dns_mode_uses_native_uci_not_broken_boolean_module_entry(self):
-        text=nodes.module_content('https://subscription.example/mihomo/private-token').decode()
-        general=text.split('[General]\n')[1].split('[YAML]')[0]
-        settings={k.strip():v.strip() for line in general.splitlines()
-                  if line.strip() and not line.lstrip().startswith('#') and '=' in line
-                  for k,v in [line.split('=',1)]}
-        self.assertNotIn('ENABLE_REDIRECT_DNS',settings)
-        self.assertEqual(settings['ROUTER_SELF_PROXY'],'0')
+    def test_verge_checks_node_even_when_idle(self):
+        value=nodes.verge_merge('https://subscription.example/mihomo/token')
+        check=value['proxy-providers']['nodes']['health-check']
+        self.assertFalse(check['lazy'])
+        self.assertEqual(check['interval'],300)
 
-    def test_module_restores_bootstrap_after_openclash_automatic_plaintext_append(self):
-        expected=['https://223.5.5.5/dns-query#DIRECT','https://223.6.6.6/dns-query#DIRECT']
-        for url in ('https://subscription.example/mihomo/token','https://192.0.2.1/mihomo/token'):
-            body=nodes.module_content(url).decode().split('[YAML]\n')[1].split('[Overwrite]')[0]
-            dns=yaml.safe_load(body)['dns']
-            self.assertEqual(dns['proxy-server-nameserver'],expected)
-            self.assertEqual('+nameserver-policy' in dns,'subscription.example' in url)
+    def test_static_merge_requires_https(self):
+        with self.assertRaises(ValueError):
+            nodes.verge_merge('http://subscription.example/mihomo/token')
 
     def test_bad_or_legacy_urls_rejected_without_echoing_secret(self):
         for url in ('http://host/mihomo/secret','https://host/clash-legacy/secret',
@@ -76,7 +65,7 @@ class PrivateNodeTests(unittest.TestCase):
 
     def test_replacement_has_private_permissions_and_no_leftover_file(self):
         with tempfile.TemporaryDirectory() as tmp:
-            path=Path(tmp)/'配置.private.ini'
+            path=Path(tmp)/'配置.private.yml'
             path.write_bytes(b'old')
             nodes.write_private(path,b'new')
             assert_private(self,path)
