@@ -1,0 +1,860 @@
+[
+  {
+    "cover": "DOMAIN-SUFFIX,edu.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "REGIONAL",
+    "row": "DOMAIN-SUFFIX,ntp.neu.edu.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,edu.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN,hospital.pku.edu.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,edu.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN,opencourse.pku.edu.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,edu.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN,ss.bjmu.edu.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akamai.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,akashop1.akamai.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,arabic.people.com.cn.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,assets.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,assets2.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,avatar.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,axon-assets-cdn.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,axon-download-cdn.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gov.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,bjyouth.gov.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gov.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,caac.gov.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,certified-timestamp.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,college.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,crl.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,crl.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,crl2.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,deals-assets-cdn.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,deals-images-cdn.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,dl.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,en.people.cn.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,epkipro.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gov.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,gfbzb.gov.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,global.prd.cdn.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,hostedocsp.atlas.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,img.samsungapps.com.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,info.support.web02.huawei.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,j.people.com.cn.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,jp.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,m-mall-origin.icbc.perf.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,m.mall.icbc.com.cn.icbcweb.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,mobileapp-assets-staging.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,mobileapp-assets.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,o3community.web03.huawei.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,ocngs.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,ocsp.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,ocsp2.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,ubnt.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,ping.ubnt.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,profile.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gov.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,qgzb.gov.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,razerid-assets-staging.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,razerid-assets.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,regist.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,regist.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,russian.people.com.cn.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,rzcsassets.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,seal.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,seal.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,secure.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,secure.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,secure.staging.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,secure.staging.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,secure2.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,shop.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,akadns99.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,space-pek4.welink.web03.huawei.akadns99.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,ssif1.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,stg-certified-timestamp.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,support.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,synapse-x-assets-staging.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,synapse-x-assets.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,synapse3ui-common-staging.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,razerzone.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,synapse3ui-common.razerzone.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,testjp.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,izatcloud.net,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,time.izatcloud.net,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,alphassl.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,www.alphassl.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,dell-brand.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,www.dell-brand.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,globalsign.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,www.globalsign.com,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gov.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "DIRECT",
+    "row": "DOMAIN-SUFFIX,zbbm.gov.cn,DIRECT"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,cdn20.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN,licdn.cn.cdn20.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,91cy.app,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,91cy.app,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,99thz.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,99thz.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,aa77kk.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,aa77kk.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,acs.org,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,acs.org,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,age.tv,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,age.tv,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,agedm.app,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,agedm.app,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,as.mr,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,as.mr,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,asmr.gay,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,asmr.gay,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,avstar4.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,avstar4.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,binancezh.link,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,binancezh.link,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,play-analytics.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,cg.play-analytics.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,chinamule.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,chinamule.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,cnpmjs.org,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,cnpmjs.org,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,ctyun.online,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,ctyun.online,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,eilieili.cc,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,eilieili.cc,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,fi11.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,fi11.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,footseen.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,footseen.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,furrybar.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,furrybar.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,futu5.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,futu5.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,futuesop.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,futuesop.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,futuhn.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,futuhn.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,futustatic.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,futustatic.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,galaxyappstore.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,galaxyappstore.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,genshinimpact.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,genshinimpact.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,google.cn,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,google.cn,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gvt1-cn.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,gvt1-cn.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,gvt2-cn.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,gvt2-cn.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,hechaji.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hechaji.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,jiepang.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hk.jiepang.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,hpstore-china.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hpstore-china.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,hsbc.com.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hsbc.com.cn,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,hsbcinsurance.com.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hsbcinsurance.com.cn,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,hsbcqh.com.cn,DIRECT",
+    "cover_layer": "REVIEWED DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hsbcqh.com.cn,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,hshsxkj.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,hshsxkj.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,huati.cc,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,huati.cc,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,igkbroker.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,igkbroker.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,itigergrowth.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,itigergrowth.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,itigergrowtha.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,itigergrowtha.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,jhxl.org,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,jhxl.org,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,lbctrl.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,lbctrl.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,lbkrs.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,lbkrs.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,like.video,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,like.video,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,liuxiaotong.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,liuxiaotong.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,mangafuna.xyz,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,mangafuna.xyz,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,microsoftuwp.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,microsoftuwp.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,moomooequity.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,moomooequity.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,moomootrustee.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,moomootrustee.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,nike.host,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,nike.host,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,oklink.com,DIRECT",
+    "cover_layer": "REGIONAL",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,oklink.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,omobi.cc,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,omobi.cc,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,opus-gaming.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,opus-gaming.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,istarshine.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,oversea.istarshine.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,picacgp.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,picacgp.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,quantil.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,quantil.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,sci-hub.ee,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,sci-hub.ee,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,qcloud.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,shortconn.im.qcloud.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,sifangclub.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,sifangclub.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,qtlglb.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,steam.apac.qtlglb.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,qtlglb.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,steam.eca.qtlglb.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,qtlglb.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,steam.naeu.qtlglb.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,qtlglb.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,steam.ru.qtlglb.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,tigerbrokers.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,tigerbrokers.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,tigerbrokers.net,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,tigerbrokers.net,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,tigerfintech.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,tigerfintech.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,tik-tokapi.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,tik-tokapi.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,tiktokrow-cdn.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,tiktokrow-cdn.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,jiepang.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,tw.jiepang.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,wbrks.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,wbrks.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,xiaohu8.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,xiaohu8.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,xn--2vxsp6vi4j.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,xn--2vxsp6vi4j.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,xn--sgt856gbjl.cc,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,xn--sgt856gbjl.cc,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,yantaqu.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,yantaqu.com,PROXY"
+  },
+  {
+    "cover": "DOMAIN-SUFFIX,zhijianfengyi.com,DIRECT",
+    "cover_layer": "DIRECT",
+    "layer": "PROXY",
+    "row": "DOMAIN-SUFFIX,zhijianfengyi.com,PROXY"
+  }
+]

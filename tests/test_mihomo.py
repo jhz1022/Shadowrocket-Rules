@@ -67,6 +67,15 @@ class MihomoTests(unittest.TestCase):
         self.assertEqual(yaml.safe_load(mihomo.yaml_bytes(values)), values)
         self.assertNotIn(b'&id', self.files['mihomo/Mihomo.yaml'])
 
+    def test_payload_insertion_resynchronizes_after_a_content_boundary(self):
+        values = [f'service-{n}.test' for n in range(1000)]
+        before = mihomo.yaml_bytes({'payload':values}).splitlines()
+        values.insert(12, '+.another.test')
+        after = mihomo.yaml_bytes({'payload':values})
+        self.assertEqual(yaml.safe_load(after)['payload'], values)
+        self.assertLess(len(set(before) - set(after.splitlines())), 5)
+        self.assertTrue(all(1 <= b-a <= 24 for a,b in mihomo.payload_rows(values)))
+
     def test_looping_or_implicit_resolvers_rejected(self):
         for server in ('system', 'udp://127.0.0.1:53#DIRECT', 'udp://192.168.1.99:53#DIRECT',
                        'udp://192.168.1.1:53#PROXY', '8.8.8.8'):

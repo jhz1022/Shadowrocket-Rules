@@ -398,6 +398,8 @@ def verify(binary, bundle, work):
                 passed(f'loaded {key} rules: {count}', count == len(provider['payload']))
             for host,wanted in [('www.baidu.com','DIRECT'),('claude.ai','PROXY'),
                                 ('time.hko.hk','PROXY'),('sub.time.hko.hk','DIRECT'),
+                                ('www.tabbit.com','DIRECT'), ('flashduty.com','DIRECT'),
+                                ('api.githubcopilot.com','PROXY'), ('gemini.google.com','PROXY'),
                                 ('unknown-cn.test','DIRECT'),('unknown-foreign.test','PROXY')]:
                 actual=http_probe(mixed,host,origin.server_address[1])
                 passed('native HTTP routing '+host+f' (observed {actual!r})',actual==wanted)
@@ -405,10 +407,12 @@ def verify(binary, bundle, work):
             passed('private LAN lookup gets a local empty response', dns_probe(dns_port,'nas.lan') == 0)
             passed('private LAN query stays off upstream DNS',
                    not any(e.get('name') == 'nas.lan' for e in state.snapshot()[before:]))
-            for host in ('www.msftconnecttest.com', 'dns.msftncsi.com', 'www.baidu.com'):
+            for host in ('www.msftconnecttest.com', 'dns.msftncsi.com', 'www.baidu.com',
+                         'www.flashduty.com', 'tabbit.com'):
                 passed('real IP returned for ' + host,
                        ipv4_probe(dns_port, host) == ipaddress.IPv4Address('127.0.0.1'))
-            for host in ('claude.ai', 'unknown-ip.test', 'child.www.msftconnecttest.com'):
+            for host in ('claude.ai', 'unknown-ip.test', 'child.www.msftconnecttest.com',
+                         'sub.tabbit.com', 'sub.www.flashduty.com'):
                 passed('fake IP returned for ' + host,
                        ipv4_probe(dns_port, host) in ipaddress.ip_network('198.18.0.0/16'))
             before=len(state.snapshot())
@@ -442,6 +446,8 @@ def verify(binary, bundle, work):
             passed('node hostname independently bootstrapped',any(e.get('resolver')=='bootstrap' and e.get('name')=='node-bootstrap.test' for e in state.snapshot()))
             nonce=secrets.token_hex(6)
             for name,wanted in [('www.msftconnecttest.com','local'),('dns.msftncsi.com','local'),
+                                ('www.tabbit.com','local'),('flashduty.com','local'),
+                                (nonce+'.tabbit.com','proxy'),(nonce+'.flashduty.com','proxy'),
                                 (nonce+'.baidu.com','local'),(nonce+'.claude.ai','proxy'),
                                 (nonce+'.unknown-dns.test','proxy'),('time.hko.hk','proxy'),
                                 (nonce+'.time.hko.hk','local')]:

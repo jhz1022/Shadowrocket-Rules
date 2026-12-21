@@ -11,6 +11,7 @@ import json
 from pathlib import Path
 import re
 import warnings
+import zlib
 
 from policy import BLOCKS, source_blocks
 
@@ -21,6 +22,16 @@ MAX_BYTES = 3840 * 1024
 
 def digest(data):
     return hashlib.sha256(data).hexdigest()
+
+
+def payload_rows(values):
+    """Anchor line breaks to content so a single insertion does not reflow a whole set."""
+    start = 0
+    for end, value in enumerate(values, 1):
+        if (end == len(values) or end - start == 24
+                or (isinstance(value, str) and zlib.crc32(value.encode()) % 16 == 0)):
+            yield start, end
+            start = end
 
 
 def yaml_bytes(value):
@@ -42,10 +53,10 @@ def yaml_bytes(value):
                     yield head
                     if name == 'payload' and isinstance(val, list):
                         # Quoted, bounded-length flow rows keep the atomic subscription small.
-                        for i in range(0, len(val), 8):
-                            prefix = '[' if i == 0 else ' '
-                            suffix = ']' if i + 8 >= len(val) else ','
-                            yield pad + '  ' + prefix + ','.join(map(scalar, val[i:i+8])) + suffix
+                        for start, end in payload_rows(val):
+                            prefix = '[' if start == 0 else ' '
+                            suffix = ']' if end == len(val) else ','
+                            yield pad + '  ' + prefix + ','.join(map(scalar, val[start:end])) + suffix
                     else:
                         yield from emit(val, indent + 2)
                 else:

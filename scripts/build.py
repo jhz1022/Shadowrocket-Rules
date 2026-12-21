@@ -797,7 +797,7 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
         kind = 'IP-CIDR' if ident == 'china4' else 'IP-CIDR6'
         ip_rules.update(Rule(kind, str(net), 'DIRECT') for net in nets)
     try:
-        blocks, content = policy.compile_blocks(template, {
+        blocks, content, covered = policy.compile_blocks(template, {
             'LOCAL NAMES': reviewed['lan_domains'], 'PROTECTED': protected,
             'REGIONAL': regional, 'REVIEWED DIRECT': reviewed['direct_exceptions'],
             'PROXY': proxy, 'DIRECT': direct, 'CHINA IP': ip_rules})
@@ -817,7 +817,9 @@ def generate(config, template, overrides, inputs, metadata, baseline=None, mihom
                 'overrides_sha256': sha(json_bytes(overrides)),
                 'output': stats, 'conflicts': len(conflicts)}
     files = {'Shadowrocket.conf': content.encode(), 'manifest.json': json_bytes(manifest),
-             'conflicts.json': json_bytes(conflicts)}
+             'conflicts.json': json_bytes(conflicts), 'compaction.json': json_bytes(covered)}
+    manifest['compaction'] = {'rows': len(covered), 'sha256': sha(files['compaction.json']),
+                              'bytes_saved': sum(len(row['row'].encode()) + 1 for row in covered)}
     files.update({f'inputs/{snapshot_name(spec)}': inputs[spec['id']] for spec in config['sources']})
     manifest['policy_compiler_sha256'] = sha(Path(policy.__file__).read_bytes())
     files.update(mihomo.generate(content, mihomo_settings, blocks=blocks))
@@ -871,10 +873,15 @@ def run(root=ROOT, output=None, offline=False, check=False, report_dir=None):
         print('CHECK_OK: complete configuration and provenance reproduce exactly')
         return False
     # Revision-only changes are not publications. Keep the last published provenance.
-    if not source_changes and unchanged and baseline and all(baseline.get(k) == json.loads(files['manifest.json']).get(k)
-                                      for k in ('generator_sha256', 'template_sha256', 'sources_spec_sha256', 'overrides_sha256', 'mihomo_manifest_sha256', 'quarantine_sha256')) \
+    identity = ('generator_sha256', 'policy_compiler_sha256', 'template_sha256',
+                'sources_spec_sha256', 'overrides_sha256', 'mihomo_manifest_sha256',
+                'quarantine_sha256', 'compaction')
+    candidate = json.loads(files['manifest.json'])
+    if (not source_changes and unchanged and baseline
+            and all(baseline.get(k) == candidate.get(k) for k in identity)
             and all((output / name).exists() and (output / name).read_bytes() == data
-                    for name, data in files.items() if name.startswith('mihomo/')):
+                    for name, data in files.items() if name.startswith('mihomo/')
+                    or name in ('conflicts.json', 'compaction.json'))):
         print('NO_CHANGE: keeping published configuration and its source snapshots')
         return False
     # No mutation occurs before ALL downloads, parsing, gates and canaries pass.

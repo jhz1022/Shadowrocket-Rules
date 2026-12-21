@@ -6,7 +6,7 @@ with no DNS answers; representative regex examples do not establish equivalence.
 """
 import argparse
 from bisect import bisect_left
-from collections import defaultdict
+from collections import Counter, defaultdict
 import datetime
 import hashlib
 import json
@@ -186,6 +186,58 @@ def reconcile_mirror_transition(old, raw, old_policy, changes, findings, local_e
     return remaining, equivalent
 
 
+# Only these reviewed, anchored patterns imply the stated suffix. Never
+# evaluate regexes obtained from an upstream source.
+REVIEWED_TAILS = {
+    r'regexp:^cdn\d-epicgames-\d+\.file\.myqcloud\.com$': 'file.myqcloud.com',
+    r'regexp:^epicgames-download\d-\d+\.file\.myqcloud\.com$': 'file.myqcloud.com',
+    r'regexp:^.+-mihayo\.akamaized\.net$': 'akamaized.net',
+    r'regexp:^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.googlevideo\.com$': 'googlevideo.com',
+    r'regexp:^r+[0-9]+(---|\.)sn-(2x3|ni5|j5o)\w{5}\.xn--ngstr-lra8j\.com$': 'xn--ngstr-lra8j.com',
+}
+
+
+def suffix_decision(policy, host):
+    """Inherited action for descendants, independently of exact apex matches."""
+    labels = host.split('.')
+    matches = [policy.suffix[suffix] for i in range(len(labels))
+               if (suffix := '.'.join(labels[i:])) in policy.suffix]
+    return min(matches) if matches else None
+
+
+def gap_scope(pattern, policy):
+    tail = REVIEWED_TAILS.get(pattern)
+    if tail is None:
+        return {'status':'unproven'}
+    winner = suffix_decision(policy, tail)
+    if not winner:
+        return {'status':'unproven', 'tail':tail}
+    index, rule = winner
+    # Require uniform coverage of the entire subtree. Even one earlier
+    # opposite exception prevents a proof, regardless of sample results.
+    for row in policy.rows[:index]:
+        if (row[0] in ('DOMAIN', 'DOMAIN-SUFFIX') and row[2] != rule[2]
+                and row[1].endswith('.' + tail)):
+            return {'status':'mixed-subtree', 'tail':tail, 'exception':','.join(row)}
+    return {'status':'covered-direct' if rule[2] == 'DIRECT' else 'proxy-subtree',
+            'tail':tail, 'rule':','.join(rule)}
+
+
+def domain_scope(policy, host):
+    result = decision(policy, host)
+    return 'IP_STAGE' if result['routing_dns_requested'] else result['policy']
+
+
+def quarantine_scopes(policy, pending):
+    rows = []
+    for item in pending:
+        host = item['host']
+        winner = suffix_decision(policy, host)
+        rows.append({**item, 'apex':domain_scope(policy, host),
+                     'inherited':winner[1][2] if winner else 'IP_STAGE'})
+    return rows
+
+
 def gap_review(specs, inputs, manifest, reviews, policy):
     actual = defaultdict(list)
     for spec in specs['sources']:
@@ -212,6 +264,11 @@ def gap_review(specs, inputs, manifest, reviews, policy):
         entry = reviewed.get(pattern)
         row = {'pattern': pattern, 'sources': sorted(sources), 'reviewed': entry is not None,
                'coverage': 'UNKNOWN: samples are not a proof of regex-language coverage', 'samples': []}
+        row['subtree'] = gap_scope(pattern, policy)
+        if row['subtree']['status'] == 'covered-direct':
+            row['coverage'] = 'DIRECT: every member is under a uniformly direct domain suffix'
+        elif row['subtree']['status'] == 'proxy-subtree':
+            row['coverage'] = 'PROXY: every member is under a uniformly proxied domain suffix'
         if entry:
             row.update(reason=entry['reason'], evidence=entry['evidence'])
             for sample in entry['samples']:
@@ -329,12 +386,25 @@ def assess(root, previous=None):
     else:
         rows = conflicts(raw, policy)
     blockers += apply_approvals(findings, approval_file, baseline, digest(manifest))
+    scopes = quarantine_scopes(policy, pending)
+    for row in rows:
+        row['domain_stage'] = 'IP_STAGE' if row['routing_dns_requested'] else row['policy']
+    overrides = json.loads((root / 'config/overrides.json').read_text())
+    for host in overrides.get('exact_only_direct_hosts', []):
+        winner = suffix_decision(policy, host)
+        if winner and winner[1][2] == 'DIRECT':
+            blockers.append({'type':'exact-only-scope-widened', 'host':host,
+                             'rule':','.join(winner[1])})
     return {'schema': 1, 'passed': not blockers, 'baseline_present': previous is not None,
             'config_sha256': manifest['config_sha256'], 'source_provenance': manifest['sources'],
             'source_relationship': 'direct/regional derive from v2fly; Loyalsoldier also builds on v2fly. Source count is NOT independent votes.',
             'current_conflicts': rows, 'source_changes': changes, 'review_queue': findings,
             'equivalent_source_changes': equivalent,
-            'quarantine': pending,
+            'quarantine': pending, 'quarantine_scopes': scopes,
+            'overlap_outcomes': dict(sorted(Counter(x['domain_stage'] for x in rows).items())),
+            'quarantine_outcomes': dict(sorted(Counter(
+                x['apex'] + ' / ' + x['inherited'] for x in scopes).items())),
+            'regex_subtrees': dict(sorted(Counter(x['subtree']['status'] for x in gaps).items())),
             'conversion_gaps': gaps, 'inactive_gap_reviews': stale_gaps,
             'incidents': incidents, 'blockers': blockers,
             'scope': __doc__}
@@ -349,10 +419,13 @@ def summary(report):
         lines += ['| Check | Result |', '| --- | --- |',
                   f"| Previous snapshots compared | {report['baseline_present']} |",
                   f"| Current overlapping domain boundaries (inventory, not confirmed errors) | {len(report['current_conflicts'])} |",
+                  f"| Overlap outcomes | {report['overlap_outcomes']} |",
+                  f"| Holds by apex / inherited decision | {report['quarantine_outcomes']} |",
+                  f"| Regex subtree analysis | {report['regex_subtrees']} |",
                   f"| Changes requiring review | {len(report['review_queue'])} |",
                   f"| Verified exporter transition findings | {len(report['equivalent_source_changes'])} |",
                   f"| Quarantined rules awaiting review | {len(report['quarantine'])} |",
-                  f"| Conversion gaps (full regex coverage unknown) | {len(report['conversion_gaps'])} |",
+                  f"| Untranslated patterns (see subtree analysis) | {len(report['conversion_gaps'])} |",
                   f"| Tracked real-world regressions | {len(report['incidents'])} |",
                   f"| Blocking findings | {len(report['blockers'])} |", '',
                   'Related upstream projects are not independent votes. Domain decisions here use no DNS answers.', '',

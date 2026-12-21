@@ -2,6 +2,7 @@
 """Measure first-match coverage and the cost of removing layers, without editing dist."""
 import argparse
 from collections import Counter
+import hashlib
 import json
 from pathlib import Path
 
@@ -34,6 +35,33 @@ def shadows(blocks):
             target = exact if kind == 'DOMAIN' else suffix
             target.setdefault(host, (index, title, row))
     return result
+
+
+def verify_compaction(blocks, rows):
+    """Check coverage from serialized rows only, independently of the compiler."""
+    positions = {title:i for i, title in enumerate(blocks)}
+    emitted = {key:set(values) for key,values in blocks.items()}
+    seen = set()
+    same = saved = 0
+    for item in rows:
+        layer, earlier = item['layer'], item['cover_layer']
+        removed, cover = item['row'], item['cover']
+        if (layer not in ('REGIONAL', 'DIRECT', 'PROXY') or earlier not in positions
+                or positions[earlier] >= positions[layer] or cover not in emitted[earlier]
+                or removed in emitted[layer] or (layer,removed) in seen):
+            raise ValueError('Invalid compaction evidence or order')
+        seen.add((layer,removed))
+        kind, host, action = removed.split(',')
+        other, name, target = cover.split(',')
+        full = ((other == 'DOMAIN-SUFFIX' and (host == name or host.endswith('.' + name)))
+                or (other == kind == 'DOMAIN' and name == host))
+        if (kind not in ('DOMAIN', 'DOMAIN-SUFFIX') or not full
+                or action != ('PROXY' if layer == 'PROXY' else 'DIRECT')):
+            raise ValueError('Incomplete domain coverage')
+        same += int(action == target)
+        saved += len(removed.encode()) + 1
+    return {'rows':len(rows), 'same_action':same, 'different_action':len(rows)-same,
+            'bytes_saved':saved}
 
 
 def analyze(text, cases):
@@ -83,6 +111,16 @@ def main():
     args = parser.parse_args()
     report = analyze((ROOT/'dist/Shadowrocket.conf').read_text(),
                      json.loads((ROOT/'tests/routing_cases.json').read_text()))
+    raw = (ROOT/'dist/compaction.json').read_bytes()
+    expected = json.loads((ROOT/'dist/manifest.json').read_text())['compaction']
+    proof = verify_compaction(source_blocks((ROOT/'dist/Shadowrocket.conf').read_text()), json.loads(raw))
+    if (expected['sha256'] != hashlib.sha256(raw).hexdigest() or
+            any(expected[k] != proof[k] for k in ('rows','bytes_saved'))):
+        raise ValueError('Compaction manifest mismatch')
+    if any(row['layer'] in ('REGIONAL','DIRECT','PROXY') for row in report['shadows']):
+        raise ValueError('Dynamic domain rule still fully shadowed')
+    report['compaction'] = proof
+    print('verified compaction:', proof)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(report, indent=2, ensure_ascii=False)+'\n', encoding='utf-8')
     for name, row in report['experiments'].items():

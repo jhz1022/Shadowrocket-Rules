@@ -1,5 +1,10 @@
 {
-  "config_sha256": "21b10b5bb219736bac89b39e772b33329d3c2b37138920079517aca371b425ee",
+  "compaction": {
+    "bytes_saved": 5678,
+    "rows": 143,
+    "sha256": "0cd96a94c1bc8decb0f8ab95c35f8442066b4239c78b880c0506530b91cbe92d"
+  },
+  "config_sha256": "e1953634278eb4708d57cc5f8c598c16bb928406be027177d8c22c2759eab066",
   "conflicts": 789,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
@@ -55,12 +60,12 @@
     "DOMAIN-SUFFIX,xn--zfr164b,DIRECT",
     "DOMAIN-SUFFIX,yun,DIRECT"
   ],
-  "generator_sha256": "6e234debed893e93ab031f7bf396860c6ed6c64ccaa61f506bf9bdc3f0b64e38",
+  "generator_sha256": "14df2d90927b82e10d08fd88d1e56528fcc31dd169113795834105907f9641f5",
   "ip_coverage": {
     "china4": 344248063,
     "china6": 5432776353558349993211948666191872
   },
-  "mihomo_manifest_sha256": "b25241229249fe115fd868eacd04dfededb4a0820ee7a1e7f4dff81c859004e4",
+  "mihomo_manifest_sha256": "7c8743c516611ffc00639b80897af3b97848c64fcff143f385f6b7cc2e9e6591",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -367,20 +372,20 @@
   ],
   "output": {
     "dns_port_canaries": 6,
-    "reviewed_route_canaries": 211,
+    "reviewed_route_canaries": 215,
     "routing_canaries": 31,
-    "rules": 147135,
+    "rules": 146999,
     "types": {
-      "DOMAIN": 819,
-      "DOMAIN-SUFFIX": 136578,
+      "DOMAIN": 822,
+      "DOMAIN-SUFFIX": 136439,
       "DST-PORT": 1,
       "FINAL": 1,
       "IP-CIDR": 6252,
       "IP-CIDR6": 3484
     }
   },
-  "overrides_sha256": "6e79bf32a1047245b7ccd78f752cf2bba0656a1ff2292e4369b9105550ba21c8",
-  "policy_compiler_sha256": "ce1552ad81926f0080455c9058a39e490e937f1d5d852cb76f1c1fd66336b372",
+  "overrides_sha256": "853bfc573f53d98943b62bacbea357757de39e5811d7753be2419e0a2ee9333f",
+  "policy_compiler_sha256": "9a16436638df1860fe268d8ee8de0fd40f47a4cd8e246ba7c0d562e0aa6d6bc7",
   "quarantine": [
     {
       "action": "omit",
