@@ -42,7 +42,11 @@ def review(root, previous_dist, files, regenerate, report_dir):
             result['update_guard'] = update_guard.assess(result, limits, reviews)
             record(stage + '-audit.json', result)
             if not result['update_guard']['passed']:
-                raise ValueError(stage + ': routing change budget exceeded')
+                details = ', '.join(
+                    f"{v['metric']}={v['value']:.6g} (limit {v['limit']:.6g})"
+                    for v in result['update_guard']['violations'])
+                raise ValueError(f'{stage}: routing change budget exceeded: {details}. '
+                                 f'See {stage}-audit.json in updated-policy-audit')
             return report
 
         raw = evaluate(files, 'raw')

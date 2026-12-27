@@ -1,6 +1,8 @@
 #!/usr/bin/env python3
 """Fail-closed, deterministic Shadowrocket builder. Python 3.9+, stdlib only."""
 import argparse
+import base64
+import http.client
 from collections import Counter
 from dataclasses import dataclass
 from functools import lru_cache
@@ -637,6 +639,10 @@ def validate(conf, overrides=None, registry=None, pending=None):
             'reviewed_route_canaries': sum(len(x) for x in reviewed.values())}
 
 
+class DownloadError(BuildError):
+    """Network failure after retries, distinct from invalid source data."""
+
+
 def download(url, limit=8388608, token=None, attempts=3):
     if not url.startswith('https://'):
         raise BuildError('HTTPS required')
@@ -653,11 +659,37 @@ def download(url, limit=8388608, token=None, attempts=3):
                 if not data or len(data) > limit:
                     raise BuildError('Empty or oversized download')
                 return data
-        except (urllib.error.URLError, TimeoutError, OSError) as exc:
+        except (urllib.error.URLError, TimeoutError, OSError, http.client.IncompleteRead) as exc:
             if attempt + 1 == attempts:
                 # Do not print tokens or URLs supplied by external error bodies.
-                raise BuildError(f'Download failed after {attempts} attempts: {url}') from exc
+                reason = f'HTTP {exc.code}' if isinstance(exc, urllib.error.HTTPError) else type(exc).__name__
+                raise DownloadError(f'Download failed after {attempts} attempts ({reason}): {url}') from exc
             time.sleep(2 ** attempt)
+
+
+def fetch_snapshot(spec, revision, url, limit):
+    """Retry a pinned CIDR file via GitHub Contents only on transport failure."""
+    try:
+        return download(url, limit=limit)
+    except DownloadError as exc:
+        if spec.get('format') not in ('cidr4', 'cidr6'):
+            raise
+        print(f'{exc}. Trying GitHub Contents at the same revision.', file=sys.stderr)
+    path = spec['path']
+    endpoint = f'https://api.github.com/repos/{spec["repository"]}/contents/{path}?ref={revision}'
+    # The Contents API returns Base64 for files up to 1 MiB. Fail closed
+    # on an unsupported representation, wrong path, or incomplete response.
+    raw = download(endpoint, limit=2 * 1024 * 1024, token=os.environ.get('GH_TOKEN'))
+    item = json.loads(raw)
+    if (not isinstance(item, dict) or item.get('type') != 'file' or item.get('path') != path
+            or item.get('encoding') != 'base64' or not isinstance(item.get('content'), str)
+            or type(item.get('size')) is not int or not 0 < item['size'] <= limit):
+        raise BuildError('Invalid pinned Contents response')
+    data = base64.b64decode(''.join(item['content'].splitlines()), validate=True)
+    blob = hashlib.sha1(f'blob {len(data)}\0'.encode() + data, usedforsecurity=False).hexdigest()
+    if len(data) != item['size'] or blob != item.get('sha'):
+        raise BuildError('Pinned Contents size or Git blob mismatch')
+    return data
 
 
 def fetch_inputs(config):
@@ -675,7 +707,7 @@ def fetch_inputs(config):
         url = (f'https://codeload.github.com/{repo}/tar.gz/{revision}' if spec.get('format') == 'v2fly-archive'
                else f'https://raw.githubusercontent.com/{repo}/{revision}/{spec["path"]}')
         if url not in downloads:
-            downloads[url] = download(url, limit=config['max_bytes'])
+            downloads[url] = fetch_snapshot(spec, revision, url, config['max_bytes'])
         inputs[spec['id']] = downloads[url]
         metadata[spec['id']] = {'revision': revision, 'url': url}
     return inputs, metadata

@@ -1,4 +1,6 @@
+import base64
 import copy
+import hashlib
 import io
 import json
 from pathlib import Path
@@ -153,6 +155,41 @@ class DownloadTests(unittest.TestCase):
     def test_https_required(self):
         with self.assertRaises(b.BuildError):
             b.download('http://example.com')
+
+    def test_cidr_network_failure_uses_same_git_revision(self):
+        spec = {'id':'china6', 'format':'cidr6', 'repository':'owner/repo',
+                'ref':'release', 'path':'china-rir6.txt'}
+        revision = 'a' * 40
+        data = b'2408:8000::/17\n'
+        blob = hashlib.sha1(b'blob 15\0' + data, usedforsecurity=False).hexdigest()
+        item = {'type':'file', 'encoding':'base64', 'path':spec['path'], 'size':len(data),
+                'content':base64.encodebytes(data).decode(), 'sha':blob}
+        responses = [json.dumps({'object':{'type':'commit','sha':revision}}).encode(),
+                     b.DownloadError('transport'), json.dumps(item).encode()]
+        with patch.object(b, 'download', side_effect=responses) as request:
+            inputs, metadata = b.fetch_inputs({'max_bytes':1000, 'sources':[spec]})
+        self.assertEqual(inputs['china6'], data)
+        self.assertEqual(metadata['china6']['revision'], revision)
+        self.assertEqual(request.call_args.args[0],
+                         f'https://api.github.com/repos/owner/repo/contents/china-rir6.txt?ref={revision}')
+        for changes in ({'path':'other'}, {'type':'symlink'}, {'size':0}, {'size':2000},
+                        {'size':5}, {'sha':'0' * 40}, {'content':'!!'}, {'encoding':'none'}):
+            with self.subTest(changes=changes), patch.object(
+                    b, 'download', side_effect=[b.DownloadError('transport'),
+                    json.dumps({**item, **changes}).encode()]), self.assertRaises(ValueError):
+                b.fetch_snapshot(spec, revision, metadata['china6']['url'], 1000)
+
+    def test_no_fallback_for_invalid_content_or_other_formats(self):
+        for kind, error in [('cidr4', b.BuildError('oversized')), ('loyal-direct', b.DownloadError('transport'))]:
+            with patch.object(b, 'download', side_effect=error) as request, self.assertRaises(b.BuildError):
+                b.fetch_snapshot({'format':kind}, 'a' * 40, 'https://example.com/file', 123)
+            self.assertEqual(request.call_count, 1)
+
+    def test_both_cidr_download_paths_can_fail_closed(self):
+        spec = {'format':'cidr4', 'repository':'owner/repo', 'path':'china-rir.txt'}
+        with patch.object(b, 'download', side_effect=b.DownloadError('transport')) as request, self.assertRaises(b.DownloadError):
+            b.fetch_snapshot(spec, 'b' * 40, 'https://example.com/file', 1000)
+        self.assertEqual(request.call_count, 2)
 
     def test_repository_revision_is_resolved_once(self):
         config = {'max_bytes': 1000, 'sources': [
