@@ -4,6 +4,8 @@ on:
   schedule:
     # UTC 04:23 = Asia/Shanghai 12:23. After both upstream daily schedules.
     - cron: '23 4 * * *'
+    # Independent second slot at 00:47 Asia/Shanghai. Same gates, no forced publication.
+    - cron: '47 16 * * *'
   workflow_dispatch:
   push:
     branches: ['main']
@@ -92,6 +94,7 @@ jobs:
     timeout-minutes: 15
     permissions:
       contents: write
+      actions: read
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
         with:
@@ -113,6 +116,11 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/build.py --report-dir .build/update-review
+      - name: Restore evidence queue from last successful main update
+        env:
+          GH_TOKEN: ${{ github.token }}
+          DEFAULT_BRANCH: ${{ github.event.repository.default_branch }}
+        run: python scripts/investigation_queue.py --repository "$GITHUB_REPOSITORY" --branch "$DEFAULT_BRANCH" --output .build/update-review/queue.json
       - name: Collect public evidence for changed and quarantined domains
         run: python scripts/investigate.py --report-dir .build/update-review
       - name: Reproduce the complete candidate offline

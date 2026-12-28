@@ -4,7 +4,6 @@ import argparse
 from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 from functools import lru_cache
-import hashlib
 import http.client
 import ipaddress
 import json
@@ -18,6 +17,7 @@ import time
 import urllib.parse
 
 import build
+import investigation_queue as queue
 import windows_probe
 
 
@@ -226,31 +226,49 @@ def evidence_flags(result):
     return flags
 
 
-def collect(decisions, dist, active, limit, seconds, network='win11'):
+def ip_observations(isolation):
+    """Sample registry and announced routes only. Never connect to a held IP."""
+    samples = {}
+    for family, change in isolation.items():
+        for direction in ('added', 'removed'):
+            for prefix in change['prefixes'][direction][:3]:
+                net = ipaddress.ip_network(prefix)
+                address = str(net.network_address)
+                if family != f'china{net.version}' or not public(address):
+                    raise ValueError('Unexpected IP observation target')
+                samples[prefix] = address
+
+    def inspect(item):
+        prefix, address = item
+        return prefix, {'sample': address, 'rdap': observe(registration, address, 'ipv' + str(
+            ipaddress.ip_address(address).version)), 'bgp': observe(routing, address)}
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        return dict(pool.map(inspect, samples.items()))
+
+
+def collect(decisions, dist, active, limit, seconds, network='win11', state=None):
     pending = {r['host'] for r in decisions['quarantine']}
     hosts = pending | {r['host'] for r in decisions['changes']}
     if not active <= hosts:
         raise ValueError('Active hosts must be named in the change report')
+    work = queue.prepare(decisions, state)
+    hosts.update(work['changes'])
+    ordered = queue.select(work, active, limit)
     inputs, _ = build.offline_inputs(dist, json.loads((build.ROOT / 'sources/sources.json').read_text()))
     registry = build.parse_public_suffixes(inputs['registry'])
     networks = {v: [ipaddress.ip_network(s) for s in inputs['china' + str(v)].decode().splitlines()
                     if s and not s.startswith('#')] for v in (4, 6)}
     now = dt.datetime.now(dt.timezone.utc)
-    # Rotate equally ranked pending items between scheduled runs.
-    def rank(host):
-        order = hashlib.sha256((now.date().isoformat() + host).encode()).digest()
-        return host not in active, host not in pending, order
-
     deadline = time.monotonic() + seconds
     def inspect(host):
         if time.monotonic() >= deadline:
             return host, {'status': 'deferred'}
         return host, observe(investigate, host, registry, networks, network if host in active else False)
 
-    ordered = sorted(hosts, key=rank)
     # Guest checks share the user's VM with other work. Never fan out guest processes.
     with ThreadPoolExecutor(max_workers=1 if active else 4) as pool:
-        results = dict(pool.map(inspect, ordered[:limit]))
+        results = dict(pool.map(inspect, ordered))
     review = []
     for item in decisions['quarantine']:
         evidence = results.get(item['host'], {'status': 'deferred'})
@@ -258,6 +276,7 @@ def collect(decisions, dist, active, limit, seconds, network='win11'):
         review.append({**item, 'flags': flags, 'needs_business_review': True})
     review.sort(key=lambda item: (item['action'] != 'proxy', not item['flags'], item['host']))
     return {'observed_at': now.isoformat(), 'raw': decisions['raw'], 'evidence': results, 'review': review,
+            'queue': queue.advance(work, results),
             'deferred': sorted(h for h in hosts if h not in results or results[h].get('status') == 'deferred')}
 
 
@@ -272,6 +291,17 @@ if __name__ == '__main__':
     if not 1 <= args.limit <= 128:
         parser.error('limit must be 1..128')
     plan = json.loads((args.report_dir / 'decisions.json').read_text())
-    result = collect(plan, args.dist, set(args.active_host), args.limit, 90, args.active_network)
+    path = args.report_dir / 'queue.json'
+    state = queue.validate(json.loads(path.read_bytes())) if path.exists() else None
+    result = collect(plan, args.dist, set(args.active_host), args.limit, 90, args.active_network, state)
+    if plan.get('held_ip'):
+        isolation = json.loads((args.report_dir / 'ip-isolation.json').read_bytes())
+        if sorted(isolation) != plan['held_ip']:
+            raise ValueError('IP isolation report does not match decisions')
+        result['ip_samples'] = ip_observations(isolation)
+    encoded = build.json_bytes(result.pop('queue'))
+    if len(encoded) > queue.MAX_STATE:
+        raise ValueError('Investigation queue exceeds storage limit')
     build.atomic_write(args.report_dir / 'observations.json', build.json_bytes(result))
+    build.atomic_write(path, encoded)
     print('Investigation:', len(result['evidence']), 'records;', len(result['deferred']), 'deferred')

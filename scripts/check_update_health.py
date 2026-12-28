@@ -47,6 +47,18 @@ def assess(runs, now, max_age_hours=36):
             'latest_status': latest['status'], 'last_success_at': success['updated_at']}
 
 
+def schedule_status(runs, now):
+    # A manual run, a push or a rerun must not hide a stalled scheduler.
+    scheduled = [r for r in runs if r.get('event') == 'schedule']
+    if not scheduled:
+        raise ValueError('No scheduled update in the monitoring window')
+    last = max(scheduled, key=lambda r: timestamp(r['created_at']))
+    hours = (now - timestamp(last['created_at'])).total_seconds() / 3600
+    if not -0.1 <= hours <= 36:
+        raise ValueError(f'Scheduled update outside 36-hour window ({hours:.2f}h)')
+    return {'id': last['id'], 'created_at': last['created_at'], 'age_hours': round(hours, 2)}
+
+
 def github_json(path, query=None):
     url = 'https://api.github.com/' + path
     if query:
@@ -87,10 +99,10 @@ def fetch_runs(repository, branch, now=None):
                 old = runs.get(run['id'])
                 if old is None or timestamp(run['updated_at']) >= timestamp(old['updated_at']):
                     runs[run['id']] = run
+            if len(batch) != min(100, response['total_count'] - (page - 1) * 100):
+                raise ValueError('Incomplete GitHub update history')
             if page * 100 >= response['total_count']:
                 break
-            if not batch:
-                raise ValueError('Incomplete GitHub update history')
     return list(runs.values())
 
 
@@ -136,13 +148,17 @@ def main():
     args = parser.parse_args()
     try:
         now = dt.datetime.now(dt.timezone.utc)
-        result = assess(fetch_runs(args.repository or '', args.branch, now), now)
+        runs = fetch_runs(args.repository or '', args.branch, now)
+        result = assess(runs, now)
+        result['schedule'] = schedule_status(runs, now)
+        if result['schedule']['age_hours'] > 24:
+            print('::warning::No new scheduled update for more than 24 hours')
         result['upstreams'] = check_sources(json.loads(args.sources.read_text())['sources'], now)
     except (ValueError, KeyError, TypeError, OSError) as exc:
         # Do not print HTTP error bodies or credentials.
         print('::error title=Rule update health::Update or upstream activity failed, stale, or unavailable.')
         print(str(exc))
-        print('Inspect the Update Shadowrocket rules workflow and rerun it; keep the last usable configuration.')
+        print('Inspect the latest run and its scheduled creation time. Keep the last usable configuration.')
         return 1
     print('UPDATE_HEALTH_OK:', json.dumps(result, sort_keys=True))
     summary = os.environ.get('GITHUB_STEP_SUMMARY')
@@ -151,6 +167,7 @@ def main():
             f.write('### Rule update health\n\nLast successful update: ' + result['last_success_at']
                     + '\n\nAge: ' + str(result['age_hours']) + ' hours. '
                     + 'A successful no-change build counts as fresh.\n')
+            f.write('\nLast scheduled run created at ' + result['schedule']['created_at'] + '\n')
             for source in result['upstreams']:
                 f.write('\n- ' + source['source'] + ': upstream commit age '
                         + str(source['commit_age_hours']) + ' hours.\n')

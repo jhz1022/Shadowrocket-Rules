@@ -60,7 +60,7 @@
     "DOMAIN-SUFFIX,xn--zfr164b,DIRECT",
     "DOMAIN-SUFFIX,yun,DIRECT"
   ],
-  "generator_sha256": "aeec15971b350a49dedcdb04fc78c12f2167cae7285e0183d2784d345758df9a",
+  "generator_sha256": "3689c1c9358bccfb99d01616bf1f08f7992e80119098fdb2b3b9ab6da5a20a6d",
   "ip_coverage": {
     "china4": 344262911,
     "china6": 7702980708571102835712506751614976

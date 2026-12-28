@@ -18,7 +18,7 @@ https://raw.githubusercontent.com/jhz1022/Shadowrocket-Rules/main/dist/Shadowroc
 
 选择「使用配置」，首页的「全局路由」设为「配置」，再选择自己的节点并连接。
 
-**这里只提供分流配置，不提供节点。** 配置计划每天北京时间 12:23 自动检查上游并更新；客户端需要刷新配置才能获取新版。更新情况可在 [Actions](https://github.com/jhz1022/Shadowrocket-Rules/actions) 查看。
+**这里只提供分流配置，不提供节点。** 每天北京时间 00:47、12:23 计划检查上游，GitHub 可能延迟调度。两次都执行完整审核，内容不变时不重复发布。客户端刷新配置后才会使用新版。更新情况可在 [Actions](https://github.com/jhz1022/Shadowrocket-Rules/actions) 查看。
 
 ## Windows 使用 Clash Verge Rev
 

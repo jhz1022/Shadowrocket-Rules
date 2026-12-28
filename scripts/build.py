@@ -885,8 +885,16 @@ def run(root=ROOT, output=None, offline=False, check=False, report_dir=None):
     old_manifest = previous_dist / 'manifest.json'
     baseline = json.loads(old_manifest.read_text()) if old_manifest.exists() else None
     inputs, metadata = offline_inputs(output, config) if offline else fetch_inputs(config)
-    def generate_candidate(pending):
-        return generate(config, template, overrides, inputs, metadata, baseline, mihomo_settings, pending)
+    def generate_candidate(pending, held=()):
+        selected, provenance = inputs.copy(), metadata.copy()
+        if held:
+            if not set(held) <= {'china4', 'china6'}:
+                raise BuildError('Only a reviewed IP family can be pinned')
+            previous, previous_meta = offline_inputs(previous_dist, config)
+            for ident in held:
+                selected[ident] = previous[ident]
+                provenance[ident] = previous_meta[ident]
+        return generate(config, template, overrides, selected, provenance, baseline, mihomo_settings, pending)
 
     files = generate_candidate(quarantine.read(baseline))
     source_changes = False
