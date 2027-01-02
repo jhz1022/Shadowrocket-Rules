@@ -205,14 +205,14 @@ def suffix_decision(policy, host):
     return min(matches) if matches else None
 
 
-def shared_direct(data, policy):
+def private_entries(data):
     """Inventory PRIVATE hosting boundaries. Exact apex rules cannot authorize tenants."""
     lines = data.decode('utf-8-sig').splitlines()
     markers = ('// ===BEGIN PRIVATE DOMAINS===', '// ===END PRIVATE DOMAINS===')
     if any(lines.count(marker) != 1 for marker in markers):
         raise ValueError('Invalid PRIVATE suffix section')
     start, end = map(lines.index, markers)
-    entries, direct = set(), {}
+    entries = set()
     for line in lines[start + 1:end]:
         token = line.partition('//')[0].strip()
         if not token:
@@ -223,13 +223,59 @@ def shared_direct(data, policy):
         if key in entries:
             raise ValueError('Duplicate PRIVATE suffix')
         entries.add(key)
-        # An exception is not a tenant boundary. Wildcards denote an entire family.
-        winner = suffix_decision(policy, host)
-        if prefix != '!' and winner and winner[1][2] == 'DIRECT':
-            direct[key] = winner[1][1]
     if not entries:
         raise ValueError('Empty or reversed PRIVATE suffix section')
-    return dict(sorted(direct.items()))
+    return entries
+
+
+def tenant_boundary(host, entries):
+    """Find the nearest PRIVATE boundary, including the label consumed by a wildcard."""
+    current = host
+    while current:
+        if current in entries:
+            return current
+        parent = current.partition('.')[2]
+        wildcard = '*.' + parent
+        if wildcard in entries and '!' + current not in entries:
+            return wildcard
+        current = parent
+    return None
+
+
+def shared_inventory(data, policy, previous=None):
+    entries = private_entries(data)
+    # Probe every inherited scope in either version. Dropping a PROXY child
+    # under an unchanged DIRECT parent can reopen that child without adding a rule.
+    scopes = {key: key.removeprefix('*.') for key in entries if not key.startswith('!')}
+    boundaries = {}
+    for host in policy.suffix.keys() | (previous.suffix.keys() if previous else set()):
+        if host in scopes:
+            continue
+        boundary = tenant_boundary(host, entries)
+        if boundary:
+            scopes[host] = host
+            boundaries[host] = boundary
+    coverage, tenants, increased = {}, {}, {}
+    for key, host in scopes.items():
+        winner = suffix_decision(policy, host)
+        if not winner or winner[1][2] != 'DIRECT':
+            continue
+        grant = winner[1][1]
+        if key in boundaries:
+            if grant == host:
+                tenants[key] = boundaries[key]
+        else:
+            coverage[key] = grant
+        if previous is not None:
+            prior = suffix_decision(previous, host)
+            if not prior or prior[1][2] != 'DIRECT':
+                increased[key] = grant
+    return tuple(dict(sorted(rows.items())) for rows in (coverage, tenants, increased))
+
+
+def shared_direct(data, policy):
+    coverage, tenants, _ = shared_inventory(data, policy)
+    return {**coverage, **{h: h for h in tenants}}
 
 
 def gap_scope(pattern, policy):
@@ -383,8 +429,7 @@ def assess(root, previous=None):
     incidents = incident_review(root, text, policy)
     blockers += [{'type': 'incident-regression', 'id': r['id']} for r in incidents if r['failures']]
     approval_file = json.loads((root / 'config/source-reviews.json').read_text())
-    shared = shared_direct(inputs['registry'], policy)
-    increased = {}
+    old_policy = None
     equivalent = []
     findings, changes, baseline = [], {}, None
     if previous is not None:
@@ -405,11 +450,6 @@ def assess(root, previous=None):
             exact_only.update(overrides.get('exact_only_direct_hosts', []))
         old = audit_sources.read_sources(previous, old_specs)
         old_policy = Policy(old_text)
-        # Compare on the same registry. Newly listed providers alone are not policy changes.
-        before = shared_direct(inputs['registry'], old_policy)
-        increased = {k: v for k, v in shared.items() if k not in before}
-        blockers.extend({'type': 'new-shared-hosting-direct', 'host': k, 'suffix': v}
-                        for k, v in increased.items())
         rows, changes, findings = transition_review(raw, old, policy, old_policy, exact_only)
         if same_policy and old_specs == specs:
             review = mirror_review(approval_file.get('mirror_transitions', []), old_manifest, manifest,
@@ -420,6 +460,9 @@ def assess(root, previous=None):
                     old, raw, old_policy, changes, findings, local_exact, review)
     else:
         rows = conflicts(raw, policy)
+    shared, tenants, increased = shared_inventory(inputs['registry'], policy, old_policy)
+    blockers.extend({'type': 'new-shared-hosting-direct', 'host': k, 'suffix': v}
+                    for k, v in increased.items())
     blockers += apply_approvals(findings, approval_file, baseline, digest(manifest))
     scopes = quarantine_scopes(policy, pending)
     for row in rows:
@@ -433,7 +476,8 @@ def assess(root, previous=None):
     return {'schema': 1, 'passed': not blockers, 'baseline_present': previous is not None,
             'config_sha256': manifest['config_sha256'], 'source_provenance': manifest['sources'],
             'source_relationship': 'direct/regional derive from v2fly; Loyalsoldier also builds on v2fly. Source count is NOT independent votes.',
-            'shared_hosting_direct': shared, 'new_shared_hosting_direct': increased,
+            'shared_hosting_direct': shared, 'shared_hosting_tenant_suffixes': tenants,
+            'new_shared_hosting_direct': increased,
             'current_conflicts': rows, 'source_changes': changes, 'review_queue': findings,
             'equivalent_source_changes': equivalent,
             'quarantine': pending, 'quarantine_scopes': scopes,
@@ -455,7 +499,7 @@ def summary(report):
         lines += ['| Check | Result |', '| --- | --- |',
                   f"| Previous snapshots compared | {report['baseline_present']} |",
                   f"| Current overlapping domain boundaries (inventory, not confirmed errors) | {len(report['current_conflicts'])} |",
-                  f"| PRIVATE hosting boundaries under DIRECT / newly direct | {len(report['shared_hosting_direct'])} / {len(report['new_shared_hosting_direct'])} |",
+                  f"| PRIVATE boundaries / tenant suffixes / newly direct scopes | {len(report['shared_hosting_direct'])} / {len(report['shared_hosting_tenant_suffixes'])} / {len(report['new_shared_hosting_direct'])} |",
                   f"| Overlap outcomes | {report['overlap_outcomes']} |",
                   f"| Holds by apex / inherited decision | {report['quarantine_outcomes']} |",
                   f"| Regex subtree analysis | {report['regex_subtrees']} |",

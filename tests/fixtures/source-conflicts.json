@@ -1,0 +1,50 @@
+{
+  "22": [
+    [["DOMAIN-SUFFIX", "gameitop.com"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "gameitop.com"]]}, {"direct": [["DOMAIN-SUFFIX", "gameitop.com"]]}]],
+    [["DOMAIN-SUFFIX", "gameloop.com"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "gameloop.com"]]}, {"direct": [["DOMAIN-SUFFIX", "gameloop.com"]]}]],
+    [["DOMAIN-SUFFIX", "mahjongai.net"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "mahjongai.net"]]}, {"direct": [["DOMAIN-SUFFIX", "mahjongai.net"]]}]],
+    [["DOMAIN-SUFFIX", "mahjongcup.com"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "mahjongcup.com"]]}, {"direct": [["DOMAIN-SUFFIX", "mahjongcup.com"]]}]],
+    [["DOMAIN-SUFFIX", "mahjongcup.net"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "mahjongcup.net"]]}, {"direct": [["DOMAIN-SUFFIX", "mahjongcup.net"]]}]],
+    [["DOMAIN-SUFFIX", "proximabeta.com"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "proximabeta.com"]]}, {"direct": [["DOMAIN-SUFFIX", "proximabeta.com"]]}]],
+    [["DOMAIN-SUFFIX", "texasholdemcup.com"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "texasholdemcup.com"]]}, {"direct": [["DOMAIN-SUFFIX", "texasholdemcup.com"]]}]],
+    [["DOMAIN-SUFFIX", "texasholdemcup.net"], "enhanced", [{"direct": [["DOMAIN-SUFFIX", "texasholdemcup.net"]]}, {"direct": [["DOMAIN-SUFFIX", "texasholdemcup.net"]]}]],
+    ["radio.itunes.apple.com", {"enhanced": [["DOMAIN", "radio.itunes.apple.com"]], "regional": [["DOMAIN", "radio.itunes.apple.com"]]}, [["DOMAIN-SUFFIX", "apple.com"]]]
+  ],
+  "35": [
+    ["captive.apple.com", {"regional": [["DOMAIN-SUFFIX", "captive.apple.com"]]}, [["DOMAIN-SUFFIX", "apple.com"]]],
+    ["configuration.ls.apple.com", {"regional": [["DOMAIN", "configuration.ls.apple.com"]]}, [["DOMAIN-SUFFIX", "apple.com"]]],
+    ["musicstatus.itunes.apple.com", {"regional": [["DOMAIN", "musicstatus.itunes.apple.com"]]}, [["DOMAIN-SUFFIX", "apple.com"]]],
+    ["mzstorekit.itunes.apple.com", {"regional": [["DOMAIN", "mzstorekit.itunes.apple.com"]]}, [["DOMAIN-SUFFIX", "apple.com"]]]
+  ],
+  "55": [
+    [["DOMAIN-SUFFIX", "123juzi.com"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "123juzi.com"]]}, {"enhanced": [["DOMAIN-SUFFIX", "123juzi.com"]]}]],
+    [["DOMAIN-SUFFIX", "123juzi.net"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "123juzi.net"]]}, {"enhanced": [["DOMAIN-SUFFIX", "123juzi.net"]]}]]
+  ],
+  "67": [
+    [["DOMAIN-SUFFIX", "qwen.ai"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}, {"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}]],
+    [["DOMAIN-SUFFIX", "qwenlm.ai"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}, {"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}]]
+  ],
+  "68": [
+    [["DOMAIN-SUFFIX", "qwen.ai"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}, {"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}]],
+    [["DOMAIN-SUFFIX", "qwenlm.ai"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}, {"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}]],
+    ["qwen.ai", {"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}, [["DOMAIN-SUFFIX", "qwen.ai"]]],
+    ["qwenlm.ai", {"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}, [["DOMAIN-SUFFIX", "qwenlm.ai"]]],
+    ["time.hko.hk", {"enhanced": [["DOMAIN-SUFFIX", "hko.hk"]]}, [["DOMAIN", "time.hko.hk"]]]
+  ],
+  "69": [
+    [["DOMAIN-SUFFIX", "qwen.ai"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}, {"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}]],
+    [["DOMAIN-SUFFIX", "qwenlm.ai"], "direct", [{"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}, {"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}]],
+    [["DOMAIN-SUFFIX", "collaborateppe.download.prss.microsoft.com"], "enhanced", [{"enhanced": [["DOMAIN", "collaborateppe.download.prss.microsoft.com"]], "regional": [["DOMAIN", "collaborateppe.download.prss.microsoft.com"]]}]],
+    [["DOMAIN-SUFFIX", "msdn.download.prss.microsoft.com"], "enhanced", [{"enhanced": [["DOMAIN", "msdn.download.prss.microsoft.com"]], "regional": [["DOMAIN", "msdn.download.prss.microsoft.com"]]}]],
+    [["DOMAIN-SUFFIX", "surface.download.prss.microsoft.com"], "enhanced", [{"enhanced": [["DOMAIN", "surface.download.prss.microsoft.com"]], "regional": [["DOMAIN", "surface.download.prss.microsoft.com"]]}]],
+    ["collaborateppe.download.prss.microsoft.com", {"enhanced": [["DOMAIN", "collaborateppe.download.prss.microsoft.com"]], "regional": [["DOMAIN", "collaborateppe.download.prss.microsoft.com"]]}, [["DOMAIN-SUFFIX", "microsoft.com"]]],
+    ["msdn.download.prss.microsoft.com", {"enhanced": [["DOMAIN", "msdn.download.prss.microsoft.com"]], "regional": [["DOMAIN", "msdn.download.prss.microsoft.com"]]}, [["DOMAIN-SUFFIX", "microsoft.com"]]],
+    ["qwen.ai", {"enhanced": [["DOMAIN-SUFFIX", "qwen.ai"]]}, [["DOMAIN-SUFFIX", "qwen.ai"]]],
+    ["qwenlm.ai", {"enhanced": [["DOMAIN-SUFFIX", "qwenlm.ai"]]}, [["DOMAIN-SUFFIX", "qwenlm.ai"]]],
+    ["surface.download.prss.microsoft.com", {"enhanced": [["DOMAIN", "surface.download.prss.microsoft.com"]], "regional": [["DOMAIN", "surface.download.prss.microsoft.com"]]}, [["DOMAIN-SUFFIX", "microsoft.com"]]],
+    ["time.hko.hk", {"enhanced": [["DOMAIN-SUFFIX", "hko.hk"]]}, [["DOMAIN", "time.hko.hk"]]]
+  ],
+  "77": [
+    ["zh.okaapps.com", {"enhanced": [["DOMAIN-SUFFIX", "okaapps.com"]], "regional": [["DOMAIN-SUFFIX", "zh.okaapps.com"]]}, [["DOMAIN-SUFFIX", "okaapps.com"]]]
+  ]
+}

@@ -142,6 +142,35 @@ class SourceQualityTests(unittest.TestCase):
                                         policy('DOMAIN,example.org,DIRECT'))
             self.assertEqual(blockers[0]['type'], 'gap-sample-regression')
 
+    def test_tenant_suffix_under_shared_platform_is_visible(self):
+        for prefix in ('', '*.'):
+            data = ('// ===BEGIN PRIVATE DOMAINS===\n' + prefix +
+                    'hosting.example\n// ===END PRIVATE DOMAINS===\n').encode()
+            grant = policy('DOMAIN-SUFFIX,user.hosting.example,DIRECT')
+            self.assertEqual(q.shared_direct(data, grant),
+                             {'user.hosting.example': 'user.hosting.example'})
+
+    def test_private_scope_changes_use_both_orders_and_retired_subrules(self):
+        data = (b'// ===BEGIN PRIVATE DOMAINS===\nhosting.example\n*.pool.example\n'
+                b'!reserved.pool.example\n// ===END PRIVATE DOMAINS===\n')
+        grant = 'DOMAIN-SUFFIX,hosting.example,DIRECT'
+        child = 'DOMAIN-SUFFIX,user.hosting.example,DIRECT'
+        deny = 'DOMAIN-SUFFIX,user.hosting.example,PROXY'
+        self.assertEqual(q.shared_inventory(data, policy(child), policy())[2],
+                         {'user.hosting.example':'user.hosting.example'})
+        self.assertEqual(q.shared_inventory(data, policy(child), policy(grant))[2], {})
+        self.assertEqual(q.shared_inventory(data, policy(grant), policy(deny, grant))[2],
+                         {'user.hosting.example':'hosting.example'})
+        self.assertEqual(q.shared_direct(data, policy(deny, child)), {})
+        self.assertIn('user.hosting.example', q.shared_direct(data, policy(child, deny)))
+        self.assertEqual(q.shared_direct(data, policy('DOMAIN-SUFFIX,otherhosting.example,DIRECT',
+                            'DOMAIN-SUFFIX,x.reserved.pool.example,DIRECT',
+                            'DOMAIN,user.hosting.example,DIRECT')), {})
+        self.assertEqual(q.shared_inventory(data, policy('DOMAIN-SUFFIX,a.b.pool.example,DIRECT'))[1],
+                         {'a.b.pool.example':'*.pool.example'})
+        self.assertEqual(q.shared_inventory(data, policy(grant), policy(grant))[2], {})
+        self.assertEqual(q.shared_inventory(data, policy(child), policy(child))[2], {})
+
     def test_shared_hosting_checks_inherited_rules_and_proxy_priority(self):
         data = b'// ===BEGIN PRIVATE DOMAINS===\n*.tenant.example\nother.example\n// ===END PRIVATE DOMAINS===\n'
         self.assertEqual(q.shared_direct(data, policy('DOMAIN,tenant.example,DIRECT')), {})
@@ -177,6 +206,28 @@ class SourceQualityTests(unittest.TestCase):
             report = json.loads(output.read_text())
             self.assertFalse(report['passed'])
             self.assertIn('previous source snapshots', report['error'])
+
+    def test_new_tenant_suffix_blocks_actual_comparison_without_rewriting_release(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            for folder in ('dist','sources','config','tests','docs'):
+                shutil.copytree(ROOT / folder, root / folder)
+            path = root/'dist/Shadowrocket.conf'
+            original = path.read_bytes()
+            host = 'scoped-tenant.github.io'
+            config = original.decode().replace('[Rule]\n', '[Rule]\nDOMAIN-SUFFIX,' + host + ',DIRECT\n')
+            path.write_bytes(config.encode())
+            file = root/'dist/manifest.json'
+            candidate = json.loads(file.read_bytes())
+            candidate['config_sha256'] = q.build.sha(config.encode())
+            file.write_text(json.dumps(candidate))
+            report = q.assess(root, ROOT)
+            self.assertFalse(report['passed'])
+            self.assertEqual(report['new_shared_hosting_direct'], {host:host})
+            self.assertEqual(report['shared_hosting_tenant_suffixes'][host], 'github.io')
+            self.assertIn({'type':'new-shared-hosting-direct','host':host,'suffix':host},report['blockers'])
+            self.assertEqual((ROOT/'dist/Shadowrocket.conf').read_bytes(), original)
+            self.assertEqual(path.read_bytes(), config.encode())
 
     def test_real_incident_detects_ai_route_regression(self):
         text = (ROOT / 'dist/Shadowrocket.conf').read_text()

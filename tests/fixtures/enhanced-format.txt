@@ -1,0 +1,5 @@
+0.zone
+full:account-cn.alibabacloud.com:@cn
+full:ads3-normal-hl.zijieapi.com:@ads
+full:apilog-web.acfun.cn:@ads,@telemetry
+regexp:.+\.awsdns-cn-[0-9][0-9]\.(biz|com|net|top)$:@cn

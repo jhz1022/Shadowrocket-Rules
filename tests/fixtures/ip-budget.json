@@ -1,0 +1,66 @@
+{
+  "94": {
+    "previous_config_sha256": "6adecbf518940daf88503406721e2531940f2dddfea99ed9d9cd2065e9da0b7f",
+    "config_sha256": "913c2e9f3dc0f26b360e146b5df3d9d5854eef64c3c257f802a2cf9807dd7a13",
+    "domain_boundary_cases": 551973,
+    "boundary_policy_changes": {
+      "DIRECT -> IP_STAGE": 102,
+      "IP_STAGE -> DIRECT": 10
+    },
+    "ip_policy_changes": {
+      "china4": {
+        "added_addresses": 1792,
+        "previous_addresses": 344249343,
+        "removed_addresses": 256
+      },
+      "china6": {
+        "added_addresses": 2271629876817912907096721318739968,
+        "previous_addresses": 5431430055080000914494862278000640,
+        "removed_addresses": 1208925819614629174706176
+      }
+    }
+  },
+  "95": {
+    "previous_config_sha256": "6adecbf518940daf88503406721e2531940f2dddfea99ed9d9cd2065e9da0b7f",
+    "config_sha256": "924f77dbb941f6b49a41b4e4fddc55bb2f3586d18501f2f3668d960c57dabf10",
+    "domain_boundary_cases": 551973,
+    "boundary_policy_changes": {
+      "DIRECT -> IP_STAGE": 102,
+      "IP_STAGE -> DIRECT": 10
+    },
+    "ip_policy_changes": {
+      "china4": {
+        "added_addresses": 1792,
+        "previous_addresses": 344249343,
+        "removed_addresses": 1536
+      },
+      "china6": {
+        "added_addresses": 2271629876817912907096721318739968,
+        "previous_addresses": 5431430055080000914494862278000640,
+        "removed_addresses": 79229371440083952222718656512
+      }
+    }
+  },
+  "96": {
+    "previous_config_sha256": "6adecbf518940daf88503406721e2531940f2dddfea99ed9d9cd2065e9da0b7f",
+    "config_sha256": "33ca14a86981ad2e4d220564dc89d4b7f94a42601a4eb5214326b3e5e6571814",
+    "domain_boundary_cases": 551881,
+    "boundary_policy_changes": {
+      "DIRECT -> IP_STAGE": 238,
+      "IP_STAGE -> DIRECT": 24,
+      "IP_STAGE -> PROXY": 10
+    },
+    "ip_policy_changes": {
+      "china4": {
+        "added_addresses": 2304,
+        "previous_addresses": 344249343,
+        "removed_addresses": 2560
+      },
+      "china6": {
+        "added_addresses": 2271629876817912907096721318739968,
+        "previous_addresses": 5431430055080000914494862278000640,
+        "removed_addresses": 79229371440083952222718656512
+      }
+    }
+  }
+}

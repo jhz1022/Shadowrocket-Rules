@@ -89,6 +89,6 @@ sudo tcpdump -i en0 -n '(udp port 53 or tcp port 53 or tcp port 853)'
 
 1. 在客户端“测试规则”里用 `0.cn.pool.ntp.org`、`account-cn.alibabacloud.com`、`www.hsbc.com.cn`、`swcdn.apple.com`、`officecdn.microsoft.com` 测试，应命中前置经审查 DIRECT。
 2. `0.pool.ntp.org`、`0.jp.pool.ntp.org`、`api.alibabacloud.com`、`tv.apple.com`、`news.apple.com`、`copilot.microsoft.com`、`claude.ai` 继续 PROXY。不得仅为 `.cn` 或国内品牌批量切换整个分类。
-3. 运行 `python3 scripts/probe_client_services.py --output .build/client-services.json`。NTP 必须收到匹配请求时间戳的 UDP/123 应答；脚本不调整系统时间。CDN 根路径的 400/404 只表示收到了协议响应，不能证明完整安装包下载成功。
-4. 查看原生连接日志核对实际 DIRECT/PROXY 和耗时。静态模型不是实际出口证明。路由器应在连接该品牌本地网络时验证，错误的本地 DNS/DHCP 不由规则修复。
+3. 运行 `python3 scripts/probe_client_services.py --output .build/client-services.json`。NTP 检查应答时间戳，不调整系统时间。Apple 热点页须匹配 Success 页面，Google 204 须为空。商店、银行、账号、搜索和代码站入口仅记录同址的 200 HTML 响应。四个 CDN 根路径的 200、400、404 仅表示根路径有应答。405、403、451、服务端错误和证书错误均失败。禁止自动跟随跳转。商店相同路径去掉尾斜杠的跳转待核实，其他跳转失败。
+4. 退出码 1 表示探测失败，2 表示身份或运行条件不足，或协议检查完成后仍待人工验收。脚本无法独立证明业务通过。用新连接的客户端日志核对实际策略和出口，再单独验证页面内容、登录或完整下载。expected_policy 仅为静态预期，actual_policy 和 business 默认标记未验证。检查路由器时需接入对应网络。
 5. 手机只需继续使用原订阅地址。新规则没有增加客户端远程 RULE-SET；是否刷新及何时刷新由客户端决定。未在 iPhone 上逐项完成新增例外真机验收。
