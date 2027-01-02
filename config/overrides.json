@@ -1635,6 +1635,21 @@
         "https://gaoding.art/",
         "https://www.gaoding.art/"
       ]
+    },
+    {
+      "id": "shared-hosting-apex-only",
+      "type": "DOMAIN",
+      "domains": [
+        "nyat.app",
+        "zicp.fun",
+        "zone.id"
+      ],
+      "reason": "保留三个根域现有的直连路径。子域可由不同用户分配或绑定服务，交给后续规则和 IP 判断。",
+      "evidence": [
+        "https://github.com/publicsuffix/list/blob/fb7b2f6c14cfb03225337305b59adbc9a0fadc1e/public_suffix_list.dat#L16181",
+        "https://github.com/publicsuffix/list/blob/fb7b2f6c14cfb03225337305b59adbc9a0fadc1e/public_suffix_list.dat#L16399",
+        "https://github.com/publicsuffix/list/blob/fb7b2f6c14cfb03225337305b59adbc9a0fadc1e/public_suffix_list.dat#L17273"
+      ]
     }
   ],
   "exact_only_direct_hosts": [
@@ -1675,6 +1690,7 @@
     "mixjia233.com",
     "ms.kuke.com",
     "n0vadesktop.com",
+    "nyat.app",
     "okaapps.com",
     "orcaterm.com",
     "paijitang.com",
@@ -1763,7 +1779,9 @@
     "yostar.net",
     "zeda.net",
     "zh.okaapps.com",
-    "zhi35.com"
+    "zhi35.com",
+    "zicp.fun",
+    "zone.id"
   ],
   "proxy_exact": [
     "aistudio.google.com",

@@ -22417,5 +22417,110 @@
     "answers": [
       "223.5.5.5"
     ]
+  },
+  {
+    "id": "shared-nyat.app-apex",
+    "host": "nyat.app",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "shared-nyat.app-tenant",
+    "host": "tenant.nyat.app",
+    "answers": [],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-nyat.app-nested-foreign",
+    "host": "app.tenant.nyat.app",
+    "answers": [
+      "1.1.1.1"
+    ],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-nyat.app-tenant-china",
+    "host": "tenant.nyat.app",
+    "answers": [
+      "223.5.5.5"
+    ],
+    "policy": "DIRECT",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-zicp.fun-apex",
+    "host": "zicp.fun",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "shared-zicp.fun-tenant",
+    "host": "tenant.zicp.fun",
+    "answers": [],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-zicp.fun-nested-foreign",
+    "host": "app.tenant.zicp.fun",
+    "answers": [
+      "1.1.1.1"
+    ],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-zicp.fun-tenant-china",
+    "host": "tenant.zicp.fun",
+    "answers": [
+      "223.5.5.5"
+    ],
+    "policy": "DIRECT",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-zone.id-apex",
+    "host": "zone.id",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "shared-zone.id-tenant",
+    "host": "tenant.zone.id",
+    "answers": [],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-zone.id-nested-foreign",
+    "host": "app.tenant.zone.id",
+    "answers": [
+      "1.1.1.1"
+    ],
+    "policy": "PROXY",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "shared-zone.id-tenant-china",
+    "host": "tenant.zone.id",
+    "answers": [
+      "223.5.5.5"
+    ],
+    "policy": "DIRECT",
+    "routing_dns_requested": true
+  },
+  {
+    "id": "retain-vicp-apex",
+    "host": "vicp.fun",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
+  },
+  {
+    "id": "retain-vicp-child",
+    "host": "tenant.vicp.fun",
+    "policy": "DIRECT",
+    "routing_dns_requested": false
   }
 ]
