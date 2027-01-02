@@ -4,8 +4,8 @@
     "rows": 143,
     "sha256": "0cd96a94c1bc8decb0f8ab95c35f8442066b4239c78b880c0506530b91cbe92d"
   },
-  "config_sha256": "13460e0ed4954f7c86a989e1c9023a5d0bbce8e72e68eb680e074d56ec08b517",
-  "conflicts": 789,
+  "config_sha256": "8ad639294654b83069c518d4c279b24dab1dd4d99a7ebec28ead3b58c23480c2",
+  "conflicts": 794,
   "excluded_registry_direct": [
     "DOMAIN-SUFFIX,alibaba,DIRECT",
     "DOMAIN-SUFFIX,alipay,DIRECT",
@@ -23,7 +23,6 @@
     "DOMAIN-SUFFIX,taobao,DIRECT",
     "DOMAIN-SUFFIX,tmall,DIRECT",
     "DOMAIN-SUFFIX,unicom,DIRECT",
-    "DOMAIN-SUFFIX,wang,DIRECT",
     "DOMAIN-SUFFIX,weibo,DIRECT",
     "DOMAIN-SUFFIX,xn--1qqw23a,DIRECT",
     "DOMAIN-SUFFIX,xn--3bst00m,DIRECT",
@@ -62,10 +61,10 @@
   ],
   "generator_sha256": "fafac8e46b80e4b448abb35324f0d3a1e1d69fa68c3524d279508e32a322c0a9",
   "ip_coverage": {
-    "china4": 344281343,
-    "china6": 7702980707362177016097877576908800
+    "china4": 344288255,
+    "china6": 7702980702526473737639360878084096
   },
-  "mihomo_manifest_sha256": "978814ce18ba3fa948f8354233f78b8405b8674fa3e1419cf60f26732b60ca7a",
+  "mihomo_manifest_sha256": "e44e12495b242f74f008908c2a7dcaefe104eceaa35f84df4b5e7853ede94474",
   "omitted_ordinary_direct_suffixes": [
     "04805545.com",
     "153532.com",
@@ -373,14 +372,14 @@
     "dns_port_canaries": 6,
     "reviewed_route_canaries": 217,
     "routing_canaries": 31,
-    "rules": 146872,
+    "rules": 146899,
     "types": {
-      "DOMAIN": 825,
-      "DOMAIN-SUFFIX": 136363,
+      "DOMAIN": 826,
+      "DOMAIN-SUFFIX": 136388,
       "DST-PORT": 1,
       "FINAL": 1,
-      "IP-CIDR": 6248,
-      "IP-CIDR6": 3434
+      "IP-CIDR": 6250,
+      "IP-CIDR6": 3433
     }
   },
   "overrides_sha256": "f5bf380f8f7ee5159393259081cd1516a254270fdfa4fc08794281651a8c2d48",
@@ -465,6 +464,13 @@
     },
     {
       "action": "omit",
+      "host": "3imx.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "41563901.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -487,6 +493,13 @@
     {
       "action": "omit",
       "host": "54684661.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "5dinc.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -549,7 +562,21 @@
     },
     {
       "action": "omit",
+      "host": "abchina.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "abctimecdn.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "advantagex.co",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -570,10 +597,24 @@
     },
     {
       "action": "omit",
+      "host": "agentos-worker.net",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "ahao.sale",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "aipage.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -598,6 +639,41 @@
     },
     {
       "action": "omit",
+      "host": "allsaints.group",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "allsaints.site",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "allsaints.tv",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "allsaintsapp.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "allsaintsm.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "apicx.asia",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -609,6 +685,55 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "asofme.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "asofme.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "asofone.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "asofone.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "asofone.xyz",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "attrifytech.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "autoreview.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -633,6 +758,34 @@
     },
     {
       "action": "omit",
+      "host": "baiduyijian.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "bestcem.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "bidmatrixdsp.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "bigdataxy.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "bingimg.xyz",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -647,6 +800,83 @@
     },
     {
       "action": "omit",
+      "host": "btg.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "bydauto.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "c-ncap.org.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "caam.org.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "cass.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "catarc.ac.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "catarc.org.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "catarc.tech",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "cb.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "cbjai.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "cbnet.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "cc-gateway.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -654,10 +884,24 @@
     },
     {
       "action": "omit",
+      "host": "cddyjy.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "cfysoft.cc",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "cgsan.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -669,6 +913,13 @@
     {
       "action": "omit",
       "host": "chaodingroi.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "chiffonmai.cloud",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -689,10 +940,52 @@
     },
     {
       "action": "omit",
+      "host": "citicaibank.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "cmrh.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "cnii.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "compass-fit.jp",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "cpcn.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "crbank.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "crc.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -710,6 +1003,13 @@
     },
     {
       "action": "omit",
+      "host": "cysuo.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "dccztux.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -721,6 +1021,13 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "didipayment.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -738,7 +1045,28 @@
     },
     {
       "action": "omit",
+      "host": "doubao.link",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "duiba.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "duswx.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "dwz0.cc",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -749,6 +1077,20 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "eodeliver.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "ezijing.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -798,6 +1140,13 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "gaotu.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -857,6 +1206,13 @@
     },
     {
       "action": "omit",
+      "host": "hainanyuanyu.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "haoappa.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -871,7 +1227,21 @@
     },
     {
       "action": "omit",
+      "host": "healthlinkiot.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "heifeichixu.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "heytapvideomode.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -934,6 +1304,13 @@
     },
     {
       "action": "omit",
+      "host": "hsbank.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "huajian.ink",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -942,6 +1319,13 @@
     {
       "action": "omit",
       "host": "huaya.cc",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "huazan.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -969,6 +1353,13 @@
     },
     {
       "action": "omit",
+      "host": "iflypix.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "imhu.ink",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -983,10 +1374,24 @@
     },
     {
       "action": "omit",
+      "host": "italent.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "jahwaec.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "jhnews.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1018,6 +1423,13 @@
     },
     {
       "action": "omit",
+      "host": "jinhua.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "jinshida2025.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1029,6 +1441,13 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "jsbchina.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1053,10 +1472,52 @@
     },
     {
       "action": "omit",
+      "host": "kantai8.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "kanturj.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "kcimg.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "kdfpy.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "kdgalaxy.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "kingdeect.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "kingdeepay.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1089,6 +1550,13 @@
     {
       "action": "omit",
       "host": "lattoflex-cn.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "leisudata.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1130,7 +1598,42 @@
     },
     {
       "action": "omit",
+      "host": "mengtuoshi.wang",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "removed-but-still-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "microad.net",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "mimipow.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "mingluji.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "minimax.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "miniscloud.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1144,7 +1647,21 @@
     },
     {
       "action": "omit",
+      "host": "modelscope.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "mojuedu.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "moyincloud.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1158,6 +1675,13 @@
     },
     {
       "action": "omit",
+      "host": "mt.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "mynocode.host",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1166,6 +1690,34 @@
     {
       "action": "omit",
       "host": "n5m2m.cc",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "nassch.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "nbcb.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "nfncb.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "nihaocdn.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1186,6 +1738,13 @@
     },
     {
       "action": "omit",
+      "host": "oafimg.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "oiapi.net",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1193,7 +1752,49 @@
     },
     {
       "action": "omit",
+      "host": "openatom.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "openloongarch.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "openstorage.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "oschina.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "packyapi.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "pancares.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "pangle.cn",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1249,6 +1850,13 @@
     },
     {
       "action": "omit",
+      "host": "qianwenaiapi.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "qianyuanshutou.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1263,9 +1871,23 @@
     },
     {
       "action": "omit",
+      "host": "qingyxr.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "qjfyx.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "qq.wang",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "removed-but-still-direct",
       "source": "enhanced"
     },
     {
@@ -1305,6 +1927,27 @@
     },
     {
       "action": "omit",
+      "host": "rmlt.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "roai.cloud",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "rtnsvc.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "ruan789.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1320,6 +1963,13 @@
     {
       "action": "omit",
       "host": "sczhgx.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "shangou.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1347,6 +1997,13 @@
     },
     {
       "action": "omit",
+      "host": "shoppingads.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "shu009.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1361,6 +2018,13 @@
     },
     {
       "action": "omit",
+      "host": "shuidi.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "shukuge.info",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1372,6 +2036,13 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "siliconflow.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1410,10 +2081,24 @@
     },
     {
       "action": "omit",
+      "host": "spsspro.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "staticsim.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "sumg.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1438,10 +2123,31 @@
     },
     {
       "action": "omit",
+      "host": "tec-do.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "tehd2r.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "tencentcloudmaas.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "tencentmeeting.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1466,10 +2172,31 @@
     },
     {
       "action": "omit",
+      "host": "tianheshiye.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "tjfuxinjia.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "tjqonline.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "trendforce.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1483,6 +2210,13 @@
       "host": "tvustream.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "txidc.wang",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "removed-but-still-direct",
       "source": "enhanced"
     },
     {
@@ -1522,7 +2256,21 @@
     },
     {
       "action": "omit",
+      "host": "whb.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "whmzwltech.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "wkfm.net",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1550,6 +2298,13 @@
     },
     {
       "action": "omit",
+      "host": "xcar.com.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "xcyaigc.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1558,6 +2313,27 @@
     {
       "action": "omit",
       "host": "xddxs.info",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "xfb365.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "xianyu.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "xiaopeng.link",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1617,6 +2393,13 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "xunfeihealthcare.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
     },
     {
       "action": "omit",
@@ -1697,6 +2480,13 @@
     },
     {
       "action": "omit",
+      "host": "yonsuite.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "yoouxuan.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1718,10 +2508,31 @@
     },
     {
       "action": "omit",
+      "host": "yundeeiot.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "yunmu.plus",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
       "host": "yunzhisheng.cn",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "direct"
+    },
+    {
+      "action": "omit",
+      "host": "yxtv.online",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
     },
     {
       "action": "omit",
@@ -1746,6 +2557,13 @@
     },
     {
       "action": "omit",
+      "host": "zhihuiji.cn",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "direct"
+    },
+    {
+      "action": "omit",
       "host": "zhijiwenhua.xyz",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
@@ -1761,6 +2579,13 @@
     {
       "action": "omit",
       "host": "zjxingyun.xin",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct",
+      "source": "enhanced"
+    },
+    {
+      "action": "omit",
+      "host": "zmoyun.com",
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct",
       "source": "enhanced"
@@ -1788,7 +2613,28 @@
     },
     {
       "action": "proxy",
+      "host": "adservice.google.com",
+      "kind": "DOMAIN",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
+    },
+    {
+      "action": "proxy",
       "host": "clickserver.googleads.com",
+      "kind": "DOMAIN",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
+    },
+    {
+      "action": "proxy",
+      "host": "device-config.pcms.apple.com",
+      "kind": "DOMAIN",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
+    },
+    {
+      "action": "proxy",
+      "host": "iadsdk.apple.com",
       "kind": "DOMAIN",
       "reason": "new-direct-conflict",
       "source": "proxy"
@@ -1806,9 +2652,37 @@
       "kind": "DOMAIN-SUFFIX",
       "reason": "new-direct-conflict",
       "source": "proxy"
+    },
+    {
+      "action": "proxy",
+      "host": "lovart.ai",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
+    },
+    {
+      "action": "proxy",
+      "host": "microad.jp",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
+    },
+    {
+      "action": "proxy",
+      "host": "starrails.com",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
+    },
+    {
+      "action": "proxy",
+      "host": "workbuddy.ai",
+      "kind": "DOMAIN-SUFFIX",
+      "reason": "new-direct-conflict",
+      "source": "proxy"
     }
   ],
-  "quarantine_sha256": "45dd657de8821a9d9f89a341ed56f90698c6033b382a6407a899d205fb23a3ae",
+  "quarantine_sha256": "87d33e740d0d9bd1fadd254e226b20bb2f6f3b26b7a29defb193ee8be729ab6e",
   "schema": 1,
   "sources": {
     "apple_cn": {
@@ -1817,35 +2691,35 @@
       "license": "GPL-3.0",
       "omitted_direct_regex": [],
       "records": 165,
-      "revision": "fd12d895947a03aabf20211a8f76f2e4cf5b903f",
+      "revision": "83548ca96be6a8cf002cb438c0e555ceb70fd836",
       "sha256": "9fbb3bc9b6c9d81c4b1887ce4c81f816a676618592c3dbd2a8c742e14fbba32b",
       "unique": 165,
-      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/fd12d895947a03aabf20211a8f76f2e4cf5b903f/apple-cn.txt"
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/83548ca96be6a8cf002cb438c0e555ceb70fd836/apple-cn.txt"
     },
     "china4": {
-      "bytes": 97046,
+      "bytes": 97086,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [],
-      "records": 6240,
-      "revision": "aacde8b11d4b545105e5257817d3e5be64f07b23",
-      "sha256": "653bc7fec916a7ab8f97ab4313e947f4aaa2bba8154259b8bcfc4318d6f14cfe",
-      "unique": 6240,
-      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/aacde8b11d4b545105e5257817d3e5be64f07b23/china-rir.txt"
+      "records": 6242,
+      "revision": "2d601a364656b16c8eca04c0284229802a6a4db8",
+      "sha256": "2fb1e9ff76de5cbeebf2bec2793b6a501f9473d70649051b9b257876cfb64019",
+      "unique": 6242,
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/2d601a364656b16c8eca04c0284229802a6a4db8/china-rir.txt"
     },
     "china6": {
-      "bytes": 57046,
+      "bytes": 57029,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [],
-      "records": 3430,
-      "revision": "aacde8b11d4b545105e5257817d3e5be64f07b23",
-      "sha256": "dca0a380df81b4faf1c3ea5955507703e640bc125600ca61665a6db7e32ddb7e",
-      "unique": 3430,
-      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/aacde8b11d4b545105e5257817d3e5be64f07b23/china-rir6.txt"
+      "records": 3429,
+      "revision": "2d601a364656b16c8eca04c0284229802a6a4db8",
+      "sha256": "0b43b35cf4e5783c6dac9d1cc83cf6ac17bb13ff19e0dab37e8b945d248d8cc7",
+      "unique": 3429,
+      "url": "https://raw.githubusercontent.com/gaoyifan/china-operator-ip/2d601a364656b16c8eca04c0284229802a6a4db8/china-rir6.txt"
     },
     "direct": {
-      "bytes": 359715,
+      "bytes": 361913,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [
@@ -1853,40 +2727,60 @@
         "regexp:.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
         "regexp:^.+-mihayo\\.akamaized\\.net$"
       ],
-      "records": 8244,
-      "revision": "5343d81a067f804973486eb9986977b298959363",
-      "sha256": "3170f442b979fac4b6d8b3bf2eb0efb588dd0bd63e45ba8a3b817aab00820410",
-      "unique": 8241,
-      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/5343d81a067f804973486eb9986977b298959363"
+      "records": 8427,
+      "revision": "5d526cdba0b04c91c4324bf258c25025ac2dbae7",
+      "sha256": "01fb066c70cc88846cdd848acaea490ab79c921e71f49e90a802ae521351168c",
+      "unique": 8424,
+      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/5d526cdba0b04c91c4324bf258c25025ac2dbae7"
     },
     "enhanced": {
-      "bytes": 1359697,
-      "duplicates": 0,
+      "bytes": 1369891,
+      "duplicates": 42,
+      "excluded_by_attribute": [
+        "full:ads3-normal-hl.zijieapi.com:@ads",
+        "full:ads3-normal.zijieapi.com:@ads",
+        "full:ads5-normal-hl.zijieapi.com:@ads",
+        "full:ads5-normal.zijieapi.com:@ads",
+        "full:apilog-web.acfun.cn:@ads,@telemetry",
+        "full:log-sdk.gifshow.com:@ads,@telemetry",
+        "full:log3-applog-hl.fqnovel.com:@ads,@telemetry",
+        "full:log3-applog.fqnovel.com:@ads,@telemetry",
+        "full:log5-applog-hl.fqnovel.com:@ads,@telemetry",
+        "full:log5-applog.fqnovel.com:@ads,@telemetry",
+        "full:p3-ad-sign.byteimg.com:@ads",
+        "full:p6-ad-sign.byteimg.com:@ads",
+        "full:p9-ad-sign.byteimg.com:@ads",
+        "full:rtlog3-applog-hl.fqnovel.com:@ads,@telemetry",
+        "full:rtlog3-applog.fqnovel.com:@ads,@telemetry",
+        "full:rtlog5-applog-hl.fqnovel.com:@ads,@telemetry",
+        "full:rtlog5-applog.fqnovel.com:@ads,@telemetry",
+        "full:wlog.kuaishou.com:@ads,@telemetry"
+      ],
       "license": "GPL-3.0",
       "omitted_direct_regex": [
         "regexp:.+\\.awsdns-cn-[0-9][0-9]\\.(biz|com|net|top)$",
         "regexp:.+\\.awsdns-cn-[0-9][a-e0-9]\\.cn$",
         "regexp:^.+-mihayo\\.akamaized\\.net$"
       ],
-      "records": 108097,
-      "revision": "fd12d895947a03aabf20211a8f76f2e4cf5b903f",
-      "sha256": "e22f0c097850312f9c143c025b2f9044eac9e1774625fea5669fc8c25f7aed6c",
-      "unique": 108094,
-      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/fd12d895947a03aabf20211a8f76f2e4cf5b903f/direct-list.txt"
+      "records": 108638,
+      "revision": "83548ca96be6a8cf002cb438c0e555ceb70fd836",
+      "sha256": "1056975ffd16d2ddc3c71ac42f81b119e054c060dfdf745dfa8db873f79a89b6",
+      "unique": 108593,
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/v2ray-rules-dat/83548ca96be6a8cf002cb438c0e555ceb70fd836/direct-list.txt"
     },
     "proxy": {
-      "bytes": 607127,
-      "duplicates": 0,
+      "bytes": 611295,
+      "duplicates": 38,
       "license": "GPL-3.0",
       "omitted_direct_regex": [],
-      "records": 26944,
-      "revision": "903ae8cf14b2884b749b36fa36cf03af3b9cb437",
-      "sha256": "c62c91fff9614eee1a326edc4d5513c2fd75ee4dce2d8b4b2423705625a73821",
-      "unique": 26944,
-      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/903ae8cf14b2884b749b36fa36cf03af3b9cb437/proxy.txt"
+      "records": 27107,
+      "revision": "e47c4cf71833773eae64e7d03b15658f79293109",
+      "sha256": "c67a98ccde1f07c18000d43eb245a431a94bb2fd18efb21a36b87a56ea57144d",
+      "unique": 27069,
+      "url": "https://raw.githubusercontent.com/Loyalsoldier/clash-rules/e47c4cf71833773eae64e7d03b15658f79293109/proxy.txt"
     },
     "regional": {
-      "bytes": 359715,
+      "bytes": 361913,
       "duplicates": 0,
       "license": "MIT",
       "omitted_direct_regex": [
@@ -1897,11 +2791,11 @@
         "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.googlevideo\\.com$",
         "regexp:^r+[0-9]+(---|\\.)sn-(2x3|ni5|j5o)\\w{5}\\.xn--ngstr-lra8j\\.com$"
       ],
-      "records": 1129,
-      "revision": "5343d81a067f804973486eb9986977b298959363",
-      "sha256": "3170f442b979fac4b6d8b3bf2eb0efb588dd0bd63e45ba8a3b817aab00820410",
-      "unique": 1123,
-      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/5343d81a067f804973486eb9986977b298959363"
+      "records": 1130,
+      "revision": "5d526cdba0b04c91c4324bf258c25025ac2dbae7",
+      "sha256": "01fb066c70cc88846cdd848acaea490ab79c921e71f49e90a802ae521351168c",
+      "unique": 1124,
+      "url": "https://codeload.github.com/v2fly/domain-list-community/tar.gz/5d526cdba0b04c91c4324bf258c25025ac2dbae7"
     },
     "registry": {
       "bytes": 355855,
