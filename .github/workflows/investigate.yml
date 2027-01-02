@@ -38,7 +38,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: python scripts/investigation_queue.py --repository "$GITHUB_REPOSITORY" --branch main --report-dir .build/update-review
       - name: Observe public DNS, RDAP and BGP
-        run: python scripts/investigate.py --report-dir .build/update-review --limit 64
+        run: python scripts/investigate.py --report-dir .build/update-review --limit 128 --batch-size 64
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: investigation-evidence

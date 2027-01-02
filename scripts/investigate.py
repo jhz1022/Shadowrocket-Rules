@@ -247,14 +247,17 @@ def ip_observations(isolation):
         return dict(pool.map(inspect, samples.items()))
 
 
-def collect(decisions, dist, active, limit, seconds, network='win11', state=None):
+def collect(decisions, dist, active, limit, seconds, network='win11', state=None, batch_size=None):
     pending = {r['host'] for r in decisions['quarantine']}
     hosts = pending | {r['host'] for r in decisions['changes']}
     if not active <= hosts:
         raise ValueError('Active hosts must be named in the change report')
     work = queue.prepare(decisions, state)
     hosts.update(work['changes'])
-    ordered = queue.select(work, active, limit)
+    if batch_size is not None and active:
+        raise ValueError('Batch refill is passive only')
+    batches = (queue.batches(work, decisions, limit, batch_size) if batch_size is not None
+               else [queue.select(work, active, limit)])
     inputs, _ = build.offline_inputs(dist, json.loads((build.ROOT / 'sources/sources.json').read_text()))
     registry = build.parse_public_suffixes(inputs['registry'])
     networks = {v: [ipaddress.ip_network(s) for s in inputs['china' + str(v)].decode().splitlines()
@@ -268,7 +271,11 @@ def collect(decisions, dist, active, limit, seconds, network='win11', state=None
 
     # Guest checks share the user's VM with other work. Never fan out guest processes.
     with ThreadPoolExecutor(max_workers=1 if active else 4) as pool:
-        results = dict(pool.map(inspect, ordered))
+        results = {}
+        for batch in batches:
+            if time.monotonic() >= deadline:
+                break
+            results.update(pool.map(inspect, batch))
     review = []
     for item in decisions['quarantine']:
         evidence = results.get(item['host'], {'status': 'deferred'})
@@ -287,21 +294,31 @@ if __name__ == '__main__':
     parser.add_argument('--active-host', action='append', default=[], help='Opt in a reviewed public host to local connection checks')
     parser.add_argument('--active-network', choices=('win11', 'current'), default='win11')
     parser.add_argument('--limit', type=int, default=16)
+    parser.add_argument('--batch-size', type=int, help='Passive refill batch within the total limit')
     args = parser.parse_args()
     if not 1 <= args.limit <= 128:
         parser.error('limit must be 1..128')
     plan = json.loads((args.report_dir / 'decisions.json').read_text())
     path = args.report_dir / 'queue.json'
     state = queue.validate(json.loads(path.read_bytes())) if path.exists() else None
-    result = collect(plan, args.dist, set(args.active_host), args.limit, 90, args.active_network, state)
+    result = collect(plan, args.dist, set(args.active_host), args.limit, 90, args.active_network, state, args.batch_size)
     if plan.get('held_ip'):
         isolation = json.loads((args.report_dir / 'ip-isolation.json').read_bytes())
         if sorted(isolation) != plan['held_ip']:
             raise ValueError('IP isolation report does not match decisions')
         result['ip_samples'] = ip_observations(isolation)
-    encoded = build.json_bytes(result.pop('queue'))
+    next_state = result.pop('queue')
+    encoded = build.json_bytes(next_state)
+    observations = build.json_bytes(result)
+    if len(observations) > queue.MAX_STATE:
+        raise ValueError('Investigation evidence exceeds storage limit')
     if len(encoded) > queue.MAX_STATE:
         raise ValueError('Investigation queue exceeds storage limit')
-    build.atomic_write(args.report_dir / 'observations.json', build.json_bytes(result))
+    checkpoint = args.report_dir / 'checkpoint.json'
+    if checkpoint.exists():
+        saved = json.loads(checkpoint.read_bytes())
+        saved['waiting_since'] = {h: saved['waiting_since'][h] for h in next_state['changes']}
+        build.atomic_write(checkpoint, build.json_bytes(saved))
+    build.atomic_write(args.report_dir / 'observations.json', observations)
     build.atomic_write(path, encoded)
     print('Investigation:', len(result['evidence']), 'records;', len(result['deferred']), 'deferred')

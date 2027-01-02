@@ -3,6 +3,7 @@ import argparse
 import datetime as dt
 import hashlib
 import io
+import itertools
 import json
 import re
 import subprocess
@@ -60,6 +61,42 @@ def select(queue, active, limit):
     slots = min(len(held), free - reserve)
     first, second = held[:slots], waiting[:free - slots]
     return sorted(active) + (second + first if changes_first else first + second)
+
+
+def batches(work, decisions, limit, size):
+    """Mix both classes early. Never repeat a host within one run."""
+    if not 1 <= size <= limit <= 128:
+        raise ValueError('Invalid passive batch limits')
+    if limit == 1:
+        yield select(work, set(), 1)
+        return
+    preferred = {row['host'] for row in decisions['quarantine']
+                 if row.get('action') == 'proxy' or row.get('reason') == 'new-direct'}
+    held = work['pending']
+    # Reserve half the hold slots for strict rotation even during continuous additions.
+    urgent = [h for h in held if h in preferred]
+    waiting = work['changes']
+    # Use half the capacity for changes, lending idle slots to the other class.
+    slots = min(len(held), max(limit // 2, limit - len(waiting)))
+    priority = urgent[:slots // 2]
+    chosen = set(priority)
+    rotation = [h for h in held if h not in chosen]
+    pending = interleave(priority, rotation[:slots - len(priority)])
+    changes = waiting[:limit - slots]
+    first, second = (changes, pending) if work['turn'] == 'changes' else (pending, changes)
+    order = interleave(first, second)
+    for start in range(0, len(order), size):
+        yield order[start:start + size]
+
+
+def interleave(first, second):
+    order = []
+    for index in range(max(len(first), len(second))):
+        if index < len(first):
+            order.append(first[index])
+        if index < len(second):
+            order.append(second[index])
+    return order
 
 
 def retryable(row):
@@ -126,19 +163,41 @@ def api(endpoint):
             time.sleep(2 ** attempt)
 
 
-def successful_runs(repository, branch, workflow):
+def history(repository, branch, workflow, completed=False):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
         raise ValueError('Invalid repository')
     root = f'repos/{repository}/actions'
-    query = urllib.parse.urlencode({'branch': branch, 'status': 'success', 'exclude_pull_requests': 'true',
+    query = urllib.parse.urlencode({'branch': branch, 'status': 'completed' if completed else 'success', 'exclude_pull_requests': 'true',
                                     'per_page': 100})
     events = {'workflow_dispatch', 'workflow_run'} if workflow == 'investigate' else {
         'schedule', 'push', 'workflow_dispatch'}
-    runs = json.loads(api(f'{root}/workflows/{workflow}.yml/runs?{query}'))['workflow_runs']
-    trusted = [r for r in runs if r['head_branch'] == branch and r['conclusion'] == 'success'
-               and r['event'] in events
-               and (r.get('head_repository') or {}).get('full_name') == repository]
-    return sorted(trusted, key=lambda r: (r['updated_at'], r['id']), reverse=True)
+    seen = set()
+    for page in range(1, 11):
+        data = json.loads(api(f'{root}/workflows/{workflow}.yml/runs?{query}&page={page}'))
+        runs = data['workflow_runs']
+        trusted = []
+        for run in runs:
+            if (run['head_branch'] != branch or run['event'] not in events
+                    or (run.get('head_repository') or {}).get('full_name') != repository
+                    or (not completed and run['conclusion'] != 'success')):
+                continue
+            if run['id'] in seen:
+                raise ValueError('Overlapping workflow pages. Retry recovery.')
+            seen.add(run['id'])
+            trusted.append(run)
+        yield from sorted(trusted, key=lambda r: (r['updated_at'], r['id']), reverse=True)
+        total = data.get('total_count')
+        if len(runs) < 100:
+            if total is not None and page * 100 - 100 + len(runs) < total:
+                raise ValueError('Incomplete workflow history')
+            return
+        if total is not None and page * 100 >= total:
+            return
+    raise ValueError('Workflow history exceeds searchable window')
+
+
+def successful_runs(repository, branch, workflow):
+    return history(repository, branch, workflow)
 
 
 def download(repository, run, name):
@@ -164,11 +223,13 @@ def update_key(run):
 
 
 def recover(repository, branch, manifest, output):
-    runs = successful_runs(repository, branch, 'update')
-    if not runs:
+    updates = iter(successful_runs(repository, branch, 'update'))
+    newest = next(updates, None)
+    if newest is None:
         raise ValueError('No trusted successful update')
     prior = successful_runs(repository, branch, 'investigate')
     state, held_since, checkpoint = None, {}, None
+    waiting_since = {}
     for previous in prior:
         evidence = download(repository, previous, 'investigation-evidence')
         if evidence is None:
@@ -176,11 +237,29 @@ def recover(repository, branch, manifest, output):
         with evidence as archive:
             state = validate(archive_json(archive, 'queue.json'))
             saved = archive_json(archive, 'checkpoint.json')
+            waiting_since = saved.get('waiting_since', {})
+            if 'waiting_since' in saved and (not isinstance(waiting_since, dict)
+                    or set(waiting_since) != set(state['changes'])):
+                raise ValueError('Invalid investigation change timestamps')
             checkpoint, held_since = saved['update'], saved['held_since']
-            if checkpoint not in [update_key(run) for run in runs]:
-                raise ValueError('Investigation checkpoint outside available history')
+            for host in state['changes']:
+                waiting_since.setdefault(host, previous['updated_at'])
+            if (not isinstance(checkpoint, list) or len(checkpoint) != 2
+                    or not all(type(k) is int and k > 0 for k in checkpoint)):
+                raise ValueError('Invalid investigation checkpoint')
         break
     missed = []
+    runs = [newest]
+    if checkpoint is not None and update_key(newest) != checkpoint:
+        for older in updates:
+            runs.append(older)
+            if update_key(older) == checkpoint:
+                break
+        else:
+            raise ValueError('Investigation checkpoint outside available history')
+    elif checkpoint is None:
+        # Legacy bootstrap is lazy so it stops at the first verified queue.
+        runs = itertools.chain(runs, updates)
     for run in runs:
         reached = update_key(run) == checkpoint
         if reached and missed:
@@ -206,17 +285,20 @@ def recover(repository, branch, manifest, output):
                 break
             missed.append((run['updated_at'], plan))
     if state is None:
-        print('::warning::No prior queue. Reconstructing from available successful updates.')
+        raise ValueError('No verified prior queue. Restore the last evidence archive before continuing.')
     for timestamp, plan in reversed(missed):
         if not set(plan['held_ip']) <= {'china4', 'china6'}:
             raise ValueError('Invalid IP isolation family')
         held_since = {key: held_since.get(key, timestamp) for key in plan['held_ip']}
         state = prepare(plan, state)
+        waiting_since = {h: waiting_since.get(h, timestamp) for h in state['changes']}
     for family, start in held_since.items():
         age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(start.replace('Z', '+00:00'))
         level = 'warning' if age >= dt.timedelta(hours=72) else 'notice'
         print(f'::{level}::{family} retained the previous snapshot since {start}')
-    saved = {'update': update_key(runs[0]), 'held_since': held_since}
+    saved = {'update': update_key(newest), 'held_since': held_since, 'waiting_since': waiting_since}
+    if len(build.json_bytes(saved)) > MAX_STATE:
+        raise ValueError('Checkpoint exceeds storage limit')
     for filename, data in [('queue', state), ('decisions', latest), ('checkpoint', saved)]:
         build.atomic_write(output / (filename + '.json'), build.json_bytes(data))
     print(f"Recovered {len(missed)} updates, {len(state['pending'])} held, {len(state['changes'])} changes")
