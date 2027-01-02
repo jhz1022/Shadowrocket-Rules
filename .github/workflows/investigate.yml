@@ -1,0 +1,47 @@
+name: Investigate public rule evidence
+
+on:
+  workflow_run:
+    workflows: ['Update Shadowrocket rules']
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: shadowrocket-public-evidence
+  cancel-in-progress: false
+
+jobs:
+  evidence:
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      contains(fromJSON('["schedule","push","workflow_dispatch"]'), github.event.workflow_run.event)))
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -r requirements-test.txt
+      - name: Verify reports and recover missed work
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python scripts/investigation_queue.py --repository "$GITHUB_REPOSITORY" --branch main --report-dir .build/update-review
+      - name: Observe public DNS, RDAP and BGP
+        run: python scripts/investigate.py --report-dir .build/update-review --limit 64
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: investigation-evidence
+          path: .build/update-review/
+          include-hidden-files: true
+          if-no-files-found: error

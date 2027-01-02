@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 class Policy:
     def __init__(self, text):
+        self.sha256 = hashlib.sha256(text.encode()).hexdigest()
         self.rows = []
         self.exact, self.suffix = {}, {}
         active = False
@@ -56,6 +57,8 @@ class Policy:
                     answers = [ipaddress.ip_address(a) for a in resolver(host)]
                 except OSError:
                     answers = []
+                if not answers:
+                    break  # No later IP rule can match this cached empty answer.
             if any(a.version == network.version and a in network for a in answers):
                 winner = rule
                 break
@@ -64,7 +67,10 @@ class Policy:
 
 
 def check(text, cases):
-    policy = Policy(text)
+    return check_policy(Policy(text), cases)
+
+
+def check_policy(policy, cases):
     results = []
     for case in cases:
         answers = case.get('answers', [])
@@ -76,7 +82,7 @@ def check(text, cases):
         passed = (result['policy'] == case['policy'] and
                   result['routing_dns_requested'] == case['routing_dns_requested'])
         results.append({'id': case['id'], 'host': case['host'], 'passed': passed, **result})
-    return {'config_sha256': hashlib.sha256(text.encode()).hexdigest(),
+    return {'config_sha256': policy.sha256,
             'cases': len(results), 'failures': sum(not r['passed'] for r in results),
             'native_client_validation': 'NOT_RUN', 'results': results,
             'scope': __doc__}

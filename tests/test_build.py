@@ -121,6 +121,35 @@ class ConversionTests(unittest.TestCase):
             with self.subTest(value=value), self.assertRaises(b.BuildError):
                 b.parse_source(value.encode(), source)
 
+    def test_exporter_format_changes_require_matching_independent_decoders(self):
+        def decode(fmt, data):
+            compiled, _ = b.parse_source(data, spec(fmt))
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                (root/'dist/inputs').mkdir(parents=True)
+                (root/'dist/inputs/test.txt').write_bytes(data)
+                manifest = {'sources':{'test':{'sha256':hashlib.sha256(data).hexdigest()}}}
+                (root/'dist/manifest.json').write_text(json.dumps(manifest))
+                decoded = audit_sources.read_sources(root, {'sources':[spec(fmt)]})['test']
+            self.assertEqual({(rule.kind, rule.value) for rule in compiled}, decoded)
+            return decoded
+
+        self.assertEqual(decode('clash-domain', b"""payload:
+  - "+.example.org"
+  - 'app.example.org'
+"""), {('DOMAIN-SUFFIX','example.org'), ('DOMAIN','app.example.org')})
+        self.assertEqual(decode('loyal-direct', b"""example.org
+full:app.example.org:@cn
+full:ads.example.org:@ads,@telemetry
+domain:foreign.example.org:@!cn
+"""), {('DOMAIN-SUFFIX','example.org'), ('DOMAIN','app.example.org')})
+        for record in [b'  - "example.org', b'  - "example.org" # extra', b'  - "a\\b.org"']:
+            with self.assertRaises(b.BuildError):
+                decode('clash-domain', b'payload:\n' + record)
+        for attr in ('unknown', 'cn,@cn', 'cn,@', 'cn,ads'):
+            with self.assertRaises(b.BuildError):
+                decode('loyal-direct', ('example.org\nfull:app.example.org:@' + attr).encode())
+
     def test_conflict_priority_in_both_directions(self):
         p = {b.Rule('DOMAIN-SUFFIX', 'proxy.com', 'PROXY'),
              b.Rule('DOMAIN', 'exact.direct.com', 'PROXY'),

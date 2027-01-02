@@ -207,7 +207,7 @@ def default_registry():
 
 
 def parse_source(data, spec):
-    """Accept only the verified single-quoted payload subset, never arbitrary YAML."""
+    """Accept only the reviewed source formats, never arbitrary YAML."""
     if spec['format'] == 'v2fly-archive':
         flattened = parse_community_archive(data, spec['path'].removeprefix('data/'), spec.get('attribute'))
         return parse_source(flattened, dict(spec, format='v2ray-direct'))
@@ -227,7 +227,7 @@ def parse_source(data, spec):
         raise BuildError(f'{spec["id"]}: not UTF-8') from exc
     rules = set()
     rows = 0
-    omitted = []
+    omitted, excluded = [], []
     if spec['format'] == 'public-suffix':
         rules = {Rule('PUBLIC-SUFFIX', value, 'VALIDATE') for value in parse_public_suffixes(data)}
         rows = len(rules)
@@ -237,10 +237,10 @@ def parse_source(data, spec):
         for index, line in enumerate(lines[1:], 2):
             if not line.strip() or line.lstrip().startswith('#'):
                 continue
-            match = re.fullmatch(r"  - '([^']+)'", line)
+            match = re.fullmatch(r"""  - (['"])([^'"\\]+)\1""", line)
             if not match:
                 raise BuildError(f'{spec["id"]}:{index}: unexpected domain format')
-            value = match[1]
+            value = match[2]
             kind = 'DOMAIN-SUFFIX' if value.startswith('+.') else 'DOMAIN'
             rules.add(Rule(kind, domain(value[2:] if kind == 'DOMAIN-SUFFIX' else value), spec['policy']))
             rows += 1
@@ -256,15 +256,21 @@ def parse_source(data, spec):
             kind, separator, value = body.partition(':')
             if not separator or not value:
                 raise BuildError(f'{spec["id"]}:{index}: missing typed value')
+            tags = attributes.lower().split(',@') if attributes else []
+            if not set(tags) <= {'cn', '!cn', 'ads', 'telemetry'} or len(set(tags)) != len(tags):
+                raise BuildError(f'{spec["id"]}:{index}: unsupported attributes')
             if kind == 'regexp':
                 # Shadowrocket has no verified equivalent domain-regex rule.
                 # Omitting a DIRECT exception keeps the conservative PROXY default.
                 if len(value) > 2048:
                     raise BuildError('Excessively long regular expression')
-                omitted.append(line)
+                omitted.append(body if tags == ['cn'] else line)
             elif kind in ('domain', 'full'):
-                rules.add(Rule('DOMAIN-SUFFIX' if kind == 'domain' else 'DOMAIN',
-                               domain(value), 'DIRECT'))
+                host = domain(value)
+                if 'ads' in tags or '!cn' in tags:
+                    excluded.append(line)
+                    continue
+                rules.add(Rule('DOMAIN-SUFFIX' if kind == 'domain' else 'DOMAIN', host, 'DIRECT'))
             else:
                 raise BuildError(f'{spec["id"]}:{index}: unsupported V2Ray record type')
             rows += 1
@@ -297,8 +303,10 @@ def parse_source(data, spec):
     duplicates = rows - count - len(omitted)
     if rows and duplicates / rows > 0.05:
         raise BuildError(f'{spec["id"]}: more than 5% duplicate input records')
-    return rules, {'records': rows, 'unique': count, 'duplicates': duplicates,
-                   'omitted_direct_regex': omitted}
+    stats = {'records': rows, 'unique': count, 'duplicates': duplicates, 'omitted_direct_regex': omitted}
+    if excluded:
+        stats['excluded_by_attribute'] = excluded
+    return rules, stats
 
 
 def minimize(rules):
@@ -525,6 +533,9 @@ def validate(conf, overrides=None, registry=None, pending=None):
             raise BuildError('Duplicate General setting')
         settings[key] = value
     required = {
+        'skip-proxy': 'localhost, *.local, *.lan, *.home.arpa, 10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16',
+        'tun-excluded-routes': '10.0.0.0/8, 127.0.0.0/8, 169.254.0.0/16, 172.16.0.0/12, 192.168.0.0/16, 224.0.0.0/4, 255.255.255.255/32, ::1/128, fc00::/7, fe80::/10, ff00::/8',
+        'private-ip-answer': 'true',
         'dns-server': 'https://1.1.1.1/dns-query#proxy, https://8.8.8.8/dns-query#proxy',
         'fallback-dns-server': 'https://8.8.8.8/dns-query#proxy',
         'proxy-dns-server': 'https://223.5.5.5/dns-query, https://223.6.6.6/dns-query',
@@ -535,10 +546,12 @@ def validate(conf, overrides=None, registry=None, pending=None):
         'hijack-dns': '*:53',
         'bypass-system': 'false', 'udp-policy-not-supported-behaviour': 'REJECT'
     }
-    if any(settings.get(k) != v for k, v in required.items()):
+    if settings != required:
         raise BuildError('DNS/routing baseline changed: update the design and validator together')
-    if 'dns-fallback-system' in settings or 'direct-dns-server' in settings:
-        raise BuildError('Unexpected DNS override')
+    hosts = [line.strip() for line in conf.split('[Host]\n', 1)[-1].splitlines()
+             if line.strip() and not line.lstrip().startswith('#')]
+    if hosts != ['localhost = 127.0.0.1']:
+        raise BuildError('Unexpected Host mappings')
     markers = ['# BEGIN LAN', '# END LAN', '# BEGIN DNS GUARD', '# END DNS GUARD',
                '# BEGIN LOCAL NAMES', '# END LOCAL NAMES', '# BEGIN PROTECTED', '# END PROTECTED',
                '# BEGIN REVIEWED DIRECT', '# END REVIEWED DIRECT', '# BEGIN REGIONAL', '# END REGIONAL',

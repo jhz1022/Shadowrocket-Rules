@@ -142,6 +142,14 @@ class SourceQualityTests(unittest.TestCase):
                                         policy('DOMAIN,example.org,DIRECT'))
             self.assertEqual(blockers[0]['type'], 'gap-sample-regression')
 
+    def test_shared_hosting_checks_inherited_rules_and_proxy_priority(self):
+        data = b'// ===BEGIN PRIVATE DOMAINS===\n*.tenant.example\nother.example\n// ===END PRIVATE DOMAINS===\n'
+        self.assertEqual(q.shared_direct(data, policy('DOMAIN,tenant.example,DIRECT')), {})
+        self.assertEqual(q.shared_direct(data, policy('DOMAIN-SUFFIX,other.example,PROXY',
+                         'DOMAIN-SUFFIX,example,DIRECT')), {'*.tenant.example':'example'})
+        with self.assertRaises(ValueError):
+            q.shared_direct(data + data, policy())
+
     def test_real_snapshot_report_is_complete_and_does_not_claim_full_regex_coverage(self):
         report = q.assess(ROOT, ROOT)
         self.assertTrue(report['passed'], report['blockers'])

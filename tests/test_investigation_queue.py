@@ -1,3 +1,4 @@
+import tempfile
 import hashlib
 import io
 import json
@@ -93,8 +94,51 @@ class QueueTests(unittest.TestCase):
                 dict(bad,head_repository={'full_name':'fork/b'}),dict(bad,conclusion='failure'),good]
         with patch.object(q,'api',side_effect=[json.dumps({'workflow_runs':runs}),
                                               json.dumps({'artifacts':[artifact]}),raw]) as request:
-            self.assertEqual(q.restore('a/b','main'),state)
+            selected = q.successful_runs('a/b', 'main', 'update')
+            self.assertEqual(selected, [good])
+            with q.download('a/b', selected[0], 'updated-policy-audit') as archive:
+                self.assertEqual(q.previous_queue(archive), state)
             self.assertIn('/runs/21/artifacts?',request.call_args_list[1].args[0])
+
+    def test_single_slot_and_deferred_batch_cannot_starve_changed_hosts(self):
+        work = q.prepare(plan(['held.org'], ['change.org']))
+        self.assertEqual(q.select(work, set(), 1), ['held.org'])
+        work = q.advance(work, {'held.org': {'status': 'observed'}})
+        self.assertEqual(q.select(work, set(), 1), ['change.org'])
+        work = q.advance(work, {'change.org': {'status':'unresolved', 'dns': {
+            'google':{'A':{'error':'TimeoutError'}}, 'cloudflare':{'AAAA':{'rcode':2}}}}})
+        self.assertEqual(work['changes'], ['change.org'])
+        self.assertEqual(q.select(work, set(), 1), ['held.org'])
+        work = q.advance(work, {'change.org': {'status':'unresolved', 'dns':{'a':{'A':{'rcode':3}}}}})
+        self.assertEqual(work['changes'], [])
+
+    def test_checkpoint_replays_missed_updates_once_and_checks_published_identity(self):
+        runs = [{'id':i, 'run_attempt':1, 'updated_at':'2026-12-29T00:00:00Z'} for i in (3,2,1)]
+        manifest = {'config_sha256':'checked', 'quarantine':[]}
+        state = q.prepare(plan([], ['waiting.org']))
+        def download(repository, run, name):
+            if name == 'investigation-evidence':
+                files = {'queue.json':state, 'checkpoint.json':{'update':[1,1], 'held_since':{}}}
+            else:
+                files = {'update-review/decisions.json':dict(plan([], [str(run['id'])+'.org']), held_ip=[]),
+                         'policy-audit.json':{'config_sha256':'checked'}}
+            buf = io.BytesIO()
+            with zipfile.ZipFile(buf, 'w') as z:
+                for member, value in files.items():
+                    z.writestr(member, json.dumps(value))
+            return zipfile.ZipFile(buf)
+        with tempfile.TemporaryDirectory() as tmp, patch.object(q, 'download', download), patch.object(
+                q, 'successful_runs', side_effect=[runs, [runs[2]]] * 2 + [[runs[2]], [runs[2]]]):
+            dest = Path(tmp)
+            q.recover('a/b', 'main', manifest, dest)
+            self.assertEqual(json.loads((dest/'queue.json').read_bytes())['changes'],
+                             ['waiting.org', '2.org', '3.org'])
+            self.assertEqual(json.loads((dest/'checkpoint.json').read_bytes())['update'], [3,1])
+            with self.assertRaisesRegex(ValueError, 'does not match'):
+                q.recover('a/b', 'main', dict(manifest, config_sha256='other'), dest)
+            q.recover('a/b', 'main', manifest, dest)
+            self.assertEqual(json.loads((dest/'decisions.json').read_bytes())['changes'], [])
+            self.assertEqual(json.loads((dest/'queue.json').read_bytes()), state)
 
     def test_integrity_and_schema(self):
         state = q.prepare(plan(['example.com']))

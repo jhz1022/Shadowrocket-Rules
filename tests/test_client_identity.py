@@ -42,6 +42,13 @@ class ClientIdentityTests(unittest.TestCase):
                 with self.assertRaises(identity.ClientConfigMismatch):
                     identity.require_active_config(changed, database)
             self.assertEqual(database.read_bytes(), before)
+            for section, key in [('general', 'direct-dns-server'), ('host', 'example.com'),
+                                 ('general', 'update-url'), ('general', 'DNS-Server')]:
+                with closing(sqlite3.connect(database)) as conn, conn:
+                    conn.execute('delete from config where docid=4')
+                    conn.execute('insert into config values (4,?,?,?,null,null)', (section, key, '1.1.1.1'))
+                with self.assertRaises(identity.ClientConfigMismatch):
+                    identity.require_active_config(conf, database)
             database.unlink()  # Windows rejects deletion while SQLite holds a handle.
 
     def test_missing_database_cannot_be_created_or_claimed_as_valid(self):

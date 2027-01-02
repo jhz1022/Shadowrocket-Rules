@@ -63,7 +63,8 @@ if os.name == 'nt':
 def ensure_private_directory(path):
     if os.name != 'nt':
         path.mkdir(mode=0o700, parents=True, exist_ok=True)
-        path.chmod(0o700)
+        if path.is_symlink() or path.stat().st_uid != os.getuid() or path.stat().st_mode & 0o077:
+            raise PermissionError('Use a private, owner-only work directory')
         return
     path.parent.mkdir(parents=True, exist_ok=True)
     sid = _user_sid()

@@ -32,11 +32,11 @@
 
 ## 调查和复核
 
-`python scripts/build.py` 将原始差异、审核和决策存入 `.build/update-review/`。执行 `python scripts/investigate.py` 查询公开 DNS、RDAP 和 BGP，记录在 `observations.json`。Actions 自动执行这两步。每轮默认最多 16 个主机。隔离项按队列顺序轮转，未启动的主机保留位置。隔离项超过本轮容量时，最多留四分之一给其他来源变化。这些变化只排查一次，尚未处理的跨轮保留。网络异常、单次解析、注册地和低延迟均不能授权直连。
+`python scripts/build.py` 将原始差异、审核和决策存入 `.build/update-review/`。执行 `python scripts/investigate.py` 查询公开 DNS、RDAP 和 BGP，记录在 `observations.json`。本地每轮默认 16 个主机。发布成功后，独立只读任务 Investigate public rule evidence 每轮最多调查 64 个主机。隔离项轮转，变化项共享配额。超时和临时解析错误会重试，未开始的任务保留位置。网络观测只用于复核。
 
-本地复用同一报告目录的 `queue.json`。Actions 从本仓库默认分支上次成功更新的审计附件恢复队列，校验运行来源、文件大小、摘要和队列内容。首次从旧的 `observations.json` 迁移。没有历史或附件已过期时，按当期清单重建，未完成的历史临时项可能丢失。队列不进入订阅或分流决策。
+本地沿用报告目录中的 `queue.json`。远端从 `investigation-evidence` 恢复进度，按时间补齐中断期间的成功更新。首次迁移读取旧发布附件。报告来源、摘要、配置或隔离清单校验失败时，调查单独报错。可手动运行调查工作流继续处理。连续保留旧 IP 快照达 72 小时会提示复核。
 
-发生 IP 隔离时，分别选取每族新增、撤回范围中最大的三个前缀，取起始地址查询 RDAP 和 BGP。结果只作线索，不向目标地址发包，不根据样本解封。
+来源报告列出 PRIVATE 区段中被直连后缀覆盖的托管边界。用同一份候选后缀表核对新旧配置，新增覆盖进入审核。注册后缀保护独立执行。
 
 本地可用 `python scripts/investigate.py --active-host 主机名` 对清单中的公开主机补测 HTTPS、Ping 和路由。默认使用运行中的桥接 Windows 11，核对网卡、代理及资源占用后串行执行。指定 `--active-network current` 可测当前环境。只保存汇总，不记录逐跳地址。Actions 不启用主动探测。
 

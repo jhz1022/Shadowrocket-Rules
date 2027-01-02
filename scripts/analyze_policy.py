@@ -76,6 +76,10 @@ def analyze(text, cases):
               'fully_shadowed':len(hidden), 'same_action':sum(r['same_action'] for r in hidden),
               'shadows':hidden, 'experiments':{}}
     for name in ('DIRECT', 'PROXY', 'shadowed'):
+        if name == 'shadowed' and not hidden:
+            report['experiments'][name] = dict(bytes_saved=0, failed_cases=0, route_changes=0,
+                                               additional_dns=0, changes=[])
+            continue
         drop = Counter((r['layer'],r['row']) for r in hidden) if name == 'shadowed' else Counter()
         if name != 'shadowed':
             drop.update((name,row) for row in blocks[name])
@@ -90,7 +94,9 @@ def analyze(text, cases):
                     kept.append(row)
         trial = check('[Rule]\n' + '\n'.join(reversed(kept)) + '\nFINAL,PROXY\n', cases)
         changes = []
-        for old, new in zip(original['results'], trial['results'], strict=True):
+        if len(original['results']) != len(trial['results']):
+            raise ValueError('Layer analysis lost routing results')
+        for old, new in zip(original['results'], trial['results']):
             if not new['passed']:
                 changes.append({'id':old['id'], 'host':old['host'], 'before':old['policy'],
                                 'after':new['policy'], 'dns_before':old['routing_dns_requested'],

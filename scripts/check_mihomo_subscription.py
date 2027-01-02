@@ -87,7 +87,7 @@ def main():
     args=parser.parse_args()
     try:
         result=check_subscription(args.subscription_file.read_text().strip(),args.binary.resolve(),
-                                  args.work_dir.resolve(),args.allow_http)
+                                  args.work_dir.absolute(),args.allow_http)
         print(json.dumps(result,indent=2))
     except (ValueError,OSError,subprocess.SubprocessError,yaml.YAMLError) as exc:
         # Exception bodies may contain a private URL or a native parser's node

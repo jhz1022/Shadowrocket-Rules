@@ -164,17 +164,27 @@ def read_sources(root, specs):
             result[ident] = community(data, spec['path'].split('/')[-1], spec.get('attribute'))
         elif fmt == 'loyal-direct':
             rows = set()
-            for line in data.decode('utf-8-sig').splitlines():
-                if not line or line.startswith('#') or line.startswith('regexp:'):
+            for number, line in enumerate(data.decode('utf-8-sig').splitlines(), 1):
+                if not line.strip() or line.startswith('#'):
                     continue
-                if line.startswith('full:'):
-                    rows.add(('DOMAIN', hostname(line[5:])))
-                elif ':' not in line:
-                    rows.add(('DOMAIN-SUFFIX', hostname(line)))
-                elif line.startswith('domain:'):
-                    rows.add(('DOMAIN-SUFFIX', hostname(line[7:])))
-                else:
+                body, marker, attributes = line.partition(':@')
+                tags = attributes.lower().split(',@') if marker else []
+                if (marker and not body.startswith(('domain:', 'full:', 'regexp:'))) or (
+                        len(tags) != len(set(tags)) or
+                        any(t not in ('cn', '!cn', 'telemetry', 'ads') for t in tags)):
+                    raise ValueError(f'Audit: {ident}:{number}: invalid attributes')
+                if body.startswith('regexp:'):
+                    if not 0 < len(body[7:]) <= 2048:
+                        raise ValueError('Audit: invalid regex length')
+                    continue
+                kind, sep, name = body.partition(':')
+                if not sep:
+                    kind, name = 'domain', body
+                if kind not in ('full', 'domain'):
                     raise ValueError('Audit: unsupported enhanced whitelist record')
+                host = hostname(name)
+                if 'ads' not in tags and '!cn' not in tags:
+                    rows.add(('DOMAIN' if kind == 'full' else 'DOMAIN-SUFFIX', host))
             result[ident] = rows
         elif fmt == 'clash-domain':
             lines = data.decode('utf-8-sig').splitlines()
@@ -184,10 +194,10 @@ def read_sources(root, specs):
             for line in lines[1:]:
                 if not line.strip() or line.lstrip().startswith('#'):
                     continue
-                match = re.fullmatch("  - '([^']+)'", line)
-                if not match:
+                if (not line.startswith(("  - '", '  - "')) or len(line) < 7
+                        or line[-1] != line[4] or any(ch in line[5:-1] for ch in ('"', "'", chr(92)))):
                     raise ValueError('Audit: invalid Clash record')
-                name = match[1]
+                name = line[5:-1]
                 rows.add(('DOMAIN-SUFFIX', hostname(name[2:])) if name.startswith('+.')
                          else ('DOMAIN', hostname(name)))
             result[ident] = rows

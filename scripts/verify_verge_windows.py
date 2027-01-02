@@ -43,6 +43,7 @@ def compare(reference, actual):
         'tun_profile': tun_ok(actual.get('tun', {})),
         'routing': actual.get('rules') == reference['rules'],
         'dns': same_dns,
+        'hosts': actual.get('hosts') == reference['hosts'],
         'baseline': all(actual.get(k) == reference[k] for k in
                         ('mode', 'allow-lan', 'ipv6', 'find-process-mode', 'sniffer')),
         'providers': (providers.keys() == expected.keys()
@@ -55,14 +56,17 @@ def compare(reference, actual):
         result['cold_start'] = (BOOT in expected and providers.get(BOOT) == wanted
                                 and nodes.get('proxy') == 'DIRECT')
         result['provider_policy'] = (actual.get('proxy-groups') == merge['proxy-groups']
-                                     and nodes == merge['proxy-providers']['nodes'])
+                                     and not actual.get('proxies')
+                                     and actual['proxy-providers'] == merge['proxy-providers'])
     else:
         group, = actual['proxy-groups']
         node, = actual['proxies']
-        result['static_node'] = (node.get('type') == 'vless' and node.get('tls') is True
+        result['static_node'] = (not actual.get('proxy-providers')
+                                 and node.get('type') == 'vless' and node.get('tls') is True
+                                 and node.get('network', 'tcp') == 'tcp'
                                  and node.get('skip-cert-verify', False) is False
-                                 and group.get('name') == 'PROXY'
-                                 and group.get('proxies') == [node['name']]
+                                 and group == {'type':'select', 'name':'PROXY', 'proxies':[node['name']],
+                                               'empty-fallback':'REJECT'}
                                  and providers.get(BOOT) == expected.get(BOOT))
     return result
 
@@ -119,11 +123,11 @@ def read_api(config, path):
 def check_live(actual, api):
     live = api('/configs')
     group = api('/proxies/PROXY')
-    loaded = api('/providers/rules')['providers']
+    loaded = api('/providers/rules')['providers'] or {}
     result = {
         'tun_live': tun_ok(live.get('tun', {})),
         'rule_mode': live.get('mode') == 'rule' and live.get('allow-lan') is False,
-        'loaded_providers': all(loaded.get(k, {}).get('ruleCount') == len(v['payload'])
+        'loaded_providers': all((loaded.get(k) or {}).get('ruleCount') == len(v['payload'])
                                 for k, v in actual['rule-providers'].items()),
         'node_selected': bool(group.get('now')) and group['now'] not in ('DIRECT', 'REJECT'),
     }
@@ -178,7 +182,7 @@ def main():
             return read_api(actual, path)
         result.update(check_live(actual, api))
         if args.traffic:
-            if not all(result[k] for k in ('tun_live', 'rule_mode', 'node_selected', 'routing')):
+            if not all(result.values()):
                 raise ValueError('Preconditions failed')
             for host, proxy in [('www.baidu.com', False), ('github.com', True), ('chatgpt.com', True)]:
                 try:

@@ -50,6 +50,16 @@ class RoutingContractTests(unittest.TestCase):
         for host in ('fakeedu.cn', 'gov.cn.outside.invalid', 'future-company.com.cn'):
             self.assertEqual(policy.decide(host, lambda _: ['1.1.1.1'])['policy'], 'PROXY')
 
+    def test_mixed_answers_and_individual_connections_are_distinct(self):
+        policy = contract.Policy(self.conf)
+        for cn, abroad in [('223.5.5.5', '1.1.1.1'), ('2400:3200::1', '2606:4700:4700::1111')]:
+            for answers in ([cn, abroad], [abroad, cn]):
+                result = policy.decide('mixed.invalid', lambda _: answers)
+                self.assertEqual(result['policy'], 'DIRECT')
+            for address, expected in [(cn, 'DIRECT'), (abroad, 'PROXY')]:
+                result = policy.decide('mixed.invalid', lambda _: self.fail('Unexpected lookup'), address)
+                self.assertEqual(result['policy'], expected)
+
     def test_dns_failure_is_not_reclassified_as_direct(self):
         policy = contract.Policy(self.conf)
         def failure(_):

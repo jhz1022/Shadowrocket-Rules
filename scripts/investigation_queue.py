@@ -1,5 +1,6 @@
 """FIFO public evidence work. This state is never read by the rule compiler."""
 import argparse
+import datetime as dt
 import hashlib
 import io
 import json
@@ -18,7 +19,8 @@ MEMBER = 'update-review/queue.json'
 
 
 def validate(state):
-    if (not isinstance(state, dict) or set(state) != {'schema', 'pending', 'changes'}
+    if (not isinstance(state, dict) or set(state) - {'turn'} != {'schema', 'pending', 'changes'}
+            or state.get('turn', 'pending') not in ('pending', 'changes')
             or type(state['schema']) is not int or state['schema'] != 1):
         raise ValueError('Invalid investigation queue schema')
     seen = set()
@@ -41,7 +43,8 @@ def prepare(decisions, state=None):
     waiting = [h for h in state['changes'] if h not in pending]
     held.extend(sorted(pending - set(held)))
     waiting.extend(sorted(changes - set(waiting)))
-    return validate({'schema': 1, 'pending': held, 'changes': waiting})
+    return validate({'schema': 1, 'pending': held, 'changes': waiting,
+                     'turn': state.get('turn', 'pending')})
 
 
 def select(queue, active, limit):
@@ -50,10 +53,22 @@ def select(queue, active, limit):
     held = [h for h in queue['pending'] if h not in active]
     waiting = [h for h in queue['changes'] if h not in active]
     free = limit - len(active)
-    # When the pending queue fits, finish the round before filling spare slots.
-    reserve = min(len(waiting), free // 4) if len(held) > free else 0
+    changes_first = queue.get('turn') == 'changes'
+    reserve = min(len(waiting), max(1, free // 4)) if free > 1 or changes_first else 0
+    if len(held) <= free and not changes_first:
+        reserve = 0
     slots = min(len(held), free - reserve)
-    return sorted(active) + held[:slots] + waiting[:free - slots]
+    first, second = held[:slots], waiting[:free - slots]
+    return sorted(active) + (second + first if changes_first else first + second)
+
+
+def retryable(row):
+    if 'error' in row:
+        return True
+    if row.get('status') != 'unresolved':
+        return False
+    answers = [a for resolver in row.get('dns', {}).values() for a in resolver.values()]
+    return not answers or any(a.get('rcode') not in (0, 3) for a in answers)
 
 
 def advance(queue, results):
@@ -61,29 +76,43 @@ def advance(queue, results):
     remaining = [h for h in queue['pending'] if h not in attempted]
     remaining.extend(h for h in queue['pending'] if h in attempted)
     changes = [h for h in queue['changes'] if h not in attempted]
-    changes.extend(h for h in queue['changes'] if h in attempted and 'error' in results[h])
-    return validate({'schema': 1, 'pending': remaining, 'changes': changes})
+    changes.extend(h for h in queue['changes'] if h in attempted and retryable(results[h]))
+    # A timed-out batch may have started only the leading class.
+    turn = queue.get('turn', 'pending')
+    if attempted and remaining and changes:
+        if not attempted.intersection(queue['changes']):
+            turn = 'changes'
+        else:
+            turn = 'pending'
+    return validate({'schema': 1, 'pending': remaining, 'changes': changes, 'turn': turn})
 
 
-def unpack(data, artifact):
+def archive_json(archive, name):
+    if archive.namelist().count(name) != 1 or archive.getinfo(name).file_size > MAX_STATE:
+        raise ValueError('Missing, ambiguous or oversized audit member: ' + name)
+    return json.loads(archive.read(name))
+
+
+def verified_archive(data, artifact):
     if (len(data) != artifact['size_in_bytes'] or len(data) > MAX_ARCHIVE or
             'sha256:' + hashlib.sha256(data).hexdigest() != artifact['digest']):
         raise ValueError('Audit archive integrity check failed')
-    with zipfile.ZipFile(io.BytesIO(data)) as archive:
-        # Never extract archive paths or execute content from a previous run.
-        if MEMBER not in archive.namelist():
-            # Migrate the last pre-queue observations in their recorded order.
-            name = 'update-review/observations.json'
-            if archive.getinfo(name).file_size > MAX_STATE:
-                raise ValueError('Oversized observations')
-            old = json.loads(archive.read(name))
-            pending = {row['host'] for row in old['review']}
-            waiting = set(old['deferred'])
-            return validate({'schema': 1, 'pending': sorted(pending & waiting) + sorted(pending - waiting),
-                             'changes': sorted(waiting - pending)})
-        if archive.namelist().count(MEMBER) != 1 or archive.getinfo(MEMBER).file_size > MAX_STATE:
-            raise ValueError('Invalid queue member')
-        return validate(json.loads(archive.read(MEMBER)))
+    return zipfile.ZipFile(io.BytesIO(data))
+
+
+def previous_queue(archive):
+    if MEMBER in archive.namelist():
+        return validate(archive_json(archive, MEMBER))
+    old = archive_json(archive, 'update-review/observations.json')
+    pending = {row['host'] for row in old['review']}
+    waiting = set(old['deferred'])
+    return validate({'schema': 1, 'pending': sorted(pending & waiting) + sorted(pending - waiting),
+                     'changes': sorted(waiting - pending)})
+
+
+def unpack(data, artifact):
+    with verified_archive(data, artifact) as archive:
+        return previous_queue(archive)
 
 
 def api(endpoint):
@@ -97,42 +126,107 @@ def api(endpoint):
             time.sleep(2 ** attempt)
 
 
-def restore(repository, branch):
+def successful_runs(repository, branch, workflow):
     if not re.fullmatch(r'[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+', repository):
         raise ValueError('Invalid repository')
     root = f'repos/{repository}/actions'
     query = urllib.parse.urlencode({'branch': branch, 'status': 'success', 'exclude_pull_requests': 'true',
-                                    'per_page': 20})
-    runs = json.loads(api(f'{root}/workflows/update.yml/runs?{query}'))['workflow_runs']
+                                    'per_page': 100})
+    events = {'workflow_dispatch', 'workflow_run'} if workflow == 'investigate' else {
+        'schedule', 'push', 'workflow_dispatch'}
+    runs = json.loads(api(f'{root}/workflows/{workflow}.yml/runs?{query}'))['workflow_runs']
     trusted = [r for r in runs if r['head_branch'] == branch and r['conclusion'] == 'success'
-               and r['event'] in {'schedule', 'push', 'workflow_dispatch'}
+               and r['event'] in events
                and (r.get('head_repository') or {}).get('full_name') == repository]
-    if not trusted:
-        print('::warning::No previous successful default-branch update. Starting queue from current review.')
-        return None
-    run = max(trusted, key=lambda r: r['updated_at'])
+    return sorted(trusted, key=lambda r: (r['updated_at'], r['id']), reverse=True)
+
+
+def download(repository, run, name):
+    root = f'repos/{repository}/actions'
     run_id = int(run['id'])
-    items = json.loads(api(f'{root}/runs/{run_id}/artifacts?name=updated-policy-audit'))['artifacts']
-    if not items or all(a['expired'] for a in items):
-        print('::warning::Audit unavailable or expired. Starting queue from current review.')
-        return None
+    items = json.loads(api(f'{root}/runs/{run_id}/artifacts?name={name}'))['artifacts']
+    if not items and name == 'investigation-evidence' and run['event'] == 'workflow_run':
+        # A failed update triggers a successful workflow with just one skipped job.
+        jobs = json.loads(api(f'{root}/runs/{run_id}/jobs'))['jobs']
+        if jobs and all(job['conclusion'] == 'skipped' for job in jobs):
+            return None
     if len(items) != 1:
-        raise ValueError('Ambiguous previous audit')
+        raise ValueError('Missing or ambiguous audit')
     artifact = items[0]
-    if (artifact['name'] != 'updated-policy-audit' or artifact['workflow_run']['id'] != run_id
+    if (artifact['expired'] or artifact['name'] != name or artifact['workflow_run']['id'] != run_id
             or not 0 < artifact['size_in_bytes'] <= MAX_ARCHIVE):
-        raise ValueError('Unexpected previous audit')
-    queue = unpack(api(f"{root}/artifacts/{int(artifact['id'])}/zip"), artifact)
-    print(f"Restored investigation queue from run {run_id}, {len(queue['pending'])} pending scopes")
-    return queue
+        raise ValueError('Unexpected or expired audit')
+    return verified_archive(api(f"{root}/artifacts/{int(artifact['id'])}/zip"), artifact)
+
+
+def update_key(run):
+    return [int(run['id']), int(run['run_attempt'])]
+
+
+def recover(repository, branch, manifest, output):
+    runs = successful_runs(repository, branch, 'update')
+    if not runs:
+        raise ValueError('No trusted successful update')
+    prior = successful_runs(repository, branch, 'investigate')
+    state, held_since, checkpoint = None, {}, None
+    for previous in prior:
+        evidence = download(repository, previous, 'investigation-evidence')
+        if evidence is None:
+            continue
+        with evidence as archive:
+            state = validate(archive_json(archive, 'queue.json'))
+            saved = archive_json(archive, 'checkpoint.json')
+            checkpoint, held_since = saved['update'], saved['held_since']
+            if checkpoint not in [update_key(run) for run in runs]:
+                raise ValueError('Investigation checkpoint outside available history')
+        break
+    missed = []
+    for run in runs:
+        reached = update_key(run) == checkpoint
+        if reached and missed:
+            break
+        with download(repository, run, 'updated-policy-audit') as archive:
+            if checkpoint is None and MEMBER in archive.namelist():
+                state = previous_queue(archive)
+                if missed:
+                    break
+            plan = archive_json(archive, 'update-review/decisions.json')
+            if not missed:
+                audit = archive_json(archive, 'policy-audit.json')
+                if (audit['config_sha256'] != manifest['config_sha256']
+                        or plan['quarantine'] != manifest['quarantine']):
+                    raise ValueError('Latest update does not match checkout')
+                latest = dict(plan)
+                if plan['held_ip']:
+                    isolation = archive_json(archive, 'update-review/ip-isolation.json')
+                    build.atomic_write(output / 'ip-isolation.json', build.json_bytes(isolation))
+            if reached or (checkpoint is None and state is not None):
+                # A manual repeat rotates outstanding work without re-enqueuing completed changes.
+                latest['changes'] = []
+                break
+            missed.append((run['updated_at'], plan))
+    if state is None:
+        print('::warning::No prior queue. Reconstructing from available successful updates.')
+    for timestamp, plan in reversed(missed):
+        if not set(plan['held_ip']) <= {'china4', 'china6'}:
+            raise ValueError('Invalid IP isolation family')
+        held_since = {key: held_since.get(key, timestamp) for key in plan['held_ip']}
+        state = prepare(plan, state)
+    for family, start in held_since.items():
+        age = dt.datetime.now(dt.timezone.utc) - dt.datetime.fromisoformat(start.replace('Z', '+00:00'))
+        level = 'warning' if age >= dt.timedelta(hours=72) else 'notice'
+        print(f'::{level}::{family} retained the previous snapshot since {start}')
+    saved = {'update': update_key(runs[0]), 'held_since': held_since}
+    for filename, data in [('queue', state), ('decisions', latest), ('checkpoint', saved)]:
+        build.atomic_write(output / (filename + '.json'), build.json_bytes(data))
+    print(f"Recovered {len(missed)} updates, {len(state['pending'])} held, {len(state['changes'])} changes")
 
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repository', required=True)
     parser.add_argument('--branch', required=True)
-    parser.add_argument('--output', type=Path, required=True)
+    parser.add_argument('--report-dir', type=Path, required=True)
     args = parser.parse_args()
-    state = restore(args.repository, args.branch)
-    if state is not None:
-        build.atomic_write(args.output, build.json_bytes(state))
+    recover(args.repository, args.branch, json.loads((build.ROOT / 'dist/manifest.json').read_bytes()),
+            args.report_dir)

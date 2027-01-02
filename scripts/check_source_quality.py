@@ -16,7 +16,7 @@ import sys
 
 import audit_sources
 import build
-from check_routing_contract import Policy, check
+from check_routing_contract import Policy, check_policy
 import quarantine
 from quarantine import DIRECT
 
@@ -205,6 +205,33 @@ def suffix_decision(policy, host):
     return min(matches) if matches else None
 
 
+def shared_direct(data, policy):
+    """Inventory PRIVATE hosting boundaries. Exact apex rules cannot authorize tenants."""
+    lines = data.decode('utf-8-sig').splitlines()
+    markers = ('// ===BEGIN PRIVATE DOMAINS===', '// ===END PRIVATE DOMAINS===')
+    if any(lines.count(marker) != 1 for marker in markers):
+        raise ValueError('Invalid PRIVATE suffix section')
+    start, end = map(lines.index, markers)
+    entries, direct = set(), {}
+    for line in lines[start + 1:end]:
+        token = line.partition('//')[0].strip()
+        if not token:
+            continue
+        prefix = next((p for p in ('!', '*.') if token.startswith(p)), '')
+        host = audit_sources.hostname(token[len(prefix):])
+        key = prefix + host
+        if key in entries:
+            raise ValueError('Duplicate PRIVATE suffix')
+        entries.add(key)
+        # An exception is not a tenant boundary. Wildcards denote an entire family.
+        winner = suffix_decision(policy, host)
+        if prefix != '!' and winner and winner[1][2] == 'DIRECT':
+            direct[key] = winner[1][1]
+    if not entries:
+        raise ValueError('Empty or reversed PRIVATE suffix section')
+    return dict(sorted(direct.items()))
+
+
 def gap_scope(pattern, policy):
     tail = REVIEWED_TAILS.get(pattern)
     if tail is None:
@@ -283,7 +310,8 @@ def gap_review(specs, inputs, manifest, reviews, policy):
     return rows, blockers, sorted(set(reviewed) - set(actual))
 
 
-def incident_review(root, text):
+def incident_review(root, text, policy=None):
+    policy = policy or Policy(text)
     entries = json.loads((root / 'tests/incidents.json').read_text())
     cases = json.loads((root / 'tests/routing_cases.json').read_text())
     by_id = {c['id']: c for c in cases}
@@ -298,7 +326,7 @@ def incident_review(root, text):
             path = (root / link).resolve()
             if not path.is_relative_to(root.resolve()) or not path.is_file():
                 raise ValueError('Missing local incident evidence')
-        result = check(text, [by_id[i] for i in incident['case_ids']])
+        result = check_policy(policy, [by_id[i] for i in incident['case_ids']])
         rows.append({**incident, 'failures': result['failures'], 'results': result['results']})
     if not rows:
         raise ValueError('Empty incident registry')
@@ -352,9 +380,11 @@ def assess(root, previous=None):
     raw, policy = audit_sources.read_sources(root, specs), Policy(text)
     gaps, blockers, stale_gaps = gap_review(specs, inputs, manifest,
         json.loads((root / 'config/coverage-review.json').read_text()), policy)
-    incidents = incident_review(root, text)
+    incidents = incident_review(root, text, policy)
     blockers += [{'type': 'incident-regression', 'id': r['id']} for r in incidents if r['failures']]
     approval_file = json.loads((root / 'config/source-reviews.json').read_text())
+    shared = shared_direct(inputs['registry'], policy)
+    increased = {}
     equivalent = []
     findings, changes, baseline = [], {}, None
     if previous is not None:
@@ -375,6 +405,11 @@ def assess(root, previous=None):
             exact_only.update(overrides.get('exact_only_direct_hosts', []))
         old = audit_sources.read_sources(previous, old_specs)
         old_policy = Policy(old_text)
+        # Compare on the same registry. Newly listed providers alone are not policy changes.
+        before = shared_direct(inputs['registry'], old_policy)
+        increased = {k: v for k, v in shared.items() if k not in before}
+        blockers.extend({'type': 'new-shared-hosting-direct', 'host': k, 'suffix': v}
+                        for k, v in increased.items())
         rows, changes, findings = transition_review(raw, old, policy, old_policy, exact_only)
         if same_policy and old_specs == specs:
             review = mirror_review(approval_file.get('mirror_transitions', []), old_manifest, manifest,
@@ -398,6 +433,7 @@ def assess(root, previous=None):
     return {'schema': 1, 'passed': not blockers, 'baseline_present': previous is not None,
             'config_sha256': manifest['config_sha256'], 'source_provenance': manifest['sources'],
             'source_relationship': 'direct/regional derive from v2fly; Loyalsoldier also builds on v2fly. Source count is NOT independent votes.',
+            'shared_hosting_direct': shared, 'new_shared_hosting_direct': increased,
             'current_conflicts': rows, 'source_changes': changes, 'review_queue': findings,
             'equivalent_source_changes': equivalent,
             'quarantine': pending, 'quarantine_scopes': scopes,
@@ -419,6 +455,7 @@ def summary(report):
         lines += ['| Check | Result |', '| --- | --- |',
                   f"| Previous snapshots compared | {report['baseline_present']} |",
                   f"| Current overlapping domain boundaries (inventory, not confirmed errors) | {len(report['current_conflicts'])} |",
+                  f"| PRIVATE hosting boundaries under DIRECT / newly direct | {len(report['shared_hosting_direct'])} / {len(report['new_shared_hosting_direct'])} |",
                   f"| Overlap outcomes | {report['overlap_outcomes']} |",
                   f"| Holds by apex / inherited decision | {report['quarantine_outcomes']} |",
                   f"| Regex subtree analysis | {report['regex_subtrees']} |",

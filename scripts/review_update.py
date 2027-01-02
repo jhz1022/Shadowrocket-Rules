@@ -98,7 +98,8 @@ def review(root, previous_dist, files, regenerate, report_dir):
             return report, result, blocked_families(result['update_guard'], stage)
 
         raw, original, held = evaluate(files, 'raw')
-        if any(b['type'] not in ('removed-but-still-direct', 'new-direct-conflict')
+        if any(b['type'] not in ('removed-but-still-direct', 'new-direct-conflict',
+                                  'new-shared-hosting-direct')
                for b in raw['blockers']):
             raise ValueError('Source integrity, conversion gap or incident check failed')
         current = quarantine.read(baseline)

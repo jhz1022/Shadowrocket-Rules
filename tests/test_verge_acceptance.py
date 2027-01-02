@@ -50,6 +50,16 @@ class AcceptanceTests(unittest.TestCase):
         example = yaml.safe_load(template)
         self.assertEqual(example, verge_merge(example['proxy-providers']['nodes']['url']))
 
+    def test_host_override_and_unreviewed_egress_are_detected(self):
+        bad = dict(self.runtime, hosts={'example.org':'1.1.1.1'})
+        self.assertFalse(compare(self.public, bad)['hosts'])
+        self.assertFalse(compare(self.public, dict(self.runtime, proxies=[{}]))['provider_policy'])
+        example = yaml.safe_load((ROOT/'config/verge-node.example.yaml').read_text())
+        static = {**self.public, **example}
+        self.assertTrue(compare(self.public, static)['static_node'])
+        static['proxies'][0]['network'] = 'ws'
+        self.assertFalse(compare(self.public, static)['static_node'])
+
     def test_dns_reordering_is_a_change(self):
         broken = copy.deepcopy(self.runtime)
         entries = broken['dns']['nameserver-policy']
